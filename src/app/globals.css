@@ -2,18 +2,19 @@
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 
-  --color-cream: #f8f9fb;
+  /* Calm warm-neutral + deep forest palette */
+  --color-cream: #f7f6f2;
   --color-surface: #ffffff;
-  --color-ink: #111827;
-  --color-ink-muted: #525866;
-  --color-border: #e2e5ea;
-  --color-brand: #142640;
-  --color-brand-hover: #0e1c30;
-  --color-brand-soft: #f0f3f7;
-  --color-accent: #b45309;
-  --color-accent-soft: #fdf3dc;
+  --color-ink: #171715;
+  --color-ink-muted: #5c5c56;
+  --color-border: #e4e2dc;
+  --color-brand: #183a31;
+  --color-brand-hover: #112b24;
+  --color-brand-soft: #eef4f1;
+  --color-accent: #183a31;
+  --color-accent-soft: #dcece4;
 }
 
 @layer base {
@@ -27,22 +28,26 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    letter-spacing: -0.005em;
   }
 }
 
 .font-display {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  letter-spacing: -0.005em;
+  word-spacing: 0.02em;
+  line-height: 1.18;
+  font-optical-sizing: auto;
 }
 
-/* Editorial italic highlight for key words */
+/* Clean, airy italic highlight — soft sage wash */
 .text-highlight {
-  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  color: #142640;
-  background: linear-gradient(180deg, transparent 58%, #fde68a 58%, #fde68a 92%, transparent 92%);
-  padding: 0 0.14em;
+  color: #14362d;
+  background: linear-gradient(180deg, transparent 62%, #d4eadf 62%, #d4eadf 94%, transparent 94%);
+  padding: 0 0.16em;
   border-radius: 2px;
 }
 
@@ -58,9 +63,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d1cfc7;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a8a59b;
 }
