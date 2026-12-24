@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { TakshProvider } from "@/lib/store";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
 });
 
-const fraunces = Fraunces({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["500", "600", "700"],
+  variable: "--font-instrument-serif",
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -27,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
-      <body className="min-h-screen flex flex-col bg-cream text-ink antialiased">
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
+      <body className="min-h-screen flex flex-col bg-surface text-ink antialiased">
         <TakshProvider>{children}</TakshProvider>
       </body>
     </html>

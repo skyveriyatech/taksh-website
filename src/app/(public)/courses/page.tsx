@@ -58,8 +58,8 @@ export default function CoursesPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Course Catalog
           </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Explore TAKSH courses
+          <h1 className="mt-2 font-display text-4xl font-normal tracking-tight text-ink sm:text-5xl">
+            Explore <span className="text-highlight">TAKSH</span> courses
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
             Filter by category, level, or learning mode to find the live, hybrid,

@@ -26,8 +26,10 @@ export default function HomePage() {
                 {siteContent.heroEyebrow}
               </p>
 
-              <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
-                {siteContent.heroTitle}
+              <h1 className="mt-4 font-display text-5xl font-normal leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[4.15rem]">
+                Structured learning,{" "}
+                <span className="text-highlight">live</span> with your mentor —
+                all in <span className="text-highlight">one place.</span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
@@ -84,8 +86,8 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               Academic Programs
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink">
-              Featured courses
+            <h2 className="mt-1.5 font-display text-4xl font-normal tracking-tight text-ink">
+              Featured <span className="text-highlight">courses</span>
             </h2>
           </div>
           <Link
@@ -111,8 +113,9 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               How It Works
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink">
-              One platform from enrolment to results
+            <h2 className="mt-1.5 font-display text-4xl font-normal tracking-tight text-ink">
+              One platform from enrolment to{" "}
+              <span className="text-highlight">results</span>
             </h2>
           </div>
 
@@ -162,8 +165,8 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               Timetable (IST)
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink">
-              Upcoming batches
+            <h2 className="mt-1.5 font-display text-4xl font-normal tracking-tight text-ink">
+              Upcoming <span className="text-highlight">batches</span>
             </h2>
           </div>
           <Link
@@ -229,8 +232,8 @@ export default function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
                 Student Feedback
               </p>
-              <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink">
-                What learners say
+              <h2 className="mt-1.5 font-display text-4xl font-normal tracking-tight text-ink">
+                What <span className="text-highlight">learners</span> say
               </h2>
             </div>
             <p className="text-xs text-ink-muted">
@@ -302,8 +305,9 @@ export default function HomePage() {
       <section className="border-t border-border bg-cream">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-              Admissions open for upcoming batches
+            <h2 className="font-display text-3xl font-normal text-ink sm:text-4xl">
+              Admissions open for{" "}
+              <span className="text-highlight">upcoming batches</span>
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
               Register online to request a seat, or send an enquiry to our

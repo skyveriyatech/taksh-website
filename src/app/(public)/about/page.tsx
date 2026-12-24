@@ -15,8 +15,9 @@ export default function AboutPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             About TAKSH
           </p>
-          <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-            {siteContent.aboutHeading}
+          <h1 className="mt-3 font-display text-4xl font-normal tracking-tight text-ink sm:text-6xl">
+            Built for focused learners who value{" "}
+            <span className="text-highlight">clarity</span> over clutter.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
             {siteContent.aboutBody}

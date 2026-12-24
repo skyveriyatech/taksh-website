@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 
   --color-cream: #f8f9fb;
   --color-surface: #ffffff;
@@ -13,7 +13,7 @@
   --color-brand-hover: #0e1c30;
   --color-brand-soft: #f0f3f7;
   --color-accent: #b45309;
-  --color-accent-soft: #fdf6ec;
+  --color-accent-soft: #fdf3dc;
 }
 
 @layer base {
@@ -31,7 +31,19 @@
 }
 
 .font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Editorial italic highlight for key words */
+.text-highlight {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #142640;
+  background: linear-gradient(180deg, transparent 58%, #fde68a 58%, #fde68a 92%, transparent 92%);
+  padding: 0 0.14em;
+  border-radius: 2px;
 }
 
 .tabular-nums {
