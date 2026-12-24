@@ -2,16 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Users,
-  BookOpen,
-  Video,
-  ClipboardCheck,
-  Mail,
-  History,
-  ArrowRight,
-  RotateCcw,
-} from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useTaksh } from "@/lib/store";
 import { Badge } from "@/components/ui/Badge";
 import { formatISTDateTime } from "@/lib/format";
@@ -40,85 +31,74 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 border-b border-border pb-5 sm:flex-row sm:items-end">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink">
-            Platform Overview
+            Overview
           </h2>
-          <p className="text-sm text-ink-muted">
-            One dashboard for schedules, courses, tests, students, website
-            content, and notifications.
+          <p className="mt-1 text-sm text-ink-muted">
+            Schedules, courses, assessments, enrolments, and site content.
           </p>
         </div>
         <button
           type="button"
           onClick={resetDemoData}
-          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-semibold text-ink-muted hover:text-ink hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 self-start rounded-md border border-border bg-white px-3 py-1.5 text-xs font-medium text-ink-muted hover:text-ink"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          Reset Demo Data
+          Reset sample data
         </button>
       </div>
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Crisp flat KPI bar */}
+      <div className="grid grid-cols-2 divide-y divide-border overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
         {[
-          { label: "Students", value: studentCount, icon: Users, href: "/admin/students", color: "text-brand bg-brand-soft" },
-          { label: "Active Courses", value: activeCourses, icon: BookOpen, href: "/admin/courses", color: "text-emerald-700 bg-emerald-50" },
-          { label: "Upcoming Classes", value: upcomingClasses, icon: Video, href: "/admin/classes", color: "text-indigo-700 bg-indigo-50" },
-          { label: "Live Tests", value: liveTests, icon: ClipboardCheck, href: "/admin/tests", color: "text-amber-700 bg-amber-50" },
-          { label: "New Enquiries", value: newEnquiries, icon: Mail, href: "#enquiries", color: "text-rose-700 bg-rose-50" },
-        ].map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <Link
-              key={stat.label}
-              href={stat.href}
-              className="rounded-2xl border border-border bg-white p-5 hover:border-brand/30 transition-colors"
-            >
-              <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${stat.color}`}>
-                <Icon className="h-4 w-4" />
-              </span>
-              <p className="mt-4 text-2xl font-bold text-ink tabular-nums">
-                {stat.value}
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-ink-muted">
-                {stat.label}
-              </p>
-            </Link>
-          );
-        })}
+          { label: "Students", value: studentCount, href: "/admin/students" },
+          { label: "Active Courses", value: activeCourses, href: "/admin/courses" },
+          { label: "Upcoming Classes", value: upcomingClasses, href: "/admin/classes" },
+          { label: "Live Tests", value: liveTests, href: "/admin/tests" },
+          { label: "New Enquiries", value: newEnquiries, href: "#enquiries" },
+        ].map((stat) => (
+          <Link
+            key={stat.label}
+            href={stat.href}
+            className="p-5 hover:bg-cream/60 transition-colors"
+          >
+            <p className="text-xs font-medium text-ink-muted">{stat.label}</p>
+            <p className="mt-2 font-display text-2xl font-semibold text-ink tabular-nums">
+              {stat.value}
+            </p>
+          </Link>
+        ))}
       </div>
 
       {pendingEnrolments > 0 && (
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 sm:flex-row sm:items-center">
-          <p className="text-sm font-medium text-amber-900">
-            You have <strong>{pendingEnrolments}</strong> pending batch enrolment
-            request{pendingEnrolments === 1 ? "" : "s"} waiting for review.
+        <div className="flex flex-col justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-3 sm:flex-row sm:items-center">
+          <p className="text-sm text-amber-900">
+            <strong>{pendingEnrolments}</strong> pending batch enrolment request
+            {pendingEnrolments === 1 ? "" : "s"} awaiting approval.
           </p>
           <Link
             href="/admin/batches"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+            className="text-xs font-semibold text-amber-900 underline"
           >
-            Review Requests
-            <ArrowRight className="h-3.5 w-3.5" />
+            Review requests →
           </Link>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Recent Enquiries */}
-        <section id="enquiries" className="rounded-2xl border border-border bg-white p-5 sm:p-6 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-ink">
-              Website Enquiries
-            </h3>
-            <Badge variant="brand">{enquiries.length} Total</Badge>
+        <section id="enquiries" className="rounded-lg border border-border bg-white p-5 sm:p-6 lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <h3 className="text-sm font-semibold text-ink">Enquiries</h3>
+            <span className="text-xs text-ink-muted tabular-nums">
+              {enquiries.length} total
+            </span>
           </div>
-          <div className="mt-4 divide-y divide-border">
+          <div className="divide-y divide-border">
             {enquiries.map((enq) => (
-              <div key={enq.id} className="py-4 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div key={enq.id} className="py-4 last:pb-0">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="text-sm font-semibold text-ink">{enq.name}</p>
                     <p className="text-xs text-ink-muted">
@@ -141,16 +121,16 @@ export default function AdminOverviewPage() {
                       <button
                         type="button"
                         onClick={() => updateEnquiryStatus(enq.id, "contacted")}
-                        className="rounded-lg border border-border px-2.5 py-1 text-[11px] font-semibold text-ink hover:bg-slate-50"
+                        className="rounded border border-border px-2 py-1 text-[11px] font-medium text-ink hover:bg-cream"
                       >
-                        Mark Contacted
+                        Contacted
                       </button>
                     )}
                     {enq.status !== "closed" && (
                       <button
                         type="button"
                         onClick={() => updateEnquiryStatus(enq.id, "closed")}
-                        className="rounded-lg border border-border px-2.5 py-1 text-[11px] font-medium text-ink-muted hover:bg-slate-50"
+                        className="rounded border border-border px-2 py-1 text-[11px] text-ink-muted hover:bg-cream"
                       >
                         Close
                       </button>
@@ -158,10 +138,10 @@ export default function AdminOverviewPage() {
                   </div>
                 </div>
                 <p className="mt-1.5 text-xs font-medium text-brand">
-                  Interest: {enq.courseInterest}
+                  {enq.courseInterest}
                 </p>
                 <p className="mt-1 text-sm text-ink-muted">{enq.message}</p>
-                <p className="mt-1 text-[11px] text-ink-muted/80 tabular-nums">
+                <p className="mt-1 text-[11px] text-ink-muted tabular-nums">
                   {formatISTDateTime(enq.createdAt)}
                 </p>
               </div>
@@ -169,31 +149,25 @@ export default function AdminOverviewPage() {
           </div>
         </section>
 
-        {/* Audit Log */}
-        <section className="rounded-2xl border border-border bg-white p-5 sm:p-6 lg:col-span-5">
-          <div className="flex items-center gap-2">
-            <History className="h-4 w-4 text-brand" />
-            <h3 className="text-base font-semibold text-ink">
-              Admin Audit Log
-            </h3>
+        <section className="rounded-lg border border-border bg-white p-5 sm:p-6 lg:col-span-5">
+          <div className="border-b border-border pb-3">
+            <h3 className="text-sm font-semibold text-ink">Audit Log</h3>
           </div>
-          <p className="mt-1 text-xs text-ink-muted">
-            Every change to a test, result, course, or student is recorded with
-            name, time, and old value.
-          </p>
-          <div className="mt-4 divide-y divide-border max-h-[360px] overflow-y-auto pr-1">
+          <div className="divide-y divide-border max-h-[380px] overflow-y-auto pr-1">
             {auditLogs.slice(0, 12).map((log) => (
-              <div key={log.id} className="py-3 first:pt-0 last:pb-0">
+              <div key={log.id} className="py-3 last:pb-0">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-ink">
                     {log.action}
                   </span>
-                  <Badge variant="neutral">{log.recordType}</Badge>
+                  <span className="text-[11px] text-ink-muted">
+                    {log.recordType}
+                  </span>
                 </div>
-                <p className="mt-1 text-[11px] text-ink-muted">
-                  {log.oldValue} → <strong className="text-ink">{log.newValue}</strong>
+                <p className="mt-0.5 text-[11px] text-ink-muted">
+                  {log.oldValue} → <span className="text-ink">{log.newValue}</span>
                 </p>
-                <p className="mt-0.5 text-[10px] text-ink-muted/80 tabular-nums">
+                <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums">
                   {log.adminName} · {formatISTDateTime(log.createdAt)}
                 </p>
               </div>

@@ -37,7 +37,7 @@ export default function StudentTestsPage() {
             return (
               <div
                 key={test.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:p-6"
+                className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-white p-5 sm:flex-row sm:items-center sm:p-6"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -89,7 +89,7 @@ export default function StudentTestsPage() {
                   {isLive ? (
                     <Link
                       href={`/student/tests/${test.id}`}
-                      className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+                      className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
                     >
                       Start Test
                       <ArrowRight className="h-4 w-4" />
@@ -97,23 +97,23 @@ export default function StudentTestsPage() {
                   ) : myAttempt?.status === "evaluated" ? (
                     <Link
                       href="/student/results"
-                      className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
+                      className="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
                     >
                       View Result ({myAttempt.score}/{myAttempt.totalMarks})
                     </Link>
                   ) : myAttempt ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-600">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-600">
                       Awaiting Faculty Review
                     </span>
                   ) : isScheduled ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-500">
                       <Lock className="h-3.5 w-3.5" />
                       Opens at Start Time
                     </span>
                   ) : (
                     <Link
                       href="/student/results"
-                      className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-xs font-semibold text-ink hover:bg-slate-50"
+                      className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-xs font-semibold text-ink hover:bg-slate-50"
                     >
                       Check Results
                     </Link>

@@ -27,7 +27,7 @@ function PoliciesContent() {
     <div className="bg-cream pb-20">
       <div className="border-b border-border bg-white">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Policies & Legal
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -47,7 +47,7 @@ function PoliciesContent() {
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
+                  "rounded-md px-4 py-2 text-sm font-semibold transition-colors",
                   tab === item.id
                     ? "bg-brand text-white"
                     : "border border-border bg-cream text-ink-muted hover:text-ink"
@@ -61,7 +61,7 @@ function PoliciesContent() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
-        <article className="rounded-2xl border border-border bg-white p-6 sm:p-10">
+        <article className="rounded-lg border border-border bg-white p-6 sm:p-10">
           <h2 className="font-display text-2xl font-semibold text-ink">
             {active.title}
           </h2>

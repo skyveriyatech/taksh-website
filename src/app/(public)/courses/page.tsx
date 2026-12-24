@@ -55,7 +55,7 @@ export default function CoursesPage() {
     <div className="bg-cream pb-20">
       <div className="border-b border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Course Catalog
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -75,7 +75,7 @@ export default function CoursesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search courses, topics, or subjects..."
-                className="w-full rounded-xl border border-border bg-cream py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-md border border-border bg-cream py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
               />
             </div>
 
@@ -84,7 +84,7 @@ export default function CoursesPage() {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 aria-label="Filter by category"
-                className="w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -99,7 +99,7 @@ export default function CoursesPage() {
                 value={level}
                 onChange={(e) => setLevel(e.target.value as CourseLevel | "All")}
                 aria-label="Filter by level"
-                className="w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
               >
                 <option value="All">Level: All</option>
                 <option value="Beginner">Beginner</option>
@@ -113,7 +113,7 @@ export default function CoursesPage() {
                 value={mode}
                 onChange={(e) => setMode(e.target.value as CourseMode | "All")}
                 aria-label="Filter by mode"
-                className="w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
               >
                 <option value="All">Mode: All</option>
                 <option value="Live">Live</option>
@@ -145,7 +145,7 @@ export default function CoursesPage() {
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center">
+          <div className="rounded-lg border border-dashed border-border bg-white p-12 text-center">
             <p className="text-base font-semibold text-ink">
               No courses match your filters
             </p>

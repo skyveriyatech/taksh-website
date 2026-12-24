@@ -36,7 +36,7 @@ export default function ContactPage() {
     <div className="bg-cream pb-20">
       <div className="border-b border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Contact & Admissions
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -53,7 +53,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Contact Details */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-white p-6">
+            <div className="rounded-lg border border-border bg-white p-6">
               <h2 className="font-display text-xl font-semibold text-ink">
                 Direct Contact
               </h2>
@@ -109,17 +109,11 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
-
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-xs leading-relaxed text-amber-900">
-              <strong className="font-semibold">Admin Preview Tip:</strong>{" "}
-              Enquiries submitted here are saved live and appear immediately in
-              the Admin Dashboard Overview.
-            </div>
           </div>
 
           {/* Enquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <div className="rounded-lg border border-border bg-white p-6 sm:p-8">
               {submitted ? (
                 <div className="py-10 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
@@ -136,7 +130,7 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+                    className="mt-6 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
                   >
                     Send another enquiry
                   </button>
@@ -154,7 +148,7 @@ export default function ContactPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Priya Menon"
-                        className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                       />
                     </div>
                     <div>
@@ -167,7 +161,7 @@ export default function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.in"
-                        className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                       />
                     </div>
                   </div>
@@ -182,7 +176,7 @@ export default function ContactPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                       />
                     </div>
                     <div>
@@ -192,7 +186,7 @@ export default function ContactPage() {
                       <select
                         value={courseInterest}
                         onChange={(e) => setCourseInterest(e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                       >
                         <option value="General Enquiry">General Enquiry</option>
                         {courses
@@ -216,13 +210,13 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us about the batch timing, level, or questions you have..."
-                      className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                      className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors sm:w-auto"
                   >
                     <Send className="h-4 w-4" />
                     Submit Enquiry

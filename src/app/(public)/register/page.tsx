@@ -51,11 +51,11 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-lg flex-col justify-center px-4 py-12 sm:px-6">
-      <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-lg border border-border bg-white p-6 shadow-sm sm:p-8">
         {step === "form" ? (
           <>
             <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
                 Student Self-Registration
               </p>
               <h1 className="mt-2 font-display text-3xl font-semibold text-ink">
@@ -78,7 +78,7 @@ export default function RegisterPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rohan Sharma"
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
 
@@ -93,7 +93,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.in"
-                    className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                    className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
                 <div>
@@ -106,7 +106,7 @@ export default function RegisterPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                    className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function RegisterPage() {
                     required
                     value={dateOfBirth}
                     onChange={(e) => setDateOfBirth(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                    className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
                 <div>
@@ -135,16 +135,16 @@ export default function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                    className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
               </div>
 
               {/* Under-18 Guardian Consent Step per India DPDP Act */}
               {isMinor && (
-                <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50/70 p-4">
                   <div className="flex items-start gap-2 text-xs font-semibold text-amber-900">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
                     <span>
                       Parent / Guardian consent required (Age {age})
                     </span>
@@ -210,7 +210,7 @@ export default function RegisterPage() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
               >
                 Continue to Email Verification
                 <ArrowRight className="h-4 w-4" />
@@ -226,7 +226,7 @@ export default function RegisterPage() {
           </>
         ) : (
           <form onSubmit={handleVerifySubmit} className="text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-brand-soft text-brand">
               <MailCheck className="h-7 w-7" />
             </div>
             <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
@@ -236,7 +236,7 @@ export default function RegisterPage() {
               We sent a 6-digit verification code to{" "}
               <strong className="text-ink">{email}</strong>.
             </p>
-            <p className="mt-1 text-xs text-amber-700">
+            <p className="mt-1 text-xs text-ink-muted">
               (Demo preview: enter any 6 digits to activate your account.)
             </p>
 
@@ -247,12 +247,12 @@ export default function RegisterPage() {
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               placeholder="000000"
-              className="mt-6 w-full rounded-xl border border-border bg-cream py-3 text-center text-xl font-bold tracking-[0.4em] text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+              className="mt-6 w-full rounded-md border border-border bg-cream py-3 text-center text-xl font-bold tracking-[0.4em] text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
             />
 
             <button
               type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
             >
               <CheckCircle2 className="h-4 w-4" />
               Verify & Open Dashboard

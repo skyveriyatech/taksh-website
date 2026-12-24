@@ -12,7 +12,7 @@ export default function AboutPage() {
     <div className="bg-cream pb-20">
       <section className="border-b border-border bg-white">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             About TAKSH
           </p>
           <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
@@ -52,9 +52,9 @@ export default function AboutPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-border bg-white p-6"
+                className="rounded-lg border border-border bg-white p-6"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-brand-soft text-brand">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h2 className="mt-4 text-lg font-semibold text-ink">
@@ -68,7 +68,7 @@ export default function AboutPage() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-white p-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-lg border border-border bg-white p-8 sm:flex-row sm:items-center">
           <div>
             <h3 className="font-display text-2xl font-semibold text-ink">
               Want to learn more about upcoming batches?
@@ -80,14 +80,14 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
             >
               View Courses
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50"
+              className="rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50"
             >
               Contact Us
             </Link>

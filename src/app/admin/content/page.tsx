@@ -31,7 +31,7 @@ export default function AdminContentPage() {
         </div>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 self-start rounded-md border border-border bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Preview Site
@@ -40,10 +40,10 @@ export default function AdminContentPage() {
 
       <form
         onSubmit={handleSave}
-        className="space-y-6 rounded-2xl border border-border bg-white p-6"
+        className="space-y-6 rounded-lg border border-border bg-white p-6"
       >
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-amber-700">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-muted">
             Homepage & Hero
           </h3>
           <div>
@@ -56,7 +56,7 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, announcementBar: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -69,7 +69,7 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, heroTitle: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -82,13 +82,13 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, heroSubtitle: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
         </div>
 
         <div className="space-y-4 border-t border-border pt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-amber-700">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-muted">
             Contact Details
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -102,7 +102,7 @@ export default function AdminContentPage() {
                 onChange={(e) =>
                   setForm((p) => ({ ...p, contactEmail: e.target.value }))
                 }
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
@@ -115,7 +115,7 @@ export default function AdminContentPage() {
                 onChange={(e) =>
                   setForm((p) => ({ ...p, contactPhone: e.target.value }))
                 }
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -129,13 +129,13 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, officeAddress: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
         </div>
 
         <div className="space-y-4 border-t border-border pt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-amber-700">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-muted">
             Policies
           </h3>
           <div>
@@ -148,7 +148,7 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, privacyPolicy: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -161,7 +161,7 @@ export default function AdminContentPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, refundPolicy: e.target.value }))
               }
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function AdminContentPage() {
         <div className="flex items-center gap-3 pt-2">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             <Save className="h-4 w-4" />
             Save & Publish Content

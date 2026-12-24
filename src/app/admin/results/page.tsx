@@ -47,7 +47,7 @@ export default function AdminResultsPage() {
           return (
             <div
               key={test.id}
-              className="rounded-2xl border border-border bg-white p-5 sm:p-6 space-y-4"
+              className="rounded-lg border border-border bg-white p-5 sm:p-6 space-y-4"
             >
               <div className="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-center">
                 <div>
@@ -68,7 +68,7 @@ export default function AdminResultsPage() {
                   <button
                     type="button"
                     onClick={() => exportCsv(test.title, test.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Export CSV
@@ -77,7 +77,7 @@ export default function AdminResultsPage() {
                     <button
                       type="button"
                       onClick={() => publishResults(test.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                     >
                       <Send className="h-3.5 w-3.5" />
                       Publish Results
@@ -95,7 +95,7 @@ export default function AdminResultsPage() {
                   {testAttempts.map((atm) => (
                     <div
                       key={atm.id}
-                      className="rounded-xl border border-border bg-cream p-4 space-y-3"
+                      className="rounded-md border border-border bg-cream p-4 space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">

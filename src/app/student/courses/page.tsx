@@ -27,14 +27,14 @@ export default function StudentCoursesPage() {
         </div>
         <Link
           href="/courses"
-          className="inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover"
+          className="inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover"
         >
           Browse More Courses
         </Link>
       </div>
 
       {myEnrolments.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center">
+        <div className="rounded-lg border border-dashed border-border bg-white p-12 text-center">
           <p className="text-base font-semibold text-ink">No courses yet</p>
           <p className="mt-1 text-sm text-ink-muted">
             Pick a batch from our catalog to request enrolment.
@@ -53,12 +53,12 @@ export default function StudentCoursesPage() {
             return (
               <div
                 key={enr.id}
-                className="overflow-hidden rounded-2xl border border-border bg-white"
+                className="overflow-hidden rounded-lg border border-border bg-white"
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-border p-5 sm:flex-row sm:items-center sm:p-6">
                   <div className="flex items-start gap-3.5">
                     <span
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md text-white"
                       style={{ backgroundColor: course.accentColor }}
                     >
                       <BookOpen className="h-5 w-5" />
@@ -89,7 +89,7 @@ export default function StudentCoursesPage() {
                   </div>
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
+                    className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
                   >
                     Course Details
                   </Link>
@@ -110,7 +110,7 @@ export default function StudentCoursesPage() {
                         {courseMaterials.map((m) => (
                           <div
                             key={m.id}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-cream p-3.5"
+                            className="flex items-center justify-between gap-3 rounded-md border border-border bg-cream p-3.5"
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <FileText className="h-5 w-5 shrink-0 text-brand" />

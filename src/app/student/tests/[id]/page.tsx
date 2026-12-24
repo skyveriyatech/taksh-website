@@ -116,7 +116,7 @@ export default function TestAttemptPage() {
 
   if (!test) {
     return (
-      <div className="rounded-2xl border border-border bg-white p-8 text-center">
+      <div className="rounded-lg border border-border bg-white p-8 text-center">
         <p className="text-base font-semibold text-ink">Test not found</p>
         <Link href="/student/tests" className="mt-4 inline-block text-sm font-semibold text-brand underline">
           Back to Tests
@@ -127,7 +127,7 @@ export default function TestAttemptPage() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-border bg-white p-8 text-center">
+      <div className="mx-auto max-w-xl rounded-lg border border-border bg-white p-8 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
           <CheckCircle2 className="h-8 w-8" />
         </div>
@@ -143,13 +143,13 @@ export default function TestAttemptPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/student/tests"
-            className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             Back to Tests
           </Link>
           <Link
             href="/student/results"
-            className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50"
+            className="rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50"
           >
             View Results
           </Link>
@@ -160,7 +160,7 @@ export default function TestAttemptPage() {
 
   if (!started) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-white p-6 sm:p-8">
+      <div className="mx-auto max-w-2xl rounded-lg border border-border bg-white p-6 sm:p-8">
         <Link
           href="/student/tests"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
@@ -179,7 +179,7 @@ export default function TestAttemptPage() {
         </h2>
         <p className="mt-2 text-sm text-ink-muted">{test.description}</p>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-border bg-cream p-4 text-center">
+        <div className="mt-6 grid grid-cols-3 gap-3 rounded-md border border-border bg-cream p-4 text-center">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
               Duration
@@ -224,7 +224,7 @@ export default function TestAttemptPage() {
             setStarted(true);
             setSecondsLeft(test.durationMin * 60);
           }}
-          className="mt-8 w-full rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-hover sm:w-auto"
+          className="mt-8 w-full rounded-md bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-hover sm:w-auto"
         >
           Start Timed Test Now
         </button>
@@ -245,7 +245,7 @@ export default function TestAttemptPage() {
   return (
     <div className="space-y-4">
       {/* Top sticky test status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-white px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-white px-4 py-3 sm:px-6">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-ink">{test.title}</p>
           <p className="text-xs text-ink-muted">
@@ -262,7 +262,7 @@ export default function TestAttemptPage() {
             </span>
           )}
           <div
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold tabular-nums ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold tabular-nums ${
               secondsLeft < 300
                 ? "bg-rose-50 text-rose-700 border border-rose-200"
                 : "bg-brand-soft text-brand border border-brand/15"
@@ -274,7 +274,7 @@ export default function TestAttemptPage() {
           <button
             type="button"
             onClick={handleSubmit}
-            className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+            className="rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
           >
             Submit Test
           </button>
@@ -283,7 +283,7 @@ export default function TestAttemptPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Question Card */}
-        <div className="rounded-2xl border border-border bg-white p-5 sm:p-7 lg:col-span-9">
+        <div className="rounded-lg border border-border bg-white p-5 sm:p-7 lg:col-span-9">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="brand">
@@ -313,7 +313,7 @@ export default function TestAttemptPage() {
                     key={opt.id}
                     type="button"
                     onClick={() => setAnswer(q.id, opt.id)}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center gap-3 rounded-md border p-4 text-left text-sm transition-colors ${
                       selected
                         ? "border-brand bg-brand-soft/70 font-semibold text-ink"
                         : "border-border bg-cream hover:bg-slate-100 text-ink"
@@ -349,7 +349,7 @@ export default function TestAttemptPage() {
                         : [...selectedArr, opt.id];
                       setAnswer(q.id, next);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center gap-3 rounded-md border p-4 text-left text-sm transition-colors ${
                       checked
                         ? "border-brand bg-brand-soft/70 font-semibold text-ink"
                         : "border-border bg-cream hover:bg-slate-100 text-ink"
@@ -377,7 +377,7 @@ export default function TestAttemptPage() {
                   value={typeof currentAnswer === "string" ? currentAnswer : ""}
                   onChange={(e) => setAnswer(q.id, e.target.value)}
                   placeholder="Type your final number..."
-                  className="mt-2 w-full max-w-xs rounded-xl border border-border bg-cream px-4 py-3 text-base font-semibold text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="mt-2 w-full max-w-xs rounded-md border border-border bg-cream px-4 py-3 text-base font-semibold text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
             )}
@@ -392,7 +392,7 @@ export default function TestAttemptPage() {
                   value={typeof currentAnswer === "string" ? currentAnswer : ""}
                   onChange={(e) => setAnswer(q.id, e.target.value)}
                   placeholder="Show your working clearly..."
-                  className="mt-2 w-full rounded-xl border border-border bg-cream px-4 py-3 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="mt-2 w-full rounded-md border border-border bg-cream px-4 py-3 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
             )}
@@ -403,7 +403,7 @@ export default function TestAttemptPage() {
               type="button"
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-ink disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-sm font-semibold text-ink disabled:opacity-40"
             >
               <ArrowLeft className="h-4 w-4" />
               Previous
@@ -416,7 +416,7 @@ export default function TestAttemptPage() {
                     Math.min(testQuestions.length - 1, i + 1)
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-hover"
+                className="inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-hover"
               >
                 Next
                 <ArrowRight className="h-4 w-4" />
@@ -425,7 +425,7 @@ export default function TestAttemptPage() {
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="rounded-md bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
               >
                 Finish & Submit
               </button>
@@ -434,7 +434,7 @@ export default function TestAttemptPage() {
         </div>
 
         {/* Question Palette */}
-        <aside className="rounded-2xl border border-border bg-white p-5 lg:col-span-3">
+        <aside className="rounded-lg border border-border bg-white p-5 lg:col-span-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Question Palette
           </h3>
@@ -450,7 +450,7 @@ export default function TestAttemptPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`flex h-10 items-center justify-center rounded-xl text-sm font-semibold tabular-nums transition-colors ${
+                  className={`flex h-10 items-center justify-center rounded-md text-sm font-semibold tabular-nums transition-colors ${
                     isCurrent
                       ? "bg-brand text-white ring-2 ring-brand/30"
                       : isAnswered

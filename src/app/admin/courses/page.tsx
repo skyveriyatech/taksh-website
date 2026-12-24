@@ -70,7 +70,7 @@ export default function AdminCoursesPage() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+          className="inline-flex items-center gap-2 self-start rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
         >
           {showForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {showForm ? "Cancel" : "Add Course"}
@@ -80,7 +80,7 @@ export default function AdminCoursesPage() {
       {showForm && (
         <form
           onSubmit={handleCreate}
-          className="grid grid-cols-1 gap-4 rounded-2xl border border-brand/20 bg-white p-6 sm:grid-cols-2"
+          className="grid grid-cols-1 gap-4 rounded-lg border border-brand/20 bg-white p-6 sm:grid-cols-2"
         >
           <div className="sm:col-span-2">
             <label className="block text-xs font-semibold text-ink">
@@ -92,7 +92,7 @@ export default function AdminCoursesPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Organic Chemistry Crash Course"
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2">
@@ -104,7 +104,7 @@ export default function AdminCoursesPage() {
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Concept clarity, reactions, and timed tests"
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -115,7 +115,7 @@ export default function AdminCoursesPage() {
               type="text"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -126,7 +126,7 @@ export default function AdminCoursesPage() {
               type="text"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -134,7 +134,7 @@ export default function AdminCoursesPage() {
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value as CourseLevel)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -147,7 +147,7 @@ export default function AdminCoursesPage() {
               <select
                 value={mode}
                 onChange={(e) => setMode(e.target.value as CourseMode)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm"
               >
                 <option value="Live">Live</option>
                 <option value="Hybrid">Hybrid</option>
@@ -163,14 +163,14 @@ export default function AdminCoursesPage() {
                 min={0}
                 value={fee}
                 onChange={(e) => setFee(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm tabular-nums"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm tabular-nums"
               />
             </div>
           </div>
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+              className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
             >
               Save & Publish Course
             </button>
@@ -178,7 +178,7 @@ export default function AdminCoursesPage() {
         </form>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-white">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="border-b border-border bg-cream text-xs uppercase tracking-wider text-ink-muted">

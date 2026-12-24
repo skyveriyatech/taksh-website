@@ -26,7 +26,7 @@ export default function StudentNotificationsPage() {
           <button
             type="button"
             onClick={markAllNotificationsRead}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
           >
             <CheckCheck className="h-4 w-4 text-brand" />
             Mark all as read ({unreadCount})
@@ -39,7 +39,7 @@ export default function StudentNotificationsPage() {
           <div
             key={n.id}
             onClick={() => !n.read && markNotificationRead(n.id)}
-            className={`cursor-pointer rounded-2xl border p-5 transition-colors ${
+            className={`cursor-pointer rounded-lg border p-5 transition-colors ${
               n.read
                 ? "border-border bg-white"
                 : "border-brand/30 bg-brand-soft/40 hover:bg-brand-soft/60"

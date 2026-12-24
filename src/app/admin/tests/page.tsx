@@ -69,7 +69,7 @@ export default function AdminTestsPage() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center gap-1.5 self-start rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+          className="inline-flex items-center gap-1.5 self-start rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
         >
           <Plus className="h-4 w-4" />
           {showForm ? "Cancel" : "Build New Test"}
@@ -79,7 +79,7 @@ export default function AdminTestsPage() {
       {showForm && (
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-2xl border border-brand/20 bg-white p-6"
+          className="space-y-4 rounded-lg border border-brand/20 bg-white p-6"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -92,7 +92,7 @@ export default function AdminTestsPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Monthly Cumulative Test — January"
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
@@ -102,7 +102,7 @@ export default function AdminTestsPage() {
               <select
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -118,7 +118,7 @@ export default function AdminTestsPage() {
               <select
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm"
               >
                 {batches.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -136,7 +136,7 @@ export default function AdminTestsPage() {
                 min={5}
                 value={durationMin}
                 onChange={(e) => setDurationMin(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm tabular-nums"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm tabular-nums"
               />
             </div>
             <div className="flex items-end pb-2">
@@ -156,7 +156,7 @@ export default function AdminTestsPage() {
             <p className="text-xs font-semibold text-ink">
               Select Questions ({selectedQIds.length} selected)
             </p>
-            <div className="mt-2 max-h-52 space-y-2 overflow-y-auto rounded-xl border border-border bg-cream p-3">
+            <div className="mt-2 max-h-52 space-y-2 overflow-y-auto rounded-md border border-border bg-cream p-3">
               {questions.map((q) => (
                 <label
                   key={q.id}
@@ -178,7 +178,7 @@ export default function AdminTestsPage() {
 
           <button
             type="submit"
-            className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             Save Test Draft
           </button>
@@ -191,7 +191,7 @@ export default function AdminTestsPage() {
           return (
             <div
               key={test.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-white p-5 sm:flex-row sm:items-center"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -230,7 +230,7 @@ export default function AdminTestsPage() {
                 <button
                   type="button"
                   onClick={() => publishTest(test.id)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover"
                 >
                   <Send className="h-3.5 w-3.5" />
                   Publish & Notify Batch

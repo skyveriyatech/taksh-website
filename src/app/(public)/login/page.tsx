@@ -37,9 +37,9 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-md flex-col justify-center px-4 py-14 sm:px-6">
-      <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-lg border border-border bg-white p-6 shadow-sm sm:p-8">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Welcome Back
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-ink">
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@example.in"
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
               <div>
@@ -86,7 +86,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
             </>
@@ -104,7 +104,7 @@ export default function LoginPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="123456"
-                  className="w-full rounded-xl border border-border bg-cream py-2.5 pl-10 pr-4 text-center text-base font-semibold tracking-[0.35em] text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+                  className="w-full rounded-md border border-border bg-cream py-2.5 pl-10 pr-4 text-center text-base font-semibold tracking-[0.35em] text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
               </div>
             </div>
@@ -112,17 +112,16 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
           >
             {requires2FA ? "Verify & Open Admin Dashboard" : "Log in"}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        {/* Quick Demo Access */}
         <div className="mt-6 border-t border-border pt-5">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            Instant Frontend Preview
+          <p className="text-center text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+            Portal Access
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2.5">
             <button
@@ -131,10 +130,10 @@ export default function LoginPage() {
                 setDemoRole("student");
                 router.push("/student");
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-cream px-3 py-2.5 text-xs font-semibold text-ink hover:border-brand hover:bg-brand-soft transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
             >
-              <GraduationCap className="h-4 w-4 text-brand" />
-              Student View
+              <GraduationCap className="h-3.5 w-3.5 text-brand" />
+              Student Portal
             </button>
             <button
               type="button"
@@ -142,10 +141,10 @@ export default function LoginPage() {
                 setDemoRole("admin");
                 router.push("/admin");
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-cream px-3 py-2.5 text-xs font-semibold text-ink hover:border-brand hover:bg-brand-soft transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
             >
-              <ShieldCheck className="h-4 w-4 text-amber-600" />
-              Admin View
+              <ShieldCheck className="h-3.5 w-3.5 text-brand" />
+              Admin Console
             </button>
           </div>
         </div>

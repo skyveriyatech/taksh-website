@@ -24,7 +24,7 @@ export default function StudentResultsPage() {
       </div>
 
       {myAttempts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center">
+        <div className="rounded-lg border border-dashed border-border bg-white p-12 text-center">
           <p className="text-base font-semibold text-ink">No results yet</p>
           <p className="mt-1 text-sm text-ink-muted">
             Complete a live test to see your evaluated performance here.
@@ -42,7 +42,7 @@ export default function StudentResultsPage() {
             return (
               <div
                 key={attempt.id}
-                className="overflow-hidden rounded-2xl border border-border bg-white"
+                className="overflow-hidden rounded-lg border border-border bg-white"
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-border p-5 sm:flex-row sm:items-center sm:p-6">
                   <div>
@@ -80,13 +80,13 @@ export default function StudentResultsPage() {
                         </p>
                       </div>
                       {attempt.rank && (
-                        <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-center">
+                        <div className="rounded-md bg-amber-50 border border-amber-200 px-3.5 py-2 text-center">
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-800">
                             Rank
                           </p>
                           <p className="text-lg font-bold text-amber-900 tabular-nums">
                             #{attempt.rank}
-                            <span className="text-xs font-normal text-amber-700">
+                            <span className="text-xs font-normal text-ink-muted">
                               /{attempt.totalParticipants}
                             </span>
                           </p>
@@ -94,7 +94,7 @@ export default function StudentResultsPage() {
                       )}
                     </div>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800">
                       <Award className="h-4 w-4" />
                       Under teacher review
                     </span>
@@ -104,7 +104,7 @@ export default function StudentResultsPage() {
                 {published && (
                   <div className="p-5 sm:p-6 space-y-4">
                     {attempt.teacherRemark && (
-                      <div className="flex items-start gap-3 rounded-xl border border-brand/15 bg-brand-soft/60 p-4">
+                      <div className="flex items-start gap-3 rounded-md border border-brand/15 bg-brand-soft/60 p-4">
                         <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                         <div>
                           <p className="text-xs font-semibold text-brand">
@@ -127,7 +127,7 @@ export default function StudentResultsPage() {
                         return (
                           <div
                             key={ans.questionId}
-                            className="rounded-xl border border-border bg-cream p-4"
+                            className="rounded-md border border-border bg-cream p-4"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <p className="text-sm font-medium text-ink">

@@ -4,16 +4,16 @@
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-fraunces), Georgia, serif;
 
-  --color-cream: #fafaf7;
+  --color-cream: #f8f9fb;
   --color-surface: #ffffff;
-  --color-ink: #121826;
-  --color-ink-muted: #526071;
-  --color-border: #e5e7eb;
-  --color-brand: #1b3b6f;
-  --color-brand-hover: #142d56;
-  --color-brand-soft: #eef2f9;
-  --color-accent: #d97706;
-  --color-accent-soft: #fef3c7;
+  --color-ink: #111827;
+  --color-ink-muted: #525866;
+  --color-border: #e2e5ea;
+  --color-brand: #142640;
+  --color-brand-hover: #0e1c30;
+  --color-brand-soft: #f0f3f7;
+  --color-accent: #b45309;
+  --color-accent-soft: #fdf6ec;
 }
 
 @layer base {
@@ -24,7 +24,7 @@
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
@@ -38,13 +38,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle dot grid for academic hero backdrop */
-.bg-grid-subtle {
-  background-image: radial-gradient(rgba(27, 59, 111, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -54,7 +47,7 @@
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 9999px;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;

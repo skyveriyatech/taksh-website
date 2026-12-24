@@ -29,7 +29,7 @@ export default function StudentRecordingsPage() {
           return (
             <div
               key={rec.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white"
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-white"
             >
               <button
                 type="button"
@@ -72,7 +72,7 @@ export default function StudentRecordingsPage() {
       {/* Preview Modal */}
       {activeRec && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div className="w-full max-w-2xl overflow-hidden rounded-lg bg-white shadow-md">
             <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
               <p className="truncate text-sm font-semibold text-ink">
                 {activeRec.title}

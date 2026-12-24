@@ -49,7 +49,7 @@ export default function AdminNotificationsPage() {
 
       <form
         onSubmit={handleSend}
-        className="space-y-4 rounded-2xl border border-border bg-white p-6"
+        className="space-y-4 rounded-lg border border-border bg-white p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -71,7 +71,7 @@ export default function AdminNotificationsPage() {
                     : "Rohan Sharma"
                 );
               }}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2.5 text-sm"
             >
               <option value="all">All Students</option>
               <option value="course">One Course</option>
@@ -87,7 +87,7 @@ export default function AdminNotificationsPage() {
               type="text"
               value={audienceLabel}
               onChange={(e) => setAudienceLabel(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function AdminNotificationsPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Sunday Doubt Clinic Rescheduled"
-            className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
           />
         </div>
 
@@ -116,7 +116,7 @@ export default function AdminNotificationsPage() {
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder="Write a clear message for students..."
-            className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
           />
         </div>
 
@@ -140,7 +140,7 @@ export default function AdminNotificationsPage() {
             )}
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
             >
               <Send className="h-4 w-4" />
               Send Notice Now
@@ -156,7 +156,7 @@ export default function AdminNotificationsPage() {
         {notifications.map((n) => (
           <div
             key={n.id}
-            className="rounded-2xl border border-border bg-white p-5"
+            className="rounded-lg border border-border bg-white p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">

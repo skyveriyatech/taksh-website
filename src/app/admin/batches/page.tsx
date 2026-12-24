@@ -51,7 +51,7 @@ export default function AdminBatchesPage() {
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="inline-flex items-center gap-2 self-start rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             <Plus className="h-4 w-4" />
             {showForm ? "Cancel" : "Create Batch"}
@@ -61,7 +61,7 @@ export default function AdminBatchesPage() {
         {showForm && (
           <form
             onSubmit={handleAddBatch}
-            className="grid grid-cols-1 gap-4 rounded-2xl border border-brand/20 bg-white p-6 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-4 rounded-lg border border-brand/20 bg-white p-6 sm:grid-cols-2"
           >
             <div>
               <label className="block text-xs font-semibold text-ink">
@@ -70,7 +70,7 @@ export default function AdminBatchesPage() {
               <select
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -89,7 +89,7 @@ export default function AdminBatchesPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Feb 2027 Evening Batch"
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -100,7 +100,7 @@ export default function AdminBatchesPage() {
                 type="text"
                 value={scheduleText}
                 onChange={(e) => setScheduleText(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm"
               />
             </div>
             <div className="grid grid-cols-3 gap-3 sm:col-span-2">
@@ -112,7 +112,7 @@ export default function AdminBatchesPage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -123,7 +123,7 @@ export default function AdminBatchesPage() {
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -135,14 +135,14 @@ export default function AdminBatchesPage() {
                   min={1}
                   value={capacity}
                   onChange={(e) => setCapacity(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3 py-2 text-sm tabular-nums"
+                  className="mt-1.5 w-full rounded-md border border-border bg-cream px-3 py-2 text-sm tabular-nums"
                 />
               </div>
             </div>
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+                className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
               >
                 Save Batch
               </button>
@@ -156,7 +156,7 @@ export default function AdminBatchesPage() {
             return (
               <div
                 key={b.id}
-                className="rounded-2xl border border-border bg-white p-5"
+                className="rounded-lg border border-border bg-white p-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant={b.status === "active" ? "success" : "brand"}>
@@ -183,7 +183,7 @@ export default function AdminBatchesPage() {
       {/* Enrolment Requests */}
       <section className="space-y-4">
         <h3 className="text-lg font-semibold text-ink">Enrolment Requests</h3>
-        <div className="overflow-hidden rounded-2xl border border-border bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="border-b border-border bg-cream text-xs uppercase tracking-wider text-ink-muted">

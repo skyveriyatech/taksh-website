@@ -46,7 +46,7 @@ export default function CourseDetailPage() {
         </p>
         <Link
           href="/courses"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Courses
@@ -135,7 +135,7 @@ export default function CourseDetailPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Main content */}
           <div className="space-y-8 lg:col-span-8">
-            <section className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-ink">
                 Course Overview
               </h2>
@@ -160,7 +160,7 @@ export default function CourseDetailPage() {
             </section>
 
             {/* Syllabus */}
-            <section className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-ink">
                 Syllabus Breakdown
               </h2>
@@ -169,7 +169,7 @@ export default function CourseDetailPage() {
                   Detailed syllabus modules will be published shortly.
                 </p>
               ) : (
-                <div className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border">
+                <div className="mt-5 divide-y divide-border overflow-hidden rounded-md border border-border">
                   {course.syllabus.map((mod) => {
                     const isOpen = openModule === mod.id;
                     return (
@@ -180,7 +180,7 @@ export default function CourseDetailPage() {
                           className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50 transition-colors"
                         >
                           <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                               {mod.weeks}
                             </p>
                             <p className="mt-0.5 text-sm font-semibold text-ink sm:text-base">
@@ -211,12 +211,12 @@ export default function CourseDetailPage() {
             </section>
 
             {/* Faculty */}
-            <section className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-ink">
                 Your Instructor
               </h2>
               <div className="mt-4 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand font-display text-xl font-bold text-white">
+                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-brand font-display text-xl font-bold text-white">
                   {course.teacher
                     .split(" ")
                     .map((n) => n[0])
@@ -233,7 +233,7 @@ export default function CourseDetailPage() {
 
             {/* Course FAQs */}
             {course.faqs.length > 0 && (
-              <section className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+              <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
                 <h2 className="font-display text-2xl font-semibold text-ink">
                   Course FAQ
                 </h2>
@@ -241,7 +241,7 @@ export default function CourseDetailPage() {
                   {course.faqs.map((faq, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-border bg-cream p-4"
+                      className="rounded-md border border-border bg-cream p-4"
                     >
                       <p className="text-sm font-semibold text-ink">
                         {faq.question}
@@ -258,7 +258,7 @@ export default function CourseDetailPage() {
 
           {/* Sticky Enrolment Card */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <div className="sticky top-24 rounded-lg border border-border bg-white p-6 shadow-sm">
               <div className="flex items-end justify-between border-b border-border pb-4">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">
@@ -294,7 +294,7 @@ export default function CourseDetailPage() {
                             setSelectedBatchId(batch.id);
                             setFeedback(null);
                           }}
-                          className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
+                          className={`w-full rounded-md border p-3.5 text-left transition-colors ${
                             active
                               ? "border-brand bg-brand-soft/60"
                               : "border-border bg-white hover:bg-slate-50"
@@ -330,14 +330,14 @@ export default function CourseDetailPage() {
               <button
                 type="button"
                 onClick={handleEnrol}
-                className="mt-5 w-full rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+                className="mt-5 w-full rounded-md bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
               >
                 {courseBatches.length > 0 ? "Enrol in Selected Batch" : "Send Enquiry"}
               </button>
 
               {feedback && (
                 <div
-                  className={`mt-4 rounded-xl border p-3 text-xs leading-relaxed ${
+                  className={`mt-4 rounded-md border p-3 text-xs leading-relaxed ${
                     feedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                       : "border-amber-200 bg-amber-50 text-amber-800"

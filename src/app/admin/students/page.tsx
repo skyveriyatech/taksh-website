@@ -54,7 +54,7 @@ export default function AdminStudentsPage() {
         <button
           type="button"
           onClick={exportCsv}
-          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-border bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 self-start rounded-md border border-border bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:bg-slate-50"
         >
           <Download className="h-3.5 w-3.5" />
           Export CSV
@@ -68,11 +68,11 @@ export default function AdminStudentsPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by name, email, phone, or city..."
-          className="w-full rounded-xl border border-border bg-white py-2.5 pl-10 pr-4 text-sm text-ink focus:border-brand focus:outline-none"
+          className="w-full rounded-md border border-border bg-white py-2.5 pl-10 pr-4 text-sm text-ink focus:border-brand focus:outline-none"
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-white">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="border-b border-border bg-cream text-xs uppercase tracking-wider text-ink-muted">
@@ -97,7 +97,7 @@ export default function AdminStudentsPage() {
                         {s.email} · {s.phone}
                       </p>
                       {s.guardianName && (
-                        <p className="mt-0.5 text-[11px] text-amber-700">
+                        <p className="mt-0.5 text-[11px] text-ink-muted">
                           Guardian: {s.guardianName} (consent verified)
                         </p>
                       )}

@@ -40,7 +40,7 @@ export default function StudentProfilePage() {
 
       <form
         onSubmit={handleSave}
-        className="space-y-6 rounded-2xl border border-border bg-white p-6"
+        className="space-y-6 rounded-lg border border-border bg-white p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -51,7 +51,7 @@ export default function StudentProfilePage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -62,7 +62,7 @@ export default function StudentProfilePage() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function StudentProfilePage() {
               type="email"
               disabled
               value={currentUser?.email || "rohan.sharma@example.in"}
-              className="mt-1.5 w-full rounded-xl border border-border bg-slate-100 px-3.5 py-2.5 text-sm text-ink-muted"
+              className="mt-1.5 w-full rounded-md border border-border bg-slate-100 px-3.5 py-2.5 text-sm text-ink-muted"
             />
           </div>
           <div>
@@ -85,7 +85,7 @@ export default function StudentProfilePage() {
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function StudentProfilePage() {
             ).map(([key, label]) => (
               <label
                 key={key}
-                className="flex items-center justify-between rounded-xl border border-border bg-cream px-4 py-3 text-sm text-ink"
+                className="flex items-center justify-between rounded-md border border-border bg-cream px-4 py-3 text-sm text-ink"
               >
                 <span>{label}</span>
                 <input
@@ -125,7 +125,7 @@ export default function StudentProfilePage() {
         <div className="flex items-center gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             <Save className="h-4 w-4" />
             Save Changes
