@@ -162,8 +162,8 @@ export default function CoursesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((course) => (
-              <CourseCard key={course.id} course={course} />
+            {filtered.map((course, idx) => (
+              <CourseCard key={course.id} course={course} index={idx} />
             ))}
           </div>
         )}

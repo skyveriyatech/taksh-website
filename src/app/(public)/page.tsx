@@ -2,10 +2,19 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import { useTaksh } from "@/lib/store";
 import { CourseCard } from "@/components/CourseCard";
 import { formatISTDate } from "@/lib/format";
+
+const AUDIENCES = [
+  "Law Students",
+  "MBA Candidates",
+  "BFA & MFA Artists",
+  "Art Collectors",
+  "Curators",
+  "Gallery Principals",
+];
 
 export default function HomePage() {
   const { courses, batches, siteContent } = useTaksh();
@@ -16,140 +25,174 @@ export default function HomePage() {
   const upcomingBatches = batches.filter((b) => b.status !== "completed").slice(0, 4);
 
   return (
-    <div className="bg-white">
-      {/* Editorial Hero — no floating fake dashboard cards */}
+    <div className="bg-surface">
+      {/* Gallery-Grade Minimal Dramatic Hero */}
       <section className="border-b border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
                 {siteContent.heroEyebrow}
               </p>
 
-              <h1 className="mt-4 font-display text-4xl font-normal leading-[1.16] text-ink sm:text-5xl lg:text-[3.5rem]">
-                Structured learning,{" "}
-                <span className="text-highlight">live</span> with your mentor —
-                all in <span className="text-highlight">one place.</span>
+              <h1 className="mt-6 font-display text-4xl font-normal leading-[1.08] text-ink sm:text-6xl lg:text-[4.25rem]">
+                Where <span className="text-highlight">law</span>, capital, and
+                the <span className="text-highlight">art world</span> meet in
+                sharp focus.
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+              <p className="mt-7 max-w-xl text-[15px] leading-[1.7] text-ink-muted sm:text-base">
                 {siteContent.heroSubtitle}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-wrap items-center gap-5">
                 <Link
                   href="/courses"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-brand-hover transition-colors"
+                  className="inline-flex items-center gap-2.5 bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent"
                 >
-                  Explore Courses
-                  <ArrowRight className="h-4 w-4" />
+                  Explore Programs
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex items-center justify-center rounded-md border border-border bg-white px-6 py-3 text-sm font-medium text-ink hover:border-brand/40 transition-colors"
+                  className="inline-flex items-center gap-1.5 border-b border-ink pb-1 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  Register as Student
+                  Apply for a Seat
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="border-t border-border pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-5">
-                <div>
-                  <dt className="text-xs text-ink-muted">Published Courses</dt>
-                  <dd className="mt-0.5 font-display text-2xl font-semibold text-ink tabular-nums">
-                    {publishedCourses.length}
-                  </dd>
+            {/* Dramatic Obsidian Exhibition Index Plate */}
+            <div className="lg:col-span-4">
+              <div className="bg-ink p-7 text-cream">
+                <div className="flex items-center justify-between border-b border-white/15 pb-3.5 text-[10px] uppercase tracking-[0.22em] text-white/60">
+                  <span>Winter 2027 Season</span>
+                  <span>Live Online</span>
                 </div>
-                <div>
-                  <dt className="text-xs text-ink-muted">Live Format</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-ink">
-                    Zoom + Recordings
-                  </dd>
+                <div className="divide-y divide-white/10">
+                  {featuredCourses.map((c, idx) => (
+                    <Link
+                      key={c.id}
+                      href={`/courses/${c.slug}`}
+                      className="group flex items-start justify-between gap-3 py-4 transition-opacity hover:opacity-85"
+                    >
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#e5b5bc]">
+                          0{idx + 1} · {c.category}
+                        </p>
+                        <p className="mt-1 font-display text-lg leading-snug text-white">
+                          {c.title}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/40 transition-colors group-hover:text-white" />
+                    </Link>
+                  ))}
                 </div>
-                <div>
-                  <dt className="text-xs text-ink-muted">Assessments</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-ink">
-                    Timed tests & published ranks
-                  </dd>
+                <div className="mt-2 flex items-center justify-between border-t border-white/15 pt-4 text-[11px] text-white/60">
+                  <span>Capped at 15–25 fellows</span>
+                  <span className="tabular-nums">IST</span>
                 </div>
-              </dl>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Courses */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      {/* Audience Positioning Strip */}
+      <section className="border-b border-border bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink-muted">
+              Convened For
+            </span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {AUDIENCES.map((aud, i) => (
+                <React.Fragment key={aud}>
+                  <span className="font-display italic text-[17px] text-ink">
+                    {aud}
+                  </span>
+                  {i < AUDIENCES.length - 1 && (
+                    <span className="text-border hidden sm:inline">/</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Curated Programs Grid */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Academic Programs
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+              The Curriculum
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-normal leading-[1.2] text-ink sm:text-[2.25rem]">
-              Featured <span className="text-highlight">courses</span>
+            <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-ink sm:text-[2.75rem]">
+              Curated <span className="text-highlight">boutique</span> programs
             </h2>
           </div>
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors"
           >
-            View all {publishedCourses.length} courses
-            <ArrowRight className="h-4 w-4" />
+            All {publishedCourses.length} Programs
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featuredCourses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {featuredCourses.map((course, idx) => (
+            <CourseCard key={course.id} course={course} index={idx} />
           ))}
         </div>
       </section>
 
-      {/* How It Works — clean editorial columns with top hairline */}
+      {/* Editorial Method Strip */}
       <section className="border-y border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              How It Works
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+              The Format
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-normal leading-[1.2] text-ink sm:text-[2.25rem]">
-              One platform from enrolment to{" "}
-              <span className="text-highlight">results</span>
+            <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-ink sm:text-[2.6rem]">
+              Quiet rigor, built for people who{" "}
+              <span className="text-highlight">work</span> with art.
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                step: "01",
-                title: "Register & verify",
-                body: "Create your student account and verify your email. Under-18 students complete guardian consent during sign-up.",
+                num: "01",
+                title: "Intimate Seminars",
+                body: "Live Zoom salons capped at 15–25 fellows so every question, contract clause, or painting receives real attention.",
               },
               {
-                step: "02",
-                title: "Choose a batch",
-                body: "Review syllabus modules, faculty details, and IST timings, then submit your enrolment request.",
+                num: "02",
+                title: "Private Reading Room",
+                body: "Annotated consignment templates, auction compendiums, and heritage case dossiers served securely to your portal.",
               },
               {
-                step: "03",
-                title: "Attend live on Zoom",
-                body: "Join directly from your schedule when the link unlocks 10 minutes early. Recordings stay linked afterward.",
+                num: "03",
+                title: "Assessed Briefs",
+                body: "Timed evaluations and written legal memos, pricing strategies, or exhibition proposals — auto-saved and reviewed.",
               },
               {
-                step: "04",
-                title: "Tests & feedback",
-                body: "Take timed exams with auto-save across five question types. View scores, ranks, and remarks after publishing.",
+                num: "04",
+                title: "Direct Critique",
+                body: "Individual written commentary, cohort standings, and recordings archived for every session you attend.",
               },
             ].map((item) => (
-              <div key={item.step} className="border-t-2 border-brand/80 pt-5">
-                <p className="text-xs font-semibold tracking-wider text-ink-muted tabular-nums">
-                  {item.step}
+              <div key={item.num} className="border-t border-ink pt-5">
+                <p className="font-display italic text-lg text-accent tabular-nums">
+                  {item.num}
                 </p>
-                <h3 className="mt-2 text-base font-semibold text-ink">
+                <h3 className="mt-3 text-sm font-semibold uppercase tracking-[0.1em] text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                   {item.body}
                 </p>
               </div>
@@ -158,34 +201,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Upcoming Batches — crisp institutional table */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      {/* Upcoming Cohorts — Gallery Exhibition Schedule */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Timetable (IST)
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+              Calendar (IST)
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-normal leading-[1.2] text-ink sm:text-[2.25rem]">
-              Upcoming <span className="text-highlight">batches</span>
+            <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-ink sm:text-[2.6rem]">
+              Upcoming <span className="text-highlight">cohorts</span>
             </h2>
           </div>
           <Link
             href="/contact"
-            className="text-sm font-semibold text-brand hover:underline"
+            className="text-xs font-medium uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors"
           >
-            Enquire about schedules
+            Private Enquiry →
           </Link>
         </div>
 
-        <div className="mt-2 overflow-x-auto">
+        <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-ink-muted">
-                <th className="py-3.5 pr-4">Course & Batch</th>
-                <th className="py-3.5 px-4">Start Date</th>
-                <th className="py-3.5 px-4">Schedule</th>
-                <th className="py-3.5 px-4">Seats Left</th>
-                <th className="py-3.5 pl-4 text-right">Action</th>
+              <tr className="border-b border-border text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
+                <th className="py-4 pr-4">Program & Cohort</th>
+                <th className="py-4 px-4">Commences</th>
+                <th className="py-4 px-4">Schedule</th>
+                <th className="py-4 px-4">Seats</th>
+                <th className="py-4 pl-4 text-right">Admission</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -194,26 +237,31 @@ export default function HomePage() {
                 if (!course) return null;
                 const seatsLeft = Math.max(0, batch.capacity - batch.enrolledCount);
                 return (
-                  <tr key={batch.id} className="hover:bg-cream/60 transition-colors">
-                    <td className="py-4 pr-4">
-                      <p className="font-semibold text-ink">{course.title}</p>
-                      <p className="text-xs text-ink-muted">{batch.name}</p>
+                  <tr key={batch.id} className="group transition-colors hover:bg-cream">
+                    <td className="py-5 pr-4">
+                      <p className="font-display text-xl text-ink group-hover:text-accent transition-colors">
+                        {course.title}
+                      </p>
+                      <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-ink-muted">
+                        {batch.name}
+                      </p>
                     </td>
-                    <td className="py-4 px-4 text-ink-muted tabular-nums">
+                    <td className="py-5 px-4 text-xs text-ink tabular-nums">
                       {formatISTDate(batch.startDate)}
                     </td>
-                    <td className="py-4 px-4 text-ink-muted">
+                    <td className="py-5 px-4 text-xs text-ink-muted">
                       {batch.scheduleText}
                     </td>
-                    <td className="py-4 px-4 text-ink tabular-nums">
-                      {seatsLeft} / {batch.capacity}
+                    <td className="py-5 px-4 text-xs text-ink tabular-nums">
+                      {seatsLeft} remaining
                     </td>
-                    <td className="py-4 pl-4 text-right">
+                    <td className="py-5 pl-4 text-right">
                       <Link
                         href={`/courses/${course.slug}`}
-                        className="text-xs font-semibold text-brand hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.12em] text-ink hover:text-accent"
                       >
-                        Details →
+                        Reserve
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </td>
                   </tr>
@@ -224,35 +272,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials — flat editorial quote columns */}
-      <section className="border-y border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      {/* Dramatic Obsidian Testimonials Band */}
+      <section className="bg-ink text-cream">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="flex flex-col justify-between gap-2 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                Student Feedback
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#e5b5bc]">
+                Voices from the Room
               </p>
-              <h2 className="mt-1.5 font-display text-3xl font-normal leading-[1.2] text-ink sm:text-[2.25rem]">
-                What <span className="text-highlight">learners</span> say
+              <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-white sm:text-[2.6rem]">
+                Notes from <span className="italic text-[#e5b5bc]">past fellows</span>
               </h2>
             </div>
-            <p className="text-xs text-ink-muted">
-              Placeholder copy — update with real student reviews in Admin CMS.
+            <p className="text-[11px] text-white/45">
+              Placeholder copy — replace with real reviews in Admin CMS.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:divide-x md:divide-border">
+          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:divide-x md:divide-white/15">
             {siteContent.testimonials.map((t, idx) => (
               <figure
                 key={t.id}
-                className={idx === 0 ? "flex flex-col" : "flex flex-col md:pl-8"}
+                className={idx === 0 ? "flex flex-col" : "flex flex-col md:pl-10"}
               >
-                <blockquote className="flex-1 text-sm leading-relaxed text-ink">
+                <blockquote className="flex-1 font-display italic text-[22px] leading-[1.45] text-white/95">
                   “{t.quote}”
                 </blockquote>
-                <figcaption className="mt-5 border-t border-border/80 pt-3">
-                  <p className="text-sm font-semibold text-ink">{t.name}</p>
-                  <p className="text-xs text-ink-muted">{t.courseTitle}</p>
+                <figcaption className="mt-8 border-t border-white/10 pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                    {t.name}
+                  </p>
+                  <p className="mt-1 text-xs text-white/55">{t.courseTitle}</p>
                 </figcaption>
               </figure>
             ))}
@@ -260,14 +310,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      {/* Minimal FAQ */}
+      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="border-b border-border pb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            Questions
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+            Admissions Guide
           </p>
-          <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink">
-            Frequently asked questions
+          <h2 className="mt-2 font-display text-3xl font-normal text-ink sm:text-[2.5rem]">
+            Frequently <span className="text-highlight">asked</span>
           </h2>
         </div>
 
@@ -279,19 +329,19 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors"
+                  className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors"
                 >
-                  <span className="text-sm font-semibold text-ink sm:text-base">
+                  <span className="font-display text-xl text-ink">
                     {faq.question}
                   </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
-                      isOpen ? "rotate-180 text-brand" : ""
-                    }`}
-                  />
+                  {isOpen ? (
+                    <Minus className="h-4 w-4 shrink-0 text-accent" />
+                  ) : (
+                    <Plus className="h-4 w-4 shrink-0 text-ink-muted" />
+                  )}
                 </button>
                 {isOpen && (
-                  <div className="pb-5 text-sm leading-relaxed text-ink-muted">
+                  <div className="pb-6 text-sm leading-relaxed text-ink-muted max-w-2xl">
                     {faq.answer}
                   </div>
                 )}
@@ -301,31 +351,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Restrained Closing Band */}
+      {/* Closing Invitation */}
       <section className="border-t border-border bg-cream">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-center lg:px-8 lg:py-20">
           <div className="max-w-xl">
-            <h2 className="font-display text-3xl font-normal leading-[1.2] text-ink sm:text-[2.2rem]">
-              Admissions open for{" "}
-              <span className="text-highlight">upcoming batches</span>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
+              Winter 2027 Intake
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-ink sm:text-[2.6rem]">
+              Request a seat in the{" "}
+              <span className="text-highlight">next cohort.</span>
             </h2>
-            <p className="mt-2 text-sm text-ink-muted">
-              Register online to request a seat, or send an enquiry to our
-              admissions team for guidance on batch selection.
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Each program accepts a limited number of fellows across law,
+              business, fine arts, collecting, and curatorial practice.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/register"
-              className="rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-hover transition-colors"
+              className="bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent"
             >
-              Create Account
+              Register Now
             </Link>
             <Link
               href="/contact"
-              className="rounded-md border border-border bg-white px-5 py-2.5 text-sm font-medium text-ink hover:border-brand/40 transition-colors"
+              className="border-b border-ink pb-1 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              Contact Admissions
+              Speak With Admissions
             </Link>
           </div>
         </div>

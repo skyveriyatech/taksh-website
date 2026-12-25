@@ -9,11 +9,13 @@ export function BrandLogo({
   dark?: boolean;
 }) {
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <div className="inline-flex items-center gap-3 select-none">
       <div
         className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded font-display text-base font-semibold tracking-tight",
-          dark ? "bg-white text-brand" : "bg-brand text-white"
+          "flex h-7 w-7 shrink-0 items-center justify-center border font-display text-sm italic font-medium",
+          dark
+            ? "border-white/30 text-white"
+            : "border-ink text-ink"
         )}
       >
         T
@@ -22,7 +24,7 @@ export function BrandLogo({
         <div className="flex flex-col leading-none">
           <span
             className={cn(
-              "text-[15px] font-bold tracking-[0.14em] uppercase",
+              "text-[15px] font-semibold tracking-[0.26em] uppercase",
               dark ? "text-white" : "text-ink"
             )}
           >
@@ -30,11 +32,11 @@ export function BrandLogo({
           </span>
           <span
             className={cn(
-              "text-[10px] font-medium tracking-[0.18em] uppercase mt-0.5",
-              dark ? "text-white/60" : "text-ink-muted"
+              "text-[9px] font-medium tracking-[0.28em] uppercase mt-1",
+              dark ? "text-white/55" : "text-ink-muted"
             )}
           >
-            Studies
+            Art · Law · Market
           </span>
         </div>
       )}
