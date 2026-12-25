@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/format";
 
 export function LazyImage({
@@ -14,17 +14,19 @@ export function LazyImage({
   className?: string;
   priority?: boolean;
 }) {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#eeebe4]">
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 img-shimmer"
-        />
-      )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
@@ -32,8 +34,8 @@ export function LazyImage({
         fetchPriority={priority ? "high" : "auto"}
         onLoad={() => setLoaded(true)}
         className={cn(
-          "h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          loaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-[1.03] blur-xs",
+          "h-full w-full object-cover transition-opacity duration-200 ease-out",
+          loaded ? "opacity-100" : "opacity-0",
           className
         )}
       />
