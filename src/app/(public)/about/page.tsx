@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useTaksh } from "@/lib/store";
+import { LazyImage } from "@/components/ui/LazyImage";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function AboutPage() {
   const { siteContent } = useTaksh();
@@ -25,10 +27,10 @@ export default function AboutPage() {
           </p>
           <div className="mt-10 overflow-hidden border border-border bg-white">
             <div className="aspect-[21/9] w-full overflow-hidden">
-              <img
+              <LazyImage
                 src="/images/hero-gallery.jpg"
                 alt="Sunlit gallery interior"
-                className="h-full w-full object-cover"
+                priority
               />
             </div>
           </div>

@@ -45,7 +45,6 @@
   font-optical-sizing: auto;
 }
 
-/* Editorial gallery italic accent — oxblood ink with subtle champagne underline */
 .text-highlight {
   font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
@@ -57,6 +56,73 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Gallery entrance animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slowSettle {
+  from {
+    opacity: 0.6;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slow-settle {
+  animation: slowSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.img-shimmer {
+  background: linear-gradient(90deg, #eeebe4 25%, #f6f4ef 50%, #eeebe4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Smooth FAQ accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-slow-settle,
+  .img-shimmer {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Course } from "@/lib/types";
 import { formatINR } from "@/lib/format";
+import { LazyImage } from "./ui/LazyImage";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
@@ -18,15 +19,15 @@ export function CourseCard({
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group flex flex-col justify-between bg-white border border-border overflow-hidden transition-colors hover:border-ink"
+      className="group flex flex-col justify-between bg-white border border-border overflow-hidden transition-colors duration-300 hover:border-ink"
     >
       <div>
         {course.image && (
           <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
-            <img
+            <LazyImage
               src={course.image}
               alt={course.title}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              className="group-hover:scale-[1.045]"
             />
           </div>
         )}
@@ -44,10 +45,12 @@ export function CourseCard({
       </div>
 
       <div className="flex items-center justify-between border-t border-border px-5 py-3.5 text-xs">
-        <span className="text-ink-muted">{course.duration} · {course.mode}</span>
+        <span className="text-ink-muted">
+          {course.duration} · {course.mode}
+        </span>
         <span className="inline-flex items-center gap-1.5 font-medium text-ink tabular-nums group-hover:text-accent">
           {formatINR(course.fee)}
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </Link>
