@@ -23,6 +23,15 @@ export default function AboutPage() {
           <p className="mt-6 max-w-2xl text-base leading-[1.75] text-ink-muted">
             {siteContent.aboutBody}
           </p>
+          <div className="mt-10 overflow-hidden border border-border bg-white">
+            <div className="aspect-[21/9] w-full overflow-hidden">
+              <img
+                src="/images/hero-gallery.jpg"
+                alt="Sunlit gallery interior"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

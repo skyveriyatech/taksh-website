@@ -96,6 +96,23 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Full-width Editorial Gallery Plate */}
+          <figure className="mt-14 overflow-hidden border border-border bg-white">
+            <div className="aspect-[21/9] w-full overflow-hidden bg-cream">
+              <img
+                src="/images/hero-gallery.jpg"
+                alt="Minimalist contemporary art gallery interior"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+              <span>Plate 01 — Contemporary Exhibition Practice & Market Context</span>
+              <span className="font-display italic normal-case tracking-normal text-sm text-ink">
+                Mumbai · New Delhi · Live Worldwide
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

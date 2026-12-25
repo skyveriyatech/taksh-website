@@ -67,6 +67,7 @@ export interface Course {
   featured: boolean;
   status: CourseStatus;
   accentColor: string;
+  image?: string;
   studentsCount: number;
   highlights: string[];
   syllabus: SyllabusModule[];

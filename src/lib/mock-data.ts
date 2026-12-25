@@ -167,6 +167,7 @@ export const INITIAL_COURSES: Course[] = [
     featured: true,
     status: "published",
     accentColor: "#6E1F2A",
+    image: "/images/art-law.jpg",
     studentsCount: 28,
     highlights: [
       "Capped at 25 fellows for direct seminar discussion",
@@ -249,6 +250,7 @@ export const INITIAL_COURSES: Course[] = [
     featured: true,
     status: "published",
     accentColor: "#0E0E0D",
+    image: "/images/art-market.jpg",
     studentsCount: 34,
     highlights: [
       "Auction catalogue & hammer-price analysis workshops",
@@ -315,6 +317,7 @@ export const INITIAL_COURSES: Course[] = [
     featured: true,
     status: "published",
     accentColor: "#6E1F2A",
+    image: "/images/curatorial.jpg",
     studentsCount: 22,
     highlights: [
       "Studio critique & exhibition proposal review",
@@ -381,6 +384,7 @@ export const INITIAL_COURSES: Course[] = [
     featured: false,
     status: "published",
     accentColor: "#0E0E0D",
+    image: "/images/unsplash-sculpture.jpg",
     studentsCount: 19,
     highlights: [
       "Discreet, peer-level discussion format",
@@ -423,6 +427,7 @@ export const INITIAL_COURSES: Course[] = [
     featured: false,
     status: "published",
     accentColor: "#6E1F2A",
+    image: "/images/unsplash-studio.jpg",
     studentsCount: 41,
     highlights: [
       "Recorded HD seminars with downloadable case briefs",
