@@ -88,7 +88,7 @@ interface TakshStoreContextValue extends TakshStoreState {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = "taksh_platform_state_v3";
+const STORAGE_KEY = "taksh_platform_state_v6";
 
 const DEFAULT_STATE: TakshStoreState = {
   role: "visitor",
@@ -155,7 +155,7 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
   ): AuditLog[] => [
     {
       id: makeId("log"),
-      adminName: prev.currentUser?.name || "Supriya Nair",
+      adminName: prev.currentUser?.name || "Supriya Gaikwad",
       action,
       recordType,
       recordId,
@@ -333,7 +333,7 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
         ...data,
         id: makeId("not"),
         read: false,
-        senderName: prev.currentUser?.name || "Supriya Nair",
+        senderName: prev.currentUser?.name || "Supriya Gaikwad",
       };
       return {
         ...prev,
@@ -418,7 +418,7 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
         sendAt: new Date().toISOString(),
         emailSent: true,
         read: false,
-        senderName: prev.currentUser?.name || "Supriya Nair",
+        senderName: prev.currentUser?.name || "Supriya Gaikwad",
       };
       return {
         ...prev,
@@ -513,7 +513,7 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
         sendAt: new Date().toISOString(),
         emailSent: true,
         read: false,
-        senderName: prev.currentUser?.name || "Supriya Nair",
+        senderName: prev.currentUser?.name || "Supriya Gaikwad",
       };
       return {
         ...prev,
@@ -566,7 +566,7 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
         sendAt: publishedAt,
         emailSent: true,
         read: false,
-        senderName: prev.currentUser?.name || "Supriya Nair",
+        senderName: prev.currentUser?.name || "Supriya Gaikwad",
       };
       return {
         ...prev,

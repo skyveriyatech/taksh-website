@@ -29,14 +29,14 @@ function addDays(d: number): string {
 export const INITIAL_USERS: User[] = [
   {
     id: "usr-admin-1",
-    name: "Supriya Nair",
+    name: "Supriya Gaikwad",
     email: "supriya@takshstudies.com",
     phone: "+91 98201 44510",
     role: "admin",
     status: "active",
     emailVerifiedAt: "2026-10-01T08:00:00Z",
     createdAt: "2026-10-01T08:00:00Z",
-    avatarInitials: "SN",
+    avatarInitials: "SG",
     city: "Mumbai",
     notificationPrefs: {
       classReminders: true,
@@ -151,8 +151,8 @@ export const INITIAL_USERS: User[] = [
 export const INITIAL_COURSES: Course[] = [
   {
     id: "crs-1",
-    slug: "art-law-provenance-heritage",
-    title: "Art Law, Provenance & Cultural Heritage",
+    slug: "art-law-authentication-provenance",
+    title: "Art Law, Authentication & Provenance",
     subtitle:
       "Authenticity disputes, export regulation, gallery consignment contracts, and due diligence for high-value works.",
     category: "Art Law",
@@ -160,13 +160,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Live",
     description:
       "An intimate 8-week live seminar crafted for law students, art lawyers, collectors, and gallery principals. Examine real Indian and international disputes across title verification, antiquity export rules, consignment agreements, forgery liability, and moral rights.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "8 weeks",
     fee: 18500,
     featured: true,
     status: "published",
-    accentColor: "#6E1F2A",
+    accentColor: "#003B26",
     image: "/images/art-law.jpg",
     studentsCount: 28,
     highlights: [
@@ -234,8 +234,8 @@ export const INITIAL_COURSES: Course[] = [
   },
   {
     id: "crs-2",
-    slug: "art-market-economics-gallery-strategy",
-    title: "Art Market Economics & Gallery Strategy",
+    slug: "art-business-entrepreneurship",
+    title: "Art Business & Entrepreneurship",
     subtitle:
       "Primary vs. secondary pricing, auction dynamics, collector psychology, and running a sustainable art business.",
     category: "Art Business",
@@ -243,13 +243,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Live",
     description:
       "Built for MBA candidates, gallery directors, art advisors, and culturally minded investors. Dissect how art acquires financial and symbolic value — from studio pricing and art fair economics to auction guarantees, advisory retainers, and South Asian market trends.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "6 weeks",
     fee: 16500,
-    featured: true,
+    featured: false,
     status: "published",
-    accentColor: "#0E0E0D",
+    accentColor: "#003B26",
     image: "/images/art-market.jpg",
     studentsCount: 34,
     highlights: [
@@ -310,13 +310,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Hybrid",
     description:
       "A boutique atelier designed for BFA and MFA students, independent curators, and museum researchers. Move beyond theory into real exhibition architecture — writing sharp curatorial statements, managing loan requests, working with artists, and designing public programs.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "8 weeks",
     fee: 15000,
-    featured: true,
-    status: "published",
-    accentColor: "#6E1F2A",
+    featured: false,
+    status: "draft",
+    accentColor: "#003B26",
     image: "/images/curatorial.jpg",
     studentsCount: 22,
     highlights: [
@@ -377,13 +377,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Live",
     description:
       "Designed for first-time patrons, family offices, and established collectors refining their focus. Learn the quiet disciplines behind enduring collections: eye training, conservation, framing, documentation, auction bidding strategy, and legacy planning.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "5 weeks",
     fee: 19500,
     featured: false,
-    status: "published",
-    accentColor: "#0E0E0D",
+    status: "draft",
+    accentColor: "#003B26",
     image: "/images/unsplash-sculpture.jpg",
     studentsCount: 19,
     highlights: [
@@ -420,13 +420,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Recorded",
     description:
       "A focused self-paced seminar for IP lawyers, studios, MFA graduates, and creative founders navigating copyright infringement, artist resale royalties, digital reproduction rights, and generative AI disputes.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "4 weeks",
     fee: 9500,
     featured: false,
-    status: "published",
-    accentColor: "#6E1F2A",
+    status: "draft",
+    accentColor: "#003B26",
     image: "/images/unsplash-studio.jpg",
     studentsCount: 41,
     highlights: [
@@ -462,13 +462,13 @@ export const INITIAL_COURSES: Course[] = [
     mode: "Live",
     description:
       "Upcoming boutique cohort exploring private museum foundations, board governance, conflict-of-interest ethics, and cross-border cultural philanthropy.",
-    teacher: "Supriya Nair",
-    teacherRole: "Founder & Program Director",
+    teacher: "Supriya Gaikwad",
+    teacherRole: "Founder",
     duration: "6 weeks",
     fee: 22000,
     featured: false,
     status: "draft",
-    accentColor: "#0E0E0D",
+    accentColor: "#003B26",
     studentsCount: 0,
     highlights: ["Trust structuring", "Museum board ethics"],
     syllabus: [],
@@ -623,7 +623,7 @@ export const INITIAL_CLASSES: LiveClass[] = [
     durationMin: 90,
     zoomMeetingId: "842 9104 3328",
     status: "scheduled",
-    instructor: "Supriya Nair",
+    instructor: "Supriya Gaikwad",
     attendanceCount: 0,
     totalEnrolled: 19,
   },
@@ -637,7 +637,7 @@ export const INITIAL_CLASSES: LiveClass[] = [
     durationMin: 120,
     zoomMeetingId: "871 4402 9155",
     status: "scheduled",
-    instructor: "Supriya Nair",
+    instructor: "Supriya Gaikwad",
     attendanceCount: 0,
     totalEnrolled: 17,
   },
@@ -651,7 +651,7 @@ export const INITIAL_CLASSES: LiveClass[] = [
     durationMin: 105,
     zoomMeetingId: "899 2210 6412",
     status: "scheduled",
-    instructor: "Supriya Nair",
+    instructor: "Supriya Gaikwad",
     attendanceCount: 0,
     totalEnrolled: 14,
   },
@@ -667,7 +667,7 @@ export const INITIAL_CLASSES: LiveClass[] = [
     status: "completed",
     recordingUrl: "https://takshstudies.com/recordings/cls-4",
     recordingDuration: "1h 28m",
-    instructor: "Supriya Nair",
+    instructor: "Supriya Gaikwad",
     attendanceCount: 18,
     totalEnrolled: 19,
   },
@@ -683,7 +683,7 @@ export const INITIAL_CLASSES: LiveClass[] = [
     status: "completed",
     recordingUrl: "https://takshstudies.com/recordings/cls-5",
     recordingDuration: "1h 32m",
-    instructor: "Supriya Nair",
+    instructor: "Supriya Gaikwad",
     attendanceCount: 16,
     totalEnrolled: 17,
   },
@@ -942,7 +942,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     sendAt: addHours(-2),
     emailSent: true,
     read: false,
-    senderName: "Supriya Nair",
+    senderName: "Supriya Gaikwad",
   },
   {
     id: "not-3",
@@ -954,7 +954,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     sendAt: addDays(-4),
     emailSent: true,
     read: true,
-    senderName: "Supriya Nair",
+    senderName: "Supriya Gaikwad",
   },
   {
     id: "not-4",
@@ -966,7 +966,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     sendAt: addDays(-1),
     emailSent: false,
     read: true,
-    senderName: "Supriya Nair",
+    senderName: "Supriya Gaikwad",
   },
 ];
 
@@ -998,7 +998,7 @@ export const INITIAL_ENQUIRIES: Enquiry[] = [
 export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   {
     id: "log-1",
-    adminName: "Supriya Nair",
+    adminName: "Supriya Gaikwad",
     action: "Published Results",
     recordType: "Result",
     recordId: "tst-3",
@@ -1008,7 +1008,7 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   },
   {
     id: "log-2",
-    adminName: "Supriya Nair",
+    adminName: "Supriya Gaikwad",
     action: "Scheduled Seminar",
     recordType: "Live Class",
     recordId: "cls-1",
@@ -1018,7 +1018,7 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   },
   {
     id: "log-3",
-    adminName: "Supriya Nair",
+    adminName: "Supriya Gaikwad",
     action: "Updated Positioning Copy",
     recordType: "Website Content",
     recordId: "home.hero",
@@ -1030,20 +1030,23 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
 
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementBar:
-    "Winter 2027 admissions open — Boutique live cohorts capped at 15–25 fellows",
-  heroEyebrow: "Boutique Academy · Art, Law & Market",
+    "",
+  heroEyebrow:
+    "School of Applied Studies",
   heroTitle:
-    "Where law, capital, and the art world meet in sharp focus.",
+    "Where applied knowledge becomes mastery",
   heroSubtitle:
-    "Intimate live seminars for law and MBA students, BFA/MFA artists, collectors, and curators. Practical case dossiers, direct faculty critique, and timed assessments — without the noise of mass-market platforms.",
+    "TAKSH is a school for the professional art world. Our certificate programmes connect art, law and business, turning academic knowledge into practice.",
   aboutHeading:
-    "A private reading room for the business, law, and curation of art.",
+    "One school for art, law and business",
   aboutBody:
-    "TAKSH exists for the people who shape the art ecosystem behind the scenes — future art lawyers, strategists, curators, and serious collectors. Rather than sprawling pre-recorded libraries, we convene small live cohorts around real disputes, contracts, auction dynamics, and exhibition making.",
+    "At TAKSH, learners first study the core principles and then apply them to real artworks, legal cases and market practice. For artists, lawyers, management graduates and aspiring curators or gallerists, TAKSH opens the door to the professional world behind every artwork.",
   contactEmail: "info@takshstudies.com",
   supportEmail: "director@takshstudies.com",
-  contactPhone: "+91 98201 44510",
-  officeAddress: "Mumbai & New Delhi · Live Online Worldwide",
+  contactPhone:
+    "+91 74000 32221",
+  officeAddress:
+    "Mumbai",
   officeHours: "Monday – Saturday · 10:00 AM – 6:30 PM IST",
   faqs: [
     {

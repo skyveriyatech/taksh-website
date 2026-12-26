@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Hanken_Grotesk, Marcellus } from "next/font/google";
 import "./globals.css";
 import { TakshProvider } from "@/lib/store";
 
-const inter = Inter({
+const body = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
 });
 
-const newsreader = Newsreader({
+const display = Marcellus({
   subsets: ["latin"],
-  variable: "--font-newsreader",
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  variable: "--font-display",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
-  title: "TAKSH — Live Classes, Timed Tests & Learning Platform",
+  title: "TAKSH School of Applied Studies | Art, Law and Business",
   description:
-    "Register, attend live Zoom classes, access recordings and study materials, take timed online tests, and track results on one mobile-first platform.",
+    "TAKSH is an interdisciplinary school in Mumbai that connects art, law and business, turning academic knowledge into professional practice.",
 };
 
 export default function RootLayout({
@@ -28,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-ink antialiased">
         <TakshProvider>{children}</TakshProvider>
       </body>

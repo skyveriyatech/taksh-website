@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
 
-  /* Gallery Alabaster + Obsidian + Deep Oxblood */
-  --color-cream: #faf9f6;
+  /* TAKSH forest green and gold, sampled from the logo */
+  --color-cream: #f4f6f3;
   --color-surface: #ffffff;
-  --color-ink: #0e0e0d;
-  --color-ink-muted: #5e5b55;
-  --color-border: #e4e1da;
-  --color-brand: #0e0e0d;
-  --color-brand-hover: #262522;
-  --color-brand-soft: #f3f1ec;
-  --color-accent: #6e1f2a;
-  --color-accent-soft: #f7eff0;
+  --color-ink: #0d2119;
+  --color-ink-muted: #475a51;
+  --color-border: #d5ddd8;
+  --color-brand: #003b26;
+  --color-brand-hover: #00553a;
+  --color-brand-soft: #e6efea;
+  --color-accent: #855c06;
+  --color-accent-soft: #fbf3df;
+  --color-gold: #e8b030;
 }
 
 @layer base {
@@ -28,30 +29,90 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    letter-spacing: -0.006em;
+    }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: #6e1f2a;
-    color: #faf9f6;
+    background-color: #e8b030;
+    color: #0d2119;
   }
 }
 
 .font-display {
-  font-family: var(--font-newsreader), Georgia, serif;
-  letter-spacing: -0.012em;
-  word-spacing: 0.02em;
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 400;
   line-height: 1.12;
-  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  .h-section {
+    font-family: var(--font-display), "Times New Roman", serif;
+    font-size: clamp(2rem, 3.9vw, 3.25rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid transparent;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold:hover { background: #f5c44d; }
+  .btn-green { background: var(--color-brand); color: #fff; }
+  .btn-green:hover { background: var(--color-brand-hover); }
+  .btn-line { border-color: var(--color-brand); color: var(--color-brand); }
+  .btn-line:hover { background: var(--color-brand); color: #fff; }
+  .btn-line-light { border-color: rgb(255 255 255 / 0.5); color: #fff; }
+  .btn-line-light:hover { background: #fff; color: var(--color-brand); }
+
+  .field {
+    margin-top: 0.4rem;
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid #8fa097;
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    border-color: var(--color-brand);
+    outline: 2px solid var(--color-brand);
+    outline-offset: 0;
+  }
+}
+
+/* The diagonal of the logo's crossbar-less A, used to cut photographs */
+.slant-l { clip-path: polygon(0 0, 100% 0, calc(100% - clamp(28px, 7vw, 100px)) 100%, 0 100%); }
+.slant-r { clip-path: polygon(clamp(28px, 7vw, 100px) 0, 100% 0, 100% 100%, 0 100%); }
+.slant-l.portrait { clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 0 100%); }
+.slant-r.portrait { clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%); }
+.hero-photo { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 48px)); }
+@media (min-width: 1024px) {
+  .hero-photo { clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
 }
 
 .text-highlight {
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  color: #6e1f2a;
-  border-bottom: 1.5px solid rgba(110, 31, 42, 0.35);
-  padding-bottom: 0.03em;
+  color: inherit;
 }
 
 .tabular-nums {
@@ -99,7 +160,7 @@
 }
 
 .img-shimmer {
-  background: linear-gradient(90deg, #eeebe4 25%, #f6f4ef 50%, #eeebe4 75%);
+  background: linear-gradient(90deg, #e6ebe8 25%, #f2f5f3 50%, #e6ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }
@@ -133,9 +194,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d3cec4;
+  background: #a9b8b0;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9f998d;
+  background: #7b8d84;
 }

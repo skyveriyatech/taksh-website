@@ -34,9 +34,9 @@ export function DashboardShell({
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const displayName =
-    currentUser?.name || (portal === "admin" ? "Supriya Nair" : "Rohan Sharma");
+    currentUser?.name || (portal === "admin" ? "Supriya Gaikwad" : "Rohan Sharma");
   const displayInitials =
-    currentUser?.avatarInitials || (portal === "admin" ? "SN" : "RS");
+    currentUser?.avatarInitials || (portal === "admin" ? "SG" : "RS");
 
   const switchPortal = (target: "student" | "admin") => {
     setDemoRole(target);

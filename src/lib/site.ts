@@ -1,0 +1,147 @@
+/**
+ * Public website copy, taken from the client's live site (takshstudies.com).
+ * Contact details and hero text live in the CMS store (see INITIAL_SITE_CONTENT).
+ */
+
+export const SOCIAL_LINKS = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/taksh.school",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61594828777680",
+  },
+];
+
+export const AUDIENCES = [
+  {
+    name: "Law students",
+    body: "You know how to read a contract. Now read one where the asset is a painting, the seller is an estate, and the ownership record has a hole in it.",
+    programme: "art-law-authentication-provenance",
+  },
+  {
+    name: "MBA students",
+    body: "Few markets are as strange as this one. Learn how a work with no earnings and no equal gets a price, and how a gallery makes a business of it.",
+    programme: "art-business-entrepreneurship",
+  },
+  {
+    name: "BFA and MFA students",
+    body: "You make the work. Learn what happens after it leaves the studio: how it is priced, placed and sold, and which rights stay with you.",
+    programme: "art-business-entrepreneurship",
+  },
+  {
+    name: "Collectors",
+    body: "Buy with your eyes open. Learn to question authenticity, trace ownership and understand what you are signing before you fall in love.",
+    programme: "art-law-authentication-provenance",
+  },
+  {
+    name: "Curators and gallerists",
+    body: "Every exhibition rests on loans, titles and trust. Bring legal and commercial judgment to the work you already do with artists.",
+    programme: "art-business-entrepreneurship",
+  },
+];
+
+export const APPROACH = [
+  {
+    title: "One school, three disciplines",
+    body: "Art, law, and business, studied not as separate subjects but as one connected practice.",
+  },
+  {
+    title: "Practice-led",
+    body: "Every principle tested against real contracts, real provenance disputes, and the realities of the art world it was meant to serve.",
+  },
+  {
+    title: "Industry-informed",
+    body: "Built in conversation with galleries, auction houses, collectors, and legal practitioners shaping India’s art ecosystem today.",
+  },
+  {
+    title: "Rooted in India’s art world",
+    body: "TAKSH is built for the Indian art market. Our programmes show how it works, with lessons from around the world.",
+  },
+];
+
+export const OUTCOMES = [
+  {
+    title: "Intellectual depth",
+    body: "Understand the legal, cultural, managerial, and commercial forces shaping the art world.",
+  },
+  {
+    title: "Practical fluency",
+    body: "Apply knowledge to real cases, projects, markets, institutions, and professional contexts.",
+  },
+  {
+    title: "Professional insight",
+    body: "Develop the ability to assess authenticity, value, opportunity, risk, and context with greater clarity.",
+  },
+  {
+    title: "Industry perspective",
+    body: "Learn through practitioners, specialists, case studies, and contemporary industry realities.",
+  },
+  {
+    title: "A TAKSH credential",
+    body: "Earn a TAKSH Certificate upon successful completion of your programme.",
+  },
+  {
+    title: "Confidence to navigate the field",
+    body: "Build the judgment and perspective to enter, develop, or advance within art, culture, and heritage.",
+  },
+];
+
+export interface TeamMember {
+  slug: string;
+  name: string;
+  role: string;
+  summary: string;
+  image: string;
+  bio: string[];
+}
+
+export const TEAM: TeamMember[] = [
+  {
+    slug: "supriya-gaikwad",
+    name: "Adv. Supriya Gaikwad",
+    role: "Founder",
+    summary: "Art advisory, authentication and provenance",
+    image: "/images/team/supriya-gaikwad.jpg",
+    bio: [
+      "Supriya Gaikwad has been part of the Indian art world since 2013, working across fine art sales, art advisory, and authentication and provenance, with collectors and artist estates. Years of close engagement with artworks have given her a practical understanding of what the market often leaves unspoken: authenticity, provenance, ownership, valuation, and the legal and commercial considerations behind art transactions.",
+      "She holds an MBA in Marketing, an LLB, and an LLM in Business Law from the University of Mumbai, and has qualified UGC-NET in Management. She has taught Marketing at business schools for five years as an Assistant Professor.",
+      "TAKSH grew from a gap she saw repeatedly: people entering the art world with passion but without enough professional knowledge or guidance. This led her to create TAKSH and shape its academic direction through practice-led programmes that prepare learners for careers across art, law, and business. She believes the art world deserves the same professional standards as any other industry, and that it starts with how people are trained.",
+    ],
+  },
+  {
+    slug: "rageshree-ranade",
+    name: "Rageshree Ranade",
+    role: "Advisor",
+    summary: "Visual artist, writer, editor and curator",
+    image: "/images/team/rageshree-ranade.jpg",
+    bio: [
+      "Rageshree Ranade is a visual artist, writer, editor, and curator based between New Delhi and Jabalpur, with over a decade of experience in India’s contemporary art landscape.",
+      "As Founder & Director of Art Beyond Contemporary, she works towards empowering artists and fostering critical dialogue around contemporary art and culture. She has collaborated with leading art platforms, institutions, and educational initiatives, mentoring students through lectures, counselling, and talks.",
+      "As an Advisor to TAKSH, she brings expertise in art writing, curation, and cultural discourse, contributing to a curriculum grounded in contemporary art practice. She holds an M.F.A. from Shiv Nadar University and a B.V.A. from Maharaja Sayajirao University.",
+    ],
+  },
+  {
+    slug: "prakash-bal-joshi",
+    name: "Prakash Bal Joshi",
+    role: "Advisor",
+    summary: "Artist, author and journalist",
+    image: "/images/team/prakash-bal-joshi.jpg",
+    bio: [
+      "Prakash Bal Joshi is a distinguished artist, author and journalist with over four decades of experience across journalism, creative writing and the visual arts. His artistic practice, marked by spontaneity and expressive energy, has received international recognition through solo and group exhibitions across India, Europe, the United States and other global art centres.",
+      "He has served as Chairman of the historic Artists Centre, Mumbai, and his abstract paintings have been the subject of academic research. His literary works include Mirror in the Hall, प्रकाश बाळ जोशी यांच्या कथा and Gateway, which received the Best Literature Award from the Government of Maharashtra. He has also served on an international art jury.",
+    ],
+  },
+  {
+    slug: "padmanabh-bendre",
+    name: "Padmanabh Bendre",
+    role: "Advisor",
+    summary: "Senior artist and Bendre Foundation trustee",
+    image: "/images/team/padmanabh-bendre.jpg",
+    bio: [
+      "Padmanabh Bendre is a senior Indian artist based in Mumbai and the son of eminent modernist N. S. Bendre. Trained in architecture and town planning, his practice brings together a strong understanding of space, structure and composition.",
+      "His artistic journey spans abstraction, pointillism, figurative art, collage and graphic forms, with his work exhibited extensively across India and internationally. He also serves as a Trustee of the Bendre Foundation, continuing his engagement with art, culture and the legacy of one of India’s notable modernist artists.",
+    ],
+  },
+];

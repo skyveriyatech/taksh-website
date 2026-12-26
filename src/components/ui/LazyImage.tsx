@@ -24,7 +24,7 @@ export function LazyImage({
   }, [src]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#eeebe4]">
+    <div className="relative h-full w-full overflow-hidden bg-[#e6ebe8]">
       <img
         ref={imgRef}
         src={src}

@@ -1,232 +1,153 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mail, Phone, MapPin, Clock, CheckCircle2, Send } from "lucide-react";
+import React, { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTaksh } from "@/lib/store";
+import { PageHero } from "@/components/PageHero";
 
-export default function ContactPage() {
+const EMPTY = { name: "", email: "", phone: "", message: "" };
+
+function ContactForm() {
   const { siteContent, courses, addEnquiry } = useTaksh();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const slug = useSearchParams().get("programme");
+  const programmes = courses.filter((c) => c.status === "published");
+  const [form, setForm] = useState(EMPTY);
   const [courseInterest, setCourseInterest] = useState(
-    courses.find((c) => c.status === "published")?.title || "General Enquiry"
+    programmes.find((c) => c.slug === slug)?.title || "General Enquiry"
   );
-  const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  const bind = (key: keyof typeof EMPTY) => ({
+    id: `enquiry-${key}`,
+    name: key,
+    value: form[key],
+    onChange: (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => setForm((f) => ({ ...f, [key]: e.target.value })),
+    className: "field",
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
     addEnquiry({
-      name: name.trim(),
-      email: email.trim(),
-      phone: phone.trim() || "Not provided",
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim() || "Not provided",
       courseInterest,
-      message: message.trim(),
+      message: form.message.trim(),
     });
     setSubmitted(true);
-    setName("");
-    setEmail("");
-    setPhone("");
-    setMessage("");
+    setForm(EMPTY);
   };
 
+  if (submitted) {
+    return (
+      <div role="status" className="border-t-4 border-gold bg-cream p-8 sm:p-12">
+        <h2 className="font-display text-3xl text-brand">Thank you</h2>
+        <p className="mt-3 text-lg text-ink-muted">
+          We have your enquiry and will reply by email. If it is urgent, call{" "}
+          {siteContent.contactPhone}.
+        </p>
+        <button
+          type="button"
+          onClick={() => setSubmitted(false)}
+          className="btn btn-line mt-8"
+        >
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="bg-cream pb-20">
-      <div className="border-b border-border bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-            Contact & Admissions
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Send us an enquiry
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
-            Questions about courses, batch timings, fees, or technical access?
-            Our team responds within one business day.
-          </p>
-        </div>
+    <form onSubmit={handleSubmit} className="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label htmlFor="enquiry-name" className="font-medium">Name</label>
+        <input type="text" required autoComplete="name" {...bind("name")} />
       </div>
+      <div>
+        <label htmlFor="enquiry-email" className="font-medium">Email</label>
+        <input type="email" required autoComplete="email" {...bind("email")} />
+      </div>
+      <div>
+        <label htmlFor="enquiry-phone" className="font-medium">
+          Phone <span className="font-normal text-ink-muted">(optional)</span>
+        </label>
+        <input type="tel" autoComplete="tel" {...bind("phone")} />
+      </div>
+      <div>
+        <label htmlFor="enquiry-subject" className="font-medium">Subject</label>
+        <select
+          id="enquiry-subject"
+          value={courseInterest}
+          onChange={(e) => setCourseInterest(e.target.value)}
+          className="field"
+        >
+          <option value="General Enquiry">General enquiry</option>
+          {programmes.map((c) => (
+            <option key={c.id} value={c.title}>{c.title}</option>
+          ))}
+        </select>
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="enquiry-message" className="font-medium">Message</label>
+        <textarea required rows={6} {...bind("message")} />
+      </div>
+      <div className="sm:col-span-2">
+        <button type="submit" className="btn btn-green w-full sm:w-auto">
+          Send enquiry
+        </button>
+      </div>
+    </form>
+  );
+}
 
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Contact Details */}
-          <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-lg border border-border bg-white p-6">
-              <h2 className="font-display text-xl font-semibold text-ink">
-                Direct Contact
-              </h2>
-              <ul className="mt-5 space-y-4 text-sm">
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium text-ink-muted">
-                      General Enquiries
-                    </p>
-                    <a
-                      href={`mailto:${siteContent.contactEmail}`}
-                      className="font-semibold text-ink hover:text-brand"
-                    >
-                      {siteContent.contactEmail}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                    <Phone className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium text-ink-muted">Phone</p>
-                    <p className="font-semibold text-ink">
-                      {siteContent.contactPhone}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium text-ink-muted">Location</p>
-                    <p className="font-semibold text-ink">
-                      {siteContent.officeAddress}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                    <Clock className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium text-ink-muted">Hours</p>
-                    <p className="font-semibold text-ink">
-                      {siteContent.officeHours}
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
+export default function ContactPage() {
+  const { siteContent } = useTaksh();
+  const details = [
+    {
+      label: "Email",
+      value: siteContent.contactEmail,
+      href: `mailto:${siteContent.contactEmail}`,
+    },
+    {
+      label: "Phone",
+      value: siteContent.contactPhone,
+      href: `tel:${siteContent.contactPhone.replace(/\s/g, "")}`,
+    },
+    { label: "Location", value: siteContent.officeAddress },
+  ];
 
-          {/* Enquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-lg border border-border bg-white p-6 sm:p-8">
-              {submitted ? (
-                <div className="py-10 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                    <CheckCircle2 className="h-7 w-7" />
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
-                    Enquiry received
-                  </h3>
-                  <p className="mt-2 max-w-md mx-auto text-sm text-ink-muted">
-                    Thank you for reaching out. Your message has been logged for{" "}
-                    <strong>{siteContent.contactEmail}</strong> and our team will
-                    get back to you shortly.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="mt-6 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
-                  >
-                    Send another enquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-semibold text-ink">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Priya Menon"
-                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-ink">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.in"
-                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-semibold text-ink">
-                        Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXX XXXXX"
-                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-ink">
-                        Course of Interest
-                      </label>
-                      <select
-                        value={courseInterest}
-                        onChange={(e) => setCourseInterest(e.target.value)}
-                        className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-                      >
-                        <option value="General Enquiry">General Enquiry</option>
-                        {courses
-                          .filter((c) => c.status === "published")
-                          .map((c) => (
-                            <option key={c.id} value={c.title}>
-                              {c.title}
-                            </option>
-                          ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-ink">
-                      Your Message *
-                    </label>
-                    <textarea
-                      required
-                      rows={5}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell us about the batch timing, level, or questions you have..."
-                      className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors sm:w-auto"
-                  >
-                    <Send className="h-4 w-4" />
-                    Submit Enquiry
-                  </button>
-                </form>
-              )}
-            </div>
+  return (
+    <>
+      <PageHero
+        title="We would love to hear from you"
+        intro="Whether you’re exploring a programme, seeking academic guidance, or looking to learn more about TAKSH, we’d be pleased to hear from you."
+      />
+      <section className="py-16 lg:py-24">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
+          <dl className="space-y-8 lg:col-span-4">
+            {details.map((d) => (
+              <div key={d.label} className="border-t border-brand pt-4">
+                <dt className="text-ink-muted">{d.label}</dt>
+                <dd className="mt-1 font-display text-2xl text-brand">
+                  {d.href ? (
+                    <a href={d.href} className="hover:underline">{d.value}</a>
+                  ) : (
+                    d.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="lg:col-span-8">
+            <Suspense fallback={null}>
+              <ContactForm />
+            </Suspense>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

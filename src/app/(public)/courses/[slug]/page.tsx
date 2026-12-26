@@ -8,12 +8,10 @@ import {
   Calendar,
   CheckCircle2,
   ChevronDown,
-  Clock,
-  Users,
-  Video,
-  BookOpen,
 } from "lucide-react";
 import { useTaksh } from "@/lib/store";
+import { PageHero } from "@/components/PageHero";
+import { TEAM } from "@/lib/site";
 import { Badge } from "@/components/ui/Badge";
 import { formatINR, formatISTDate } from "@/lib/format";
 
@@ -23,6 +21,8 @@ export default function CourseDetailPage() {
   const { courses, batches, role, requestEnrolment, setDemoRole } = useTaksh();
   const course = courses.find((c) => c.slug === params.slug);
   const courseBatches = batches.filter((b) => b.courseId === course?.id);
+
+  const teacher = TEAM.find((m) => m.name.endsWith(course?.teacher || "\0"));
 
   const [selectedBatchId, setSelectedBatchId] = useState<string>(
     courseBatches[0]?.id || ""
@@ -39,17 +39,17 @@ export default function CourseDetailPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-semibold text-ink">
-          Course not found
+          Programme not found
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
-          This course may have been archived or moved.
+          This programme may have been archived or moved.
         </p>
         <Link
           href="/courses"
-          className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Courses
+          All programmes
         </Link>
       </div>
     );
@@ -70,81 +70,31 @@ export default function CourseDetailPage() {
   };
 
   return (
-    <div className="bg-cream pb-20">
-      {/* Banner */}
-      <section
-        className="text-white"
-        style={{
-          background: `linear-gradient(135deg, ${course.accentColor} 0%, #0f1e38 100%)`,
-        }}
-      >
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <Link
-            href="/courses"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All Courses
-          </Link>
+    <div className="bg-cream pb-24">
+      <PageHero title={course.title} intro={course.subtitle} image={course.image}>
+        <p className="mt-6 font-medium text-gold">
+          {course.featured ? "Flagship certificate programme" : "Certificate programme"}
+          {" · "}
+          {course.duration}
+          {" · "}
+          {course.mode}
+        </p>
+      </PageHero>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-                  {course.category}
-                </span>
-                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
-                  {course.level}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
-                  {course.mode === "Live" ? (
-                    <Video className="h-3.5 w-3.5 text-amber-300" />
-                  ) : (
-                    <BookOpen className="h-3.5 w-3.5 text-amber-300" />
-                  )}
-                  {course.mode}
-                </span>
-              </div>
-
-              <h1 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-                {course.title}
-              </h1>
-              <p className="mt-3 max-w-2xl text-base text-white/85">
-                {course.subtitle}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-6 text-sm text-white/85">
-                <span className="inline-flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-amber-300" />
-                  {course.duration}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Users className="h-4 w-4 text-amber-300" />
-                  {course.studentsCount} enrolled learners
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  Faculty: <strong className="text-white">{course.teacher}</strong>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="wrap pt-12 lg:pt-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Main content */}
           <div className="space-y-8 lg:col-span-8">
-            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-ink">
-                Course Overview
+            <section className="bg-white p-6 sm:p-10">
+              <h2 className="font-display text-3xl text-brand">
+                Overview
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-lg">
                 {course.description}
               </p>
 
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-ink">
-                What’s Included
+              <h3 className="mt-6 font-display text-xl text-brand">
+                What’s included
               </h3>
               <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {course.highlights.map((h, i) => (
@@ -152,7 +102,7 @@ export default function CourseDetailPage() {
                     key={i}
                     className="flex items-start gap-2.5 text-sm text-ink-muted"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -160,16 +110,16 @@ export default function CourseDetailPage() {
             </section>
 
             {/* Syllabus */}
-            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-ink">
-                Syllabus Breakdown
+            <section className="bg-white p-6 sm:p-10">
+              <h2 className="font-display text-3xl text-brand">
+                Syllabus
               </h2>
               {course.syllabus.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-muted">
                   Detailed syllabus modules will be published shortly.
                 </p>
               ) : (
-                <div className="mt-5 divide-y divide-border overflow-hidden rounded-md border border-border">
+                <div className="mt-5 divide-y divide-border overflow-hidden border border-border">
                   {course.syllabus.map((mod) => {
                     const isOpen = openModule === mod.id;
                     return (
@@ -177,10 +127,10 @@ export default function CourseDetailPage() {
                         <button
                           type="button"
                           onClick={() => setOpenModule(isOpen ? null : mod.id)}
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50 transition-colors"
+                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-cream transition-colors"
                         >
                           <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                            <p className="text-xs font-medium text-ink-muted">
                               {mod.weeks}
                             </p>
                             <p className="mt-0.5 text-sm font-semibold text-ink sm:text-base">
@@ -211,17 +161,18 @@ export default function CourseDetailPage() {
             </section>
 
             {/* Faculty */}
-            <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-ink">
-                Your Instructor
+            <section className="bg-white p-6 sm:p-10">
+              <h2 className="font-display text-3xl text-brand">
+                Taught by
               </h2>
               <div className="mt-4 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-brand font-display text-xl font-bold text-white">
-                  {course.teacher
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
-                </div>
+                {teacher && (
+                  <img
+                    src={teacher.image}
+                    alt=""
+                    className="h-20 w-20 object-cover object-top"
+                  />
+                )}
                 <div>
                   <p className="text-base font-semibold text-ink">
                     {course.teacher}
@@ -233,15 +184,15 @@ export default function CourseDetailPage() {
 
             {/* Course FAQs */}
             {course.faqs.length > 0 && (
-              <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-semibold text-ink">
-                  Course FAQ
+              <section className="bg-white p-6 sm:p-10">
+                <h2 className="font-display text-3xl text-brand">
+                  Questions
                 </h2>
                 <div className="mt-4 space-y-4">
                   {course.faqs.map((faq, idx) => (
                     <div
                       key={idx}
-                      className="rounded-md border border-border bg-cream p-4"
+                      className="border border-border bg-cream p-4"
                     >
                       <p className="text-sm font-semibold text-ink">
                         {faq.question}
@@ -258,11 +209,11 @@ export default function CourseDetailPage() {
 
           {/* Sticky Enrolment Card */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-lg border border-border bg-white p-6 shadow-sm">
+            <div className="sticky top-28 border border-border bg-white p-6 shadow-sm">
               <div className="flex items-end justify-between border-b border-border pb-4">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">
-                    Program Fee
+                  <p className="text-xs font-medium text-ink-muted">
+                    Programme fee
                   </p>
                   <p className="mt-1 font-display text-3xl font-semibold text-ink tabular-nums">
                     {formatINR(course.fee)}
@@ -275,8 +226,8 @@ export default function CourseDetailPage() {
 
               {courseBatches.length > 0 ? (
                 <div className="mt-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink">
-                    Select a Batch (IST)
+                  <p className="text-xs font-medium text-ink">
+                    Choose a batch (IST)
                   </p>
                   <div className="mt-2.5 space-y-2.5">
                     {courseBatches.map((batch) => {
@@ -294,10 +245,10 @@ export default function CourseDetailPage() {
                             setSelectedBatchId(batch.id);
                             setFeedback(null);
                           }}
-                          className={`w-full rounded-md border p-3.5 text-left transition-colors ${
+                          className={`w-full border p-3.5 text-left transition-colors ${
                             active
                               ? "border-brand bg-brand-soft/60"
-                              : "border-border bg-white hover:bg-slate-50"
+                              : "border-border bg-white hover:bg-cream"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -330,14 +281,14 @@ export default function CourseDetailPage() {
               <button
                 type="button"
                 onClick={handleEnrol}
-                className="mt-5 w-full rounded-md bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+                className="mt-5 w-full bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
               >
-                {courseBatches.length > 0 ? "Enrol in Selected Batch" : "Send Enquiry"}
+                {courseBatches.length > 0 ? "Request enrolment" : "Send an enquiry"}
               </button>
 
               {feedback && (
                 <div
-                  className={`mt-4 rounded-md border p-3 text-xs leading-relaxed ${
+                  className={`mt-4 border p-3 text-xs leading-relaxed ${
                     feedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                       : "border-amber-200 bg-amber-50 text-amber-800"
@@ -354,15 +305,15 @@ export default function CourseDetailPage() {
               )}
 
               <p className="mt-4 text-center text-xs text-ink-muted">
-                Admin approves enrolment requests directly inside TAKSH.
+                The TAKSH team confirms every enrolment request.
               </p>
 
               <div className="mt-5 border-t border-border pt-4 text-center">
                 <Link
-                  href="/contact"
-                  className="text-xs font-semibold text-brand hover:underline"
+                  href={`/contact?programme=${course.slug}`}
+                  className="text-sm font-semibold text-brand hover:underline"
                 >
-                  Have a question? Contact Admissions →
+                  Have a question? Contact us
                 </Link>
               </div>
             </div>

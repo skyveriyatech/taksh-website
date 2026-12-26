@@ -30,7 +30,7 @@ export default function AdminClassesPage() {
       topic: topic.trim() || "Live interactive lecture on Zoom",
       startsAt: new Date(Date.now() + 2 * 3600_000).toISOString(),
       durationMin: Number(durationMin) || 90,
-      instructor: "Supriya Nair",
+      instructor: "Supriya Gaikwad",
     });
     setTitle("");
     setTopic("");

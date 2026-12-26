@@ -34,7 +34,7 @@ export default function StudentRecordingsPage() {
               <button
                 type="button"
                 onClick={() => setActiveRec(rec)}
-                className="group relative flex h-40 items-center justify-center bg-[#0F1E38] text-white"
+                className="group relative flex h-40 items-center justify-center bg-[#003B26] text-white"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 backdrop-blur-xs transition-transform group-hover:scale-110">
                   <PlayCircle className="h-8 w-8 text-amber-400" />
@@ -85,7 +85,7 @@ export default function StudentRecordingsPage() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex aspect-video flex-col items-center justify-center bg-[#0F1E38] p-6 text-center text-white">
+            <div className="flex aspect-video flex-col items-center justify-center bg-[#003B26] p-6 text-center text-white">
               <PlayCircle className="h-14 w-14 text-amber-400" />
               <p className="mt-3 text-sm font-semibold">
                 Secure Recording Player Preview

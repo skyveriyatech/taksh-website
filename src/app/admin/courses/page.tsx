@@ -35,13 +35,13 @@ export default function AdminCoursesPage() {
       description:
         subtitle.trim() ||
         "Comprehensive live course with recordings, notes, and weekly tests.",
-      teacher: "Supriya Nair",
+      teacher: "Supriya Gaikwad",
       teacherRole: "Academic Director & Lead Faculty",
       duration,
       fee: Math.max(0, Number(fee) || 0),
       featured: false,
       status: "published",
-      accentColor: "#1B3B6F",
+      accentColor: "#003B26",
       highlights: [
         "Live Zoom sessions with Q&A",
         "Recordings & downloadable PDF notes",
