@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useTaksh } from "@/lib/store";
 import { TEAM } from "@/lib/site";
 import { AudiencePaths } from "@/components/AudiencePaths";
+import { BookStage } from "@/components/BookStage";
 import { ThreeReadings } from "@/components/ThreeReadings";
 import { ProgrammeFeature } from "@/components/ProgrammeFeature";
 import { EnquireBand } from "@/components/EnquireBand";
@@ -18,7 +19,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden bg-brand text-white">
-        <div className="wrap pointer-events-none relative z-10 lg:flex lg:min-h-[min(760px,calc(100svh-5rem))] lg:items-center">
+        <div className="wrap pointer-events-none relative z-10 lg:flex lg:min-h-[min(720px,calc(100svh-10.6rem))] lg:items-center">
           <div className="animate-fade-up pointer-events-auto py-14 sm:py-20 lg:w-[45%]">
             <h1 className="font-display text-[clamp(2.6rem,5.1vw,4.6rem)] !leading-[1.05]">
               {siteContent.heroTitle}
@@ -37,45 +38,49 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
-          <div className="hero-photo h-[22rem] overflow-hidden sm:h-[30rem] lg:h-full">
-            <img
-              src="/images/hero-seminar.webp"
-              alt="Students seated at a gallery talk, one raising a hand to ask a question"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-[42%_50%]"
-            />
-          </div>
-          <nav
-            aria-label="Certificate programmes"
-            className="bg-brand px-[clamp(20px,5vw,64px)] pb-10 pt-4 lg:absolute lg:bottom-0 lg:right-0 lg:w-[27rem] lg:px-8 lg:pb-5 lg:pt-6"
-          >
-            <p className="font-medium text-gold">Certificate programmes</p>
-            <ul className="mt-2 divide-y divide-white/20">
-              {programmes.map((c) => (
-                <li key={c.id}>
-                  <Link
-                    href={`/courses/${c.slug}`}
-                    className="group flex min-h-14 items-center justify-between gap-4 py-3 text-lg"
-                  >
-                    {c.title}
-                    <ArrowRight className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div className="relative h-[23rem] sm:h-[32rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
+          <div className="hero-photo absolute inset-0 bg-[linear-gradient(170deg,#f7f8f5_20%,#d3dcd4)]" />
+          <BookStage className="absolute inset-0 touch-pan-y" />
         </div>
       </section>
 
+      <nav aria-label="Certificate programmes" className="border-t border-white/20 bg-brand text-white">
+        <ul className="wrap grid lg:grid-cols-2 lg:gap-16">
+          {programmes.map((c) => (
+            <li key={c.id} className="border-white/20 max-lg:[&+li]:border-t">
+              <Link
+                href={`/courses/${c.slug}`}
+                className="group flex min-h-[5.5rem] items-center justify-between gap-4 py-4"
+              >
+                <span>
+                  <span className="block text-sm text-gold">
+                    {c.featured ? "Flagship certificate programme" : "Certificate programme"}
+                  </span>
+                  <span className="mt-0.5 block text-lg font-medium">{c.title}</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <section className="py-20 lg:py-28">
-        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <h2 className="h-section text-brand lg:col-span-6">
-            Artists create the work. Law defines its ownership. Markets realise
-            its value.
-          </h2>
-          <div className="lg:col-span-6 lg:pt-2">
-            <p className="text-lg leading-relaxed text-ink-muted lg:text-xl lg:leading-relaxed">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="slant-l aspect-[4/3] overflow-hidden lg:col-span-6">
+            <img
+              src="/images/hero-seminar.webp"
+              alt="Students seated at a gallery talk, one raising a hand to ask a question"
+              loading="lazy"
+              className="h-full w-full object-cover object-[45%_50%]"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <h2 className="h-section text-brand">
+              Artists create the work. Law defines its ownership. Markets
+              realise its value.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink-muted">
               {siteContent.aboutBody}
             </p>
             <Link
