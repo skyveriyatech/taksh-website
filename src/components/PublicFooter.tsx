@@ -13,7 +13,7 @@ export function PublicFooter() {
 
   return (
     <footer className="mt-auto bg-brand text-white">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12">
+      <div className="wrap grid gap-14 py-20 lg:py-24 md:grid-cols-12">
         <div className="md:col-span-5">
           <BrandLogo dark className="h-16" />
           <p className="mt-6 max-w-xs leading-relaxed text-white/80">
@@ -55,7 +55,7 @@ export function PublicFooter() {
       </div>
 
       <div className="border-t border-white/15">
-        <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-5 text-sm text-white/70">
+        <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-7 text-sm text-white/70">
           <p>© {new Date().getFullYear()} TAKSH School of Applied Studies</p>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/policies?tab=privacy" className="hover:text-white">Privacy policy</Link>

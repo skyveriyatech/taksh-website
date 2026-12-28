@@ -4,13 +4,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/format";
 
+// Same values as --color-brand and --color-gold in globals.css
+const BRAND = "#023a25";
+const GOLD = "#e5ae2e";
+
 /** Bottom to top. Sizes are in scene units. */
 const BOOKS = [
   {
     title: "Business",
     href: "/courses/art-business-entrepreneurship",
-    cloth: "#07492f",
-    foil: "#f0bd4a",
+    cloth: BRAND,
+    foil: GOLD,
     metal: true,
     length: 3.5,
     depth: 2.45,
@@ -20,8 +24,8 @@ const BOOKS = [
   {
     title: "Law",
     href: "/courses/art-law-authentication-provenance",
-    cloth: "#dfa22b",
-    foil: "#06301f",
+    cloth: "#f1f3ee",
+    foil: BRAND,
     metal: false,
     length: 3.2,
     depth: 2.25,
@@ -31,9 +35,9 @@ const BOOKS = [
   {
     title: "Art",
     href: "/about",
-    cloth: "#efe9da",
-    foil: "#06462d",
-    metal: false,
+    cloth: BRAND,
+    foil: GOLD,
+    metal: true,
     length: 2.85,
     depth: 2.05,
     thick: 0.48,
@@ -71,7 +75,7 @@ async function buildStage(
   scene.environment = env.texture;
   scene.environmentIntensity = 0.55;
 
-  const key = new THREE.DirectionalLight("#fff3dc", 2.6);
+  const key = new THREE.DirectionalLight("#ffffff", 2.6);
   key.position.set(-3.6, 7.2, 6.8);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -119,7 +123,7 @@ async function buildStage(
 
   // Edges of a stack of pages
   const paper = texture(64, 256, (g) => {
-    g.fillStyle = "#f3ecdb";
+    g.fillStyle = "#f3f1ea";
     g.fillRect(0, 0, 64, 256);
     for (let y = 0; y < 256; y += 2) {
       g.fillStyle = `rgba(110, 88, 52, ${0.08 + Math.random() * 0.26})`;
@@ -200,8 +204,8 @@ async function buildStage(
         alphaMap: stamp,
         map: null,
         transparent: true,
-        metalness: b.metal ? 0.35 : 0,
-        roughness: b.metal ? 0.35 : 0.7,
+        metalness: b.metal ? 0.12 : 0,
+        roughness: b.metal ? 0.42 : 0.7,
       })
     );
     book.add(title);
@@ -238,7 +242,7 @@ async function buildStage(
   markGeometry.translate(0, 0.014, -0.13);
   const emblem = new THREE.Mesh(
     markGeometry,
-    new THREE.MeshStandardMaterial({ color: "#f3b93c", metalness: 0.62, roughness: 0.27, envMapIntensity: 2.4 })
+    new THREE.MeshStandardMaterial({ color: GOLD, metalness: 0.12, roughness: 0.42, envMapIntensity: 1.5 })
   );
   emblem.castShadow = true;
   emblem.receiveShadow = true;
@@ -259,7 +263,7 @@ async function buildStage(
     renderer.setSize(w, h);
     camera.aspect = w / h;
     // Keep the whole stack in frame, whichever side is tighter
-    const distance = Math.max(10, 10.2 / camera.aspect);
+    const distance = Math.max(11, 11 / camera.aspect);
     camera.position.set(0, 1.55 + distance * 0.27, distance);
     camera.lookAt(0, 1.42, 0);
     camera.updateProjectionMatrix();

@@ -43,7 +43,7 @@ function ContactForm() {
 
   if (submitted) {
     return (
-      <div role="status" className="border-t-4 border-gold bg-cream p-8 sm:p-12">
+      <div role="status" className="bg-cream p-8 sm:p-12">
         <h2 className="font-display text-3xl text-brand">Thank you</h2>
         <p className="mt-3 text-lg text-ink-muted">
           We have your enquiry and will reply by email. If it is urgent, call{" "}
@@ -61,7 +61,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
       <div>
         <label htmlFor="enquiry-name" className="font-medium">Name</label>
         <input type="text" required autoComplete="name" {...bind("name")} />
@@ -125,11 +125,11 @@ export default function ContactPage() {
         title="We would love to hear from you"
         intro="Whether you’re exploring a programme, seeking academic guidance, or looking to learn more about TAKSH, we’d be pleased to hear from you."
       />
-      <section className="py-16 lg:py-24">
-        <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <dl className="space-y-8 lg:col-span-4">
+      <section className="section">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-24">
+          <dl className="space-y-10 lg:col-span-4">
             {details.map((d) => (
-              <div key={d.label} className="border-t border-brand pt-4">
+              <div key={d.label} className="border-t border-brand/25 pt-6">
                 <dt className="text-ink-muted">{d.label}</dt>
                 <dd className="mt-1 font-display text-2xl text-brand">
                   {d.href ? (

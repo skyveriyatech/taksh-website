@@ -4,18 +4,19 @@
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-display), Georgia, serif;
 
-  /* TAKSH forest green and gold, sampled from the logo */
+  /* Measured from the TAKSH logo artwork: gold #e5ae2e, green #023a25.
+     Gold is the only yellow on the site. Use it on green, never as text on white. */
   --color-cream: #f4f6f3;
   --color-surface: #ffffff;
   --color-ink: #0d2119;
   --color-ink-muted: #475a51;
   --color-border: #d5ddd8;
-  --color-brand: #003b26;
-  --color-brand-hover: #00553a;
+  --color-brand: #023a25;
+  --color-brand-hover: #0b5238;
   --color-brand-soft: #e6efea;
-  --color-accent: #855c06;
-  --color-accent-soft: #fbf3df;
-  --color-gold: #e8b030;
+  --color-accent: #023a25;
+  --color-accent-soft: #e6efea;
+  --color-gold: #e5ae2e;
 }
 
 @layer base {
@@ -32,13 +33,17 @@
     }
 
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--color-brand);
     outline-offset: 3px;
   }
 
+  .bg-brand :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
   ::selection {
-    background-color: #e8b030;
-    color: #0d2119;
+    background-color: var(--color-gold);
+    color: var(--color-ink);
   }
 }
 
@@ -57,26 +62,35 @@
     padding-inline: clamp(20px, 5vw, 64px);
   }
 
-  .h-section {
+  /* One vertical rhythm for every section */
+  .section { padding-block: clamp(80px, 10vw, 144px); }
+  .section-head { max-width: 46rem; margin-bottom: clamp(48px, 5.5vw, 80px); }
+
+  /* Type scale: page title, section title, item title, lead, body */
+  .h-page,
+  .h-section,
+  .h-item {
     font-family: var(--font-display), "Times New Roman", serif;
-    font-size: clamp(2rem, 3.9vw, 3.25rem);
-    line-height: 1.1;
     text-wrap: balance;
   }
+  .h-page { font-size: clamp(2.5rem, 4.3vw, 4rem); line-height: 1.12; }
+  .h-section { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.18; }
+  .h-item { font-size: clamp(1.5rem, 1.9vw, 1.75rem); line-height: 1.25; }
+  .lead { margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.75; text-wrap: pretty; }
 
   .btn {
     display: inline-flex;
-    min-height: 48px;
+    min-height: 52px;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    padding: 0.65rem 1.5rem;
+    padding: 0.75rem 1.75rem;
     border: 1px solid transparent;
     font-weight: 600;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
-  .btn-gold:hover { background: #f5c44d; }
+  .btn-gold:hover { background: #fff; }
   .btn-green { background: var(--color-brand); color: #fff; }
   .btn-green:hover { background: var(--color-brand-hover); }
   .btn-line { border-color: var(--color-brand); color: var(--color-brand); }
@@ -101,11 +115,7 @@
   }
 }
 
-/* The diagonal of the logo's crossbar-less A, used to cut photographs */
-.slant-l { clip-path: polygon(0 0, 100% 0, calc(100% - clamp(28px, 7vw, 100px)) 100%, 0 100%); }
-.slant-r { clip-path: polygon(clamp(28px, 7vw, 100px) 0, 100% 0, 100% 100%, 0 100%); }
-.slant-l.portrait { clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 0 100%); }
-.slant-r.portrait { clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%); }
+/* The diagonal of the logo's crossbar-less A, used once per page, in the opening band */
 .hero-photo { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 48px)); }
 @media (min-width: 1024px) {
   .hero-photo { clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }

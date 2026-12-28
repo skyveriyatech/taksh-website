@@ -142,14 +142,14 @@ export default function RegisterPage() {
 
               {/* Under-18 Guardian Consent Step per India DPDP Act */}
               {isMinor && (
-                <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50/70 p-4">
-                  <div className="flex items-start gap-2 text-xs font-semibold text-amber-900">
+                <div className="space-y-3 rounded-lg border border-border bg-brand-soft p-4">
+                  <div className="flex items-start gap-2 text-xs font-semibold text-ink">
                     <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
                     <span>
                       Parent / Guardian consent required (Age {age})
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-amber-800">
+                  <p className="text-xs leading-relaxed text-ink">
                     In line with India’s data protection rules for learners under
                     18, please provide verifiable guardian contact details.
                   </p>
@@ -160,7 +160,7 @@ export default function RegisterPage() {
                       value={guardianName}
                       onChange={(e) => setGuardianName(e.target.value)}
                       placeholder="Guardian full name"
-                      className="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm text-ink focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none"
                     />
                     <input
                       type="tel"
@@ -168,16 +168,16 @@ export default function RegisterPage() {
                       value={guardianContact}
                       onChange={(e) => setGuardianContact(e.target.value)}
                       placeholder="Guardian phone/email"
-                      className="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm text-ink focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none"
                     />
                   </div>
-                  <label className="flex items-start gap-2 text-xs text-amber-900">
+                  <label className="flex items-start gap-2 text-xs text-ink">
                     <input
                       type="checkbox"
                       required
                       checked={guardianConsent}
                       onChange={(e) => setGuardianConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-amber-400 text-brand"
+                      className="mt-0.5 h-4 w-4 rounded border-border text-brand"
                     />
                     <span>
                       I confirm my parent/guardian has reviewed and consented to

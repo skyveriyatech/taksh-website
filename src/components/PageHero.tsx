@@ -15,12 +15,12 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-brand text-white">
       <div className="wrap relative z-10">
-        <div className={image ? "py-14 lg:w-1/2 lg:py-24" : "max-w-4xl py-14 lg:py-20"}>
-          <h1 className="font-display text-[clamp(2.3rem,4.6vw,4rem)] !leading-[1.07]">
+        <div className={image ? "py-16 lg:w-[42%] lg:py-32" : "max-w-3xl py-16 lg:py-28"}>
+          <h1 className="h-page">
             {title}
           </h1>
           {intro && (
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+            <p className="lead max-w-xl text-white/85">
               {intro}
             </p>
           )}

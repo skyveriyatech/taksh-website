@@ -44,12 +44,12 @@ export function PublicNavbar() {
         </p>
       )}
 
-      <div className="wrap flex h-20 items-center justify-between gap-6">
+      <div className="wrap flex h-[5.5rem] items-center justify-between gap-6">
         <Link href="/" aria-label="TAKSH home" className="shrink-0">
           <BrandLogo dark />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
           {NAV_LINKS.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
@@ -70,7 +70,7 @@ export function PublicNavbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           <Link
             href={account.href}
             className="py-2 text-base text-white/80 transition-colors hover:text-white"
@@ -98,7 +98,7 @@ export function PublicNavbar() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="wrap absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/15 bg-brand pb-8 shadow-xl lg:hidden"
+          className="wrap absolute inset-x-0 top-full max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-white/15 bg-brand pb-8 shadow-xl lg:hidden"
         >
           {[...NAV_LINKS, account].map((link) => (
             <Link

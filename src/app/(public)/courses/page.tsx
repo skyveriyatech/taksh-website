@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useTaksh } from "@/lib/store";
 import { PageHero } from "@/components/PageHero";
-import { ProgrammeFeature } from "@/components/ProgrammeFeature";
+import { ProgrammeGrid } from "@/components/ProgrammeGrid";
 import { EnquireBand } from "@/components/EnquireBand";
 
 // Search and filtering only earn their place once the catalogue grows.
@@ -36,7 +36,7 @@ export default function CoursesPage() {
         intro="Certificate programmes that bring scholarship, practice, and industry into meaningful conversation."
       />
 
-      <section className="py-16 lg:py-24">
+      <section className="section">
         <div className="wrap">
           {published.length >= FILTER_THRESHOLD && (
             <div className="mb-14 grid gap-4 md:grid-cols-3">
@@ -81,11 +81,7 @@ export default function CoursesPage() {
               </button>
             </div>
           ) : (
-            <div className="space-y-20 lg:space-y-28">
-              {filtered.map((course, i) => (
-                <ProgrammeFeature key={course.id} course={course} flip={i % 2 === 1} />
-              ))}
-            </div>
+            <ProgrammeGrid courses={filtered} />
           )}
         </div>
       </section>

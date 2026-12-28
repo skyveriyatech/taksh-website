@@ -41,7 +41,7 @@ export default function AdminCoursesPage() {
       fee: Math.max(0, Number(fee) || 0),
       featured: false,
       status: "published",
-      accentColor: "#003B26",
+      accentColor: "#023A25",
       highlights: [
         "Live Zoom sessions with Q&A",
         "Recordings & downloadable PDF notes",

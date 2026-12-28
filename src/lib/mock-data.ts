@@ -166,7 +166,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 18500,
     featured: true,
     status: "published",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     image: "/images/art-law.jpg",
     studentsCount: 28,
     highlights: [
@@ -249,7 +249,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 16500,
     featured: false,
     status: "published",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     image: "/images/art-market.jpg",
     studentsCount: 34,
     highlights: [
@@ -316,7 +316,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 15000,
     featured: false,
     status: "draft",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     image: "/images/curatorial.jpg",
     studentsCount: 22,
     highlights: [
@@ -383,7 +383,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 19500,
     featured: false,
     status: "draft",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     image: "/images/unsplash-sculpture.jpg",
     studentsCount: 19,
     highlights: [
@@ -426,7 +426,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 9500,
     featured: false,
     status: "draft",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     image: "/images/unsplash-studio.jpg",
     studentsCount: 41,
     highlights: [
@@ -468,7 +468,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 22000,
     featured: false,
     status: "draft",
-    accentColor: "#003B26",
+    accentColor: "#023A25",
     studentsCount: 0,
     highlights: ["Trust structuring", "Museum board ethics"],
     syllabus: [],

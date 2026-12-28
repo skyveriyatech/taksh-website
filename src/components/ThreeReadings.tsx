@@ -97,17 +97,19 @@ export function ThreeReadings() {
     setGuesses((g) => g.map((old, n) => (n === active ? i : old)));
 
   return (
-    <section id="readings" className="scroll-mt-20 bg-brand py-20 text-white lg:py-28">
+    <section id="readings" className="section scroll-mt-20 bg-brand text-white">
       <div className="wrap">
+        <div className="section-head">
         <h2 className="h-section">Try a two-minute lesson</h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
+        <p className="lead text-white/85">
           One portrait, read three ways. Prince Murad Bakhsh was painted around
           1635, and has since been a jewel, an album page, an auction lot and a
           museum piece. Make a guess, then see how each discipline thinks.
         </p>
+        </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <figure className="lg:col-span-6">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-24">
+          <figure>
             <div className="aspect-[3174/3400] overflow-hidden shadow-[0_24px_60px_rgb(0_0_0/0.4)]">
               <img
                 src="/images/art/murad-bakhsh.webp"
@@ -130,8 +132,8 @@ export function ThreeReadings() {
             </figcaption>
           </figure>
 
-          <div className="lg:col-span-6">
-            <div className="flex gap-8 border-b border-white/25" role="group" aria-label="Choose a reading">
+          <div>
+            <div className="flex gap-10 border-b border-white/25" role="group" aria-label="Choose a reading">
               {READINGS.map((r, i) => (
                 <button
                   key={r.name}
@@ -139,7 +141,7 @@ export function ThreeReadings() {
                   aria-pressed={i === active}
                   onClick={() => setActive(i)}
                   className={cn(
-                    "-mb-px min-h-12 border-b-2 pb-3 font-display text-2xl transition-colors sm:text-3xl",
+                    "-mb-px min-h-12 border-b-2 pb-3 h-item transition-colors",
                     i === active
                       ? "border-gold text-gold"
                       : "border-transparent text-white/65 hover:text-white"
@@ -150,7 +152,7 @@ export function ThreeReadings() {
               ))}
             </div>
 
-            <h3 className="mt-8 text-xl font-medium leading-snug sm:text-2xl">
+            <h3 className="mt-10 text-xl font-medium leading-normal sm:text-2xl">
               {reading.question}
             </h3>
 
@@ -174,7 +176,7 @@ export function ThreeReadings() {
               </ol>
             )}
 
-            <div className="mt-6 grid gap-3">
+            <div className="mt-8 grid gap-4">
               {reading.options.map((option, i) => {
                 const correct = answered && reading.answer === i;
                 const chosen = guess === i;
@@ -200,9 +202,9 @@ export function ThreeReadings() {
 
             <div aria-live="polite">
               {answered && (
-                <div key={active} className="animate-fade-up mt-8">
+                <div key={active} className="animate-fade-up mt-10">
                   <p className="font-display text-2xl text-gold">{reading.verdict}</p>
-                  <p className="mt-3 text-lg leading-relaxed text-white/90">{reading.reveal}</p>
+                  <p className="mt-4 text-lg leading-[1.7] text-white/90">{reading.reveal}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
                     {active < READINGS.length - 1 && (
                       <button
