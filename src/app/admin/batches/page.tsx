@@ -169,7 +169,7 @@ export default function AdminBatchesPage() {
                 <h3 className="mt-3 text-base font-semibold text-ink">
                   {b.name}
                 </h3>
-                <p className="text-xs font-medium text-brand">{course?.title}</p>
+                <p className="text-xs font-medium text-ink">{course?.title}</p>
                 <p className="mt-2 text-xs text-ink-muted">{b.scheduleText}</p>
                 <p className="mt-1 text-[11px] text-ink-muted tabular-nums">
                   {formatISTDate(b.startDate)} – {formatISTDate(b.endDate)}

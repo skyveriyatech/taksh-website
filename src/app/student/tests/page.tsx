@@ -74,11 +74,11 @@ export default function StudentTestsPage() {
 
                   <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted tabular-nums">
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-brand" />
+                      <Clock className="h-3.5 w-3.5 text-ink" />
                       {test.durationMin} minutes
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <ClipboardCheck className="h-3.5 w-3.5 text-brand" />
+                      <ClipboardCheck className="h-3.5 w-3.5 text-ink" />
                       {test.questionIds.length} questions · {test.totalMarks} marks
                     </span>
                     <span>Starts: {formatISTDateTime(test.startsAt)}</span>

@@ -197,11 +197,11 @@ export default function RegisterPage() {
                 />
                 <span>
                   I accept the{" "}
-                  <Link href="/policies?tab=privacy" className="font-semibold text-brand underline">
+                  <Link href="/policies?tab=privacy" className="font-semibold text-ink underline">
                     Privacy Policy
                   </Link>{" "}
                   and{" "}
-                  <Link href="/policies?tab=terms" className="font-semibold text-brand underline">
+                  <Link href="/policies?tab=terms" className="font-semibold text-ink underline">
                     Terms of Use
                   </Link>
                   .
@@ -219,14 +219,14 @@ export default function RegisterPage() {
 
             <p className="mt-6 text-center text-xs text-ink-muted">
               Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-brand hover:underline">
+              <Link href="/login" className="font-semibold text-ink hover:underline">
                 Log in
               </Link>
             </p>
           </>
         ) : (
           <form onSubmit={handleVerifySubmit} className="text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-brand-soft text-brand">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-brand-soft text-ink">
               <MailCheck className="h-7 w-7" />
             </div>
             <h1 className="mt-4 font-display text-2xl font-semibold text-ink">

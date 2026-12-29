@@ -30,7 +30,7 @@ export function ProgrammeGrid({ courses }: { courses: Course[] }) {
           <p className="mt-8 text-ink-muted">
             {course.featured ? "Flagship certificate programme" : "Certificate programme"}
           </p>
-          <h3 className="mt-3 font-display text-[clamp(1.75rem,2.5vw,2.25rem)] !leading-[1.2] text-brand">
+          <h3 className="mt-3 font-display text-[clamp(1.75rem,2.5vw,2.25rem)] !leading-[1.2] text-ink">
             <Link href={`/courses/${course.slug}`}>{course.title}</Link>
           </h3>
           <p className="mt-4 max-w-[34rem] text-lg leading-[1.7] text-ink-muted">

@@ -137,7 +137,7 @@ export default function AdminOverviewPage() {
                     )}
                   </div>
                 </div>
-                <p className="mt-1.5 text-xs font-medium text-brand">
+                <p className="mt-1.5 text-xs font-medium text-ink">
                   {enq.courseInterest}
                 </p>
                 <p className="mt-1 text-sm text-ink-muted">{enq.message}</p>

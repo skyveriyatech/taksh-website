@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2 className="h-section text-brand">Our boutique programmes</h2>
+            <h2 className="h-section text-ink">Our boutique programmes</h2>
             <p className="lead text-ink-muted">
               Begin your journey with a programme designed to bring scholarship,
               practice, and industry into meaningful conversation.
@@ -65,7 +65,7 @@ export default function HomePage() {
             />
           </div>
           <div>
-            <h2 className="h-section text-brand">
+            <h2 className="h-section text-ink">
               Artists create the work. Law defines its ownership. Markets
               realise its value.
             </h2>
@@ -85,7 +85,7 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2 className="h-section text-brand">
+            <h2 className="h-section text-ink">
               Led by people who work in the art world
             </h2>
             <p className="lead text-ink-muted">
@@ -107,7 +107,7 @@ export default function HomePage() {
                     />
                   </div>
                   <p className="mt-6 text-ink-muted">{m.role}</p>
-                  <p className="h-item mt-1 text-brand">{m.name}</p>
+                  <p className="h-item mt-1 text-ink">{m.name}</p>
                   <p className="mt-2 leading-relaxed text-ink-muted">{m.summary}</p>
                 </Link>
               </li>

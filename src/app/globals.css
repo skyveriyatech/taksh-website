@@ -8,8 +8,8 @@
      Gold is the only yellow on the site. Use it on green, never as text on white. */
   --color-cream: #f4f6f3;
   --color-surface: #ffffff;
-  --color-ink: #0d2119;
-  --color-ink-muted: #475a51;
+  --color-ink: #000000;
+  --color-ink-muted: #4a4a4a;
   --color-border: #d5ddd8;
   --color-brand: #023a25;
   --color-brand-hover: #0b5238;
@@ -93,10 +93,10 @@
   .btn-gold:hover { background: #fff; }
   .btn-green { background: var(--color-brand); color: #fff; }
   .btn-green:hover { background: var(--color-brand-hover); }
-  .btn-line { border-color: var(--color-brand); color: var(--color-brand); }
+  .btn-line { border-color: var(--color-brand); color: var(--color-ink); }
   .btn-line:hover { background: var(--color-brand); color: #fff; }
   .btn-line-light { border-color: rgb(255 255 255 / 0.5); color: #fff; }
-  .btn-line-light:hover { background: #fff; color: var(--color-brand); }
+  .btn-line-light:hover { background: #fff; color: var(--color-ink); }
 
   .field {
     margin-top: 0.4rem;

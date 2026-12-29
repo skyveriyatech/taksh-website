@@ -99,7 +99,7 @@ export default function AdminResultsPage() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <Award className="h-4 w-4 text-brand" />
+                          <Award className="h-4 w-4 text-ink" />
                           <span className="text-sm font-semibold text-ink">
                             {atm.studentName}
                           </span>
@@ -130,7 +130,7 @@ export default function AdminResultsPage() {
                               key={q.id}
                               className="rounded-lg border border-border bg-white p-3.5 space-y-2"
                             >
-                              <p className="text-xs font-semibold text-brand">
+                              <p className="text-xs font-semibold text-ink">
                                 Written Answer Review ({q.marks} marks max)
                               </p>
                               <p className="text-xs text-ink-muted">{q.text}</p>

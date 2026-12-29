@@ -83,11 +83,11 @@ export default function StudentSchedulePage() {
                 <p className="mt-0.5 text-sm text-ink-muted">{cls.topic}</p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-ink-muted tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-brand" />
+                    <Calendar className="h-3.5 w-3.5 text-ink" />
                     {formatISTDateTime(cls.startsAt)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-brand" />
+                    <Clock className="h-3.5 w-3.5 text-ink" />
                     {cls.durationMin} mins
                   </span>
                   <span>{batch?.name}</span>

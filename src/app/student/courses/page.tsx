@@ -113,7 +113,7 @@ export default function StudentCoursesPage() {
                             className="flex items-center justify-between gap-3 rounded-md border border-border bg-cream p-3.5"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <FileText className="h-5 w-5 shrink-0 text-brand" />
+                              <FileText className="h-5 w-5 shrink-0 text-ink" />
                               <div className="min-w-0">
                                 <p className="truncate text-sm font-medium text-ink">
                                   {m.title}
@@ -130,7 +130,7 @@ export default function StudentCoursesPage() {
                                   `Demo: Generating short-lived secure download link for "${m.title}".`
                                 )
                               }
-                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-white text-brand hover:bg-brand hover:text-white transition-colors"
+                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-white text-ink hover:bg-brand hover:text-white transition-colors"
                               aria-label={`Download ${m.title}`}
                             >
                               <Download className="h-4 w-4" />

@@ -11,7 +11,7 @@ type BadgeVariant =
 
 const STYLES: Record<BadgeVariant, string> = {
   default: "bg-slate-100 text-slate-700 border-slate-200",
-  brand: "bg-brand-soft text-brand border-slate-300/70",
+  brand: "bg-brand-soft text-ink border-slate-300/70",
   success: "bg-emerald-50 text-emerald-800 border-emerald-200",
   warning: "bg-amber-50 text-amber-800 border-amber-200",
   danger: "bg-rose-50 text-rose-800 border-rose-200",

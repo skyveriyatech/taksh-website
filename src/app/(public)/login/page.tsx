@@ -75,7 +75,7 @@ export default function LoginPage() {
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-medium text-brand hover:underline"
+                    className="text-xs font-medium text-ink hover:underline"
                   >
                     Forgot password?
                   </Link>
@@ -132,7 +132,7 @@ export default function LoginPage() {
               }}
               className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
             >
-              <GraduationCap className="h-3.5 w-3.5 text-brand" />
+              <GraduationCap className="h-3.5 w-3.5 text-ink" />
               Student Portal
             </button>
             <button
@@ -143,7 +143,7 @@ export default function LoginPage() {
               }}
               className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-brand" />
+              <ShieldCheck className="h-3.5 w-3.5 text-ink" />
               Admin Console
             </button>
           </div>
@@ -151,7 +151,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-xs text-ink-muted">
           New to TAKSH?{" "}
-          <Link href="/register" className="font-semibold text-brand hover:underline">
+          <Link href="/register" className="font-semibold text-ink hover:underline">
             Create a student account
           </Link>
         </p>

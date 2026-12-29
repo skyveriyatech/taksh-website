@@ -16,7 +16,7 @@ export function AudiencePaths() {
     <section className="section bg-cream">
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-24">
         <div>
-          <h2 className="h-section text-brand lg:sticky lg:top-32">
+          <h2 className="h-section text-ink lg:sticky lg:top-32">
             Where are you coming from?
           </h2>
         </div>
@@ -34,7 +34,7 @@ export function AudiencePaths() {
                     aria-expanded={isOpen}
                     aria-controls={`path-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-6 py-7 text-left h-item text-brand"
+                    className="group flex w-full items-center justify-between gap-6 py-7 text-left h-item text-ink"
                   >
                     <span className="transition-transform duration-300 group-hover:translate-x-2">
                       {a.name}
@@ -53,7 +53,7 @@ export function AudiencePaths() {
                     <p className="max-w-xl text-lg leading-[1.7] text-ink-muted">{a.body}</p>
                     <Link
                       href={course ? `/courses/${course.slug}` : "/courses"}
-                      className="mb-10 mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4"
+                      className="mb-10 mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline underline-offset-4"
                     >
                       {course ? course.title : "View programmes"}
                       <ArrowRight className="h-4 w-4" />

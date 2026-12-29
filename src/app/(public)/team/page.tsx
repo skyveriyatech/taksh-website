@@ -34,7 +34,7 @@ export default function TeamPage() {
             </div>
             <div className="lg:col-span-7">
               <p className="text-lg text-ink-muted">{m.role}</p>
-              <h2 className="h-section mt-2 text-brand">{m.name}</h2>
+              <h2 className="h-section mt-2 text-ink">{m.name}</h2>
               <div className="mt-8 max-w-2xl space-y-6 text-lg leading-[1.75] text-ink-muted">
                 {m.bio.map((p) => (
                   <p key={p}>{p}</p>

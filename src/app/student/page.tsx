@@ -146,7 +146,7 @@ export default function StudentHomePage() {
               <h3 className="text-sm font-semibold text-ink">Enrolled Courses</h3>
               <Link
                 href="/student/courses"
-                className="text-xs font-medium text-brand hover:underline"
+                className="text-xs font-medium text-ink hover:underline"
               >
                 View all
               </Link>
@@ -155,7 +155,7 @@ export default function StudentHomePage() {
               {myEnrolments.length === 0 ? (
                 <p className="py-4 text-sm text-ink-muted">
                   No approved courses yet.{" "}
-                  <Link href="/courses" className="font-semibold text-brand underline">
+                  <Link href="/courses" className="font-semibold text-ink underline">
                     Browse courses
                   </Link>
                 </p>
@@ -192,7 +192,7 @@ export default function StudentHomePage() {
               <h3 className="text-sm font-semibold text-ink">Recent Notices</h3>
               <Link
                 href="/student/notifications"
-                className="text-xs font-medium text-brand hover:underline"
+                className="text-xs font-medium text-ink hover:underline"
               >
                 View all
               </Link>

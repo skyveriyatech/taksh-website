@@ -44,7 +44,7 @@ function ContactForm() {
   if (submitted) {
     return (
       <div role="status" className="bg-cream p-8 sm:p-12">
-        <h2 className="font-display text-3xl text-brand">Thank you</h2>
+        <h2 className="font-display text-3xl text-ink">Thank you</h2>
         <p className="mt-3 text-lg text-ink-muted">
           We have your enquiry and will reply by email. If it is urgent, call{" "}
           {siteContent.contactPhone}.
@@ -131,7 +131,7 @@ export default function ContactPage() {
             {details.map((d) => (
               <div key={d.label} className="border-t border-brand/25 pt-6">
                 <dt className="text-ink-muted">{d.label}</dt>
-                <dd className="mt-1 font-display text-2xl text-brand">
+                <dd className="mt-1 font-display text-2xl text-ink">
                   {d.href ? (
                     <a href={d.href} className="hover:underline">{d.value}</a>
                   ) : (

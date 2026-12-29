@@ -105,9 +105,9 @@ export default function StudentResultsPage() {
                   <div className="p-5 sm:p-6 space-y-4">
                     {attempt.teacherRemark && (
                       <div className="flex items-start gap-3 rounded-md border border-brand/15 bg-brand-soft/60 p-4">
-                        <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                        <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                         <div>
-                          <p className="text-xs font-semibold text-brand">
+                          <p className="text-xs font-semibold text-ink">
                             Teacher Remark
                           </p>
                           <p className="mt-1 text-sm text-ink">
@@ -131,7 +131,7 @@ export default function StudentResultsPage() {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <p className="text-sm font-medium text-ink">
-                                <span className="font-bold text-brand mr-1.5">
+                                <span className="font-bold text-ink mr-1.5">
                                   Q{idx + 1}.
                                 </span>
                                 {q.text}

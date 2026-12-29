@@ -118,7 +118,7 @@ export default function TestAttemptPage() {
     return (
       <div className="rounded-lg border border-border bg-white p-8 text-center">
         <p className="text-base font-semibold text-ink">Test not found</p>
-        <Link href="/student/tests" className="mt-4 inline-block text-sm font-semibold text-brand underline">
+        <Link href="/student/tests" className="mt-4 inline-block text-sm font-semibold text-ink underline">
           Back to Tests
         </Link>
       </div>
@@ -265,7 +265,7 @@ export default function TestAttemptPage() {
             className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold tabular-nums ${
               secondsLeft < 300
                 ? "bg-rose-50 text-rose-700 border border-rose-200"
-                : "bg-brand-soft text-brand border border-brand/15"
+                : "bg-brand-soft text-ink border border-brand/15"
             }`}
           >
             <Clock className="h-4 w-4" />

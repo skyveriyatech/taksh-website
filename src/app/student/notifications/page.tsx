@@ -28,7 +28,7 @@ export default function StudentNotificationsPage() {
             onClick={markAllNotificationsRead}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
           >
-            <CheckCheck className="h-4 w-4 text-brand" />
+            <CheckCheck className="h-4 w-4 text-ink" />
             Mark all as read ({unreadCount})
           </button>
         )}
@@ -49,7 +49,7 @@ export default function StudentNotificationsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <Bell
                   className={`h-4 w-4 ${
-                    n.read ? "text-ink-muted" : "text-brand"
+                    n.read ? "text-ink-muted" : "text-ink"
                   }`}
                 />
                 <Badge variant={n.read ? "neutral" : "brand"}>

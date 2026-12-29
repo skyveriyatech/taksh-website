@@ -80,7 +80,7 @@ export function DashboardShell({
               className={cn(
                 "flex items-center justify-between gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-brand-soft text-brand font-semibold"
+                  ? "bg-brand-soft text-ink font-semibold"
                   : "text-ink-muted hover:bg-slate-50 hover:text-ink"
               )}
             >

@@ -86,14 +86,14 @@ export default function CourseDetailPage() {
           {/* Main content */}
           <div className="space-y-10 lg:col-span-8">
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-brand">
+              <h2 className="font-display text-3xl text-ink">
                 Overview
               </h2>
               <p className="mt-6 text-base leading-[1.75] text-ink-muted sm:text-lg">
                 {course.description}
               </p>
 
-              <h3 className="mt-10 font-display text-2xl text-brand">
+              <h3 className="mt-10 font-display text-2xl text-ink">
                 What’s included
               </h3>
               <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -102,7 +102,7 @@ export default function CourseDetailPage() {
                     key={i}
                     className="flex items-start gap-2.5 text-base text-ink-muted"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -111,7 +111,7 @@ export default function CourseDetailPage() {
 
             {/* Syllabus */}
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-brand">
+              <h2 className="font-display text-3xl text-ink">
                 Syllabus
               </h2>
               {course.syllabus.length === 0 ? (
@@ -139,7 +139,7 @@ export default function CourseDetailPage() {
                           </div>
                           <ChevronDown
                             className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
-                              isOpen ? "rotate-180 text-brand" : ""
+                              isOpen ? "rotate-180 text-ink" : ""
                             }`}
                           />
                         </button>
@@ -162,7 +162,7 @@ export default function CourseDetailPage() {
 
             {/* Faculty */}
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-brand">
+              <h2 className="font-display text-3xl text-ink">
                 Taught by
               </h2>
               <div className="mt-8 flex items-center gap-6">
@@ -185,7 +185,7 @@ export default function CourseDetailPage() {
             {/* Course FAQs */}
             {course.faqs.length > 0 && (
               <section className="bg-white p-7 sm:p-12">
-                <h2 className="font-display text-3xl text-brand">
+                <h2 className="font-display text-3xl text-ink">
                   Questions
                 </h2>
                 <div className="mt-8 space-y-5">
@@ -311,7 +311,7 @@ export default function CourseDetailPage() {
               <div className="mt-5 border-t border-border pt-4 text-center">
                 <Link
                   href={`/contact?programme=${course.slug}`}
-                  className="text-base font-semibold text-brand hover:underline"
+                  className="text-base font-semibold text-ink hover:underline"
                 >
                   Have a question? Contact us
                 </Link>

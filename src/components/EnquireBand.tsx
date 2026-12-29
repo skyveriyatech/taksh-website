@@ -9,7 +9,7 @@ export function EnquireBand() {
   return (
     <section className="section bg-cream">
       <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-24">
-        <h2 className="h-section text-brand">We would love to hear from you</h2>
+        <h2 className="h-section text-ink">We would love to hear from you</h2>
         <div>
           <p className="text-lg leading-[1.75] text-ink-muted">
             Whether you’re exploring a programme, seeking academic guidance, or
@@ -21,7 +21,7 @@ export function EnquireBand() {
               or call{" "}
               <a
                 href={`tel:${siteContent.contactPhone.replace(/\s/g, "")}`}
-                className="font-semibold text-brand underline underline-offset-4"
+                className="font-semibold text-ink underline underline-offset-4"
               >
                 {siteContent.contactPhone}
               </a>
