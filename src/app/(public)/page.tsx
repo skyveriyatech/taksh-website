@@ -36,7 +36,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative h-[24rem] sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
-          <div className="hero-photo absolute inset-0 bg-[linear-gradient(170deg,#ffffff_20%,#dbe3dd)]" />
+          <div className="hero-photo absolute inset-0 bg-[linear-gradient(170deg,#ffffe5_20%,#dbe3dd)]" />
           <BookStage className="absolute inset-0 touch-pan-y lg:left-[12%]" />
         </div>
       </section>
