@@ -105,7 +105,7 @@ publicRouter.post("/enquiries", async (req, res, next) => {
       },
     });
 
-    await sendMail({
+    void sendMail({
       to: env.TAKSH_INBOX_EMAIL,
       subject: `New TAKSH enquiry from ${name}`,
       text: [
