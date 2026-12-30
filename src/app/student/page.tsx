@@ -1,223 +1,317 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { useTaksh } from "@/lib/store";
-import { Badge } from "@/components/ui/Badge";
-import { formatISTDateTime, formatISTTime } from "@/lib/format";
+import {
+  Lock,
+  CheckCircle2,
+  ExternalLink,
+  CreditCard,
+  FileDown,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
+import {
+  takshApi,
+  ApiEnrolment,
+  ApiProgramme,
+  formatPaiseINR,
+} from "@/lib/api";
 
-export default function StudentHomePage() {
-  const { currentUser, classes, tests, attempts, notifications, enrolments, courses } =
-    useTaksh();
+export default function StudentMyProgrammePage() {
+  const [enrolments, setEnrolments] = useState<ApiEnrolment[]>([]);
+  const [programmes, setProgrammes] = useState<ApiProgramme[]>([]);
+  const [selected, setSelected] = useState<ApiEnrolment | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
 
-  const studentName = currentUser?.name || "Rohan Sharma";
-  const nextClass = classes.find((c) => c.status === "scheduled");
-  const nextTest =
-    tests.find((t) => t.status === "live") ||
-    tests.find((t) => t.status === "scheduled");
-  const latestResult = attempts.find((a) => a.status === "evaluated");
-  const unreadNotifs = notifications.filter((n) => !n.read);
-  const myEnrolments = enrolments.filter(
-    (e) =>
-      e.userId === (currentUser?.id || "usr-student-1") && e.status === "approved"
-  );
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const [enrRes, progRes] = await Promise.all([
+        takshApi.myEnrolments(),
+        takshApi.listProgrammes(),
+      ]);
+      setEnrolments(enrRes.enrolments);
+      setProgrammes(progRes.programmes);
+      if (enrRes.enrolments.length > 0) {
+        const detail = await takshApi.myEnrolment(enrRes.enrolments[0].id);
+        setSelected(detail.enrolment);
+      } else {
+        setSelected(null);
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not load your programme. Ensure the backend API is running and you are logged in."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const minutesUntilClass = nextClass
-    ? Math.round((new Date(nextClass.startsAt).getTime() - Date.now()) / 60_000)
-    : null;
-  const canJoinNow = minutesUntilClass !== null && minutesUntilClass <= 10;
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const handleSelect = async (id: string) => {
+    setBusyId(id);
+    setError("");
+    try {
+      const detail = await takshApi.myEnrolment(id);
+      setSelected(detail.enrolment);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load programme details.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleJoin = async (programmeId: string) => {
+    setBusyId(programmeId);
+    setError("");
+    setNotice("");
+    try {
+      const res = await takshApi.createEnrolment(programmeId);
+      setNotice(
+        res.order.mode === "test_stub"
+          ? `Payment order created (${res.order.orderId}) for ${formatPaiseINR(res.order.amount)}. Configure Razorpay keys in backend/.env to complete live checkout.`
+          : `Razorpay order ${res.order.orderId} ready for ${formatPaiseINR(res.order.amount)}.`
+      );
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not initiate enrolment.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-20 text-ink-muted">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+        Loading your programme...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="border-b border-border pb-5">
-        <h2 className="font-display text-2xl font-semibold text-ink">
-          Welcome back, {studentName.split(" ")[0]}
-        </h2>
+      <div>
+        <h2 className="font-display text-3xl text-ink">My Programme</h2>
         <p className="mt-1 text-sm text-ink-muted">
-          {myEnrolments.length} active course{myEnrolments.length === 1 ? "" : "s"} ·{" "}
-          {unreadNotifs.length} unread notification{unreadNotifs.length === 1 ? "" : "s"} · Times in IST
+          View your enrolled programme, complete payment, and access unlocked lessons and files.
         </p>
       </div>
 
-      {/* Crisp hairline KPI bar */}
-      <div className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-        <Link href="/student/schedule" className="p-5 hover:bg-cream/60 transition-colors">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-ink-muted">Next Class</p>
-            {canJoinNow && <Badge variant="success">Join Open</Badge>}
+      {error && (
+        <div className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <p>{error}</p>
+            <Link href="/login" className="mt-1 inline-block font-semibold underline">
+              Log in to your account
+            </Link>
           </div>
-          <p className="mt-2 truncate text-sm font-semibold text-ink">
-            {nextClass ? nextClass.title : "None scheduled"}
-          </p>
-          {nextClass && (
-            <p className="mt-1 text-xs text-ink-muted tabular-nums">
-              {formatISTTime(nextClass.startsAt)}
-            </p>
-          )}
-        </Link>
+        </div>
+      )}
 
-        <Link href="/student/tests" className="p-5 hover:bg-cream/60 transition-colors">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-ink-muted">Next Test</p>
-            {nextTest?.status === "live" && <Badge variant="warning">Live</Badge>}
-          </div>
-          <p className="mt-2 truncate text-sm font-semibold text-ink">
-            {nextTest ? nextTest.title : "All caught up"}
-          </p>
-          {nextTest && (
-            <p className="mt-1 text-xs text-ink-muted tabular-nums">
-              {nextTest.durationMin} min · {nextTest.totalMarks} marks
-            </p>
-          )}
-        </Link>
+      {notice && (
+        <div className="rounded-lg border border-gold/50 bg-cream p-4 text-sm text-ink">
+          {notice}
+        </div>
+      )}
 
-        <Link href="/student/results" className="p-5 hover:bg-cream/60 transition-colors">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-ink-muted">Latest Result</p>
-            {latestResult?.rank && (
-              <Badge variant="brand">Rank #{latestResult.rank}</Badge>
+      {enrolments.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {enrolments.map((e) => {
+            const isPaid = e.status === "active" || e.status === "completed";
+            const isSelected = selected?.id === e.id;
+            return (
+              <button
+                key={e.id}
+                type="button"
+                onClick={() => handleSelect(e.id)}
+                className={`rounded-lg border p-5 text-left transition-colors ${
+                  isSelected
+                    ? "border-brand bg-white ring-1 ring-brand"
+                    : "border-border bg-white hover:border-brand/50"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-display text-xl text-ink">{e.programme.title}</p>
+                    <p className="mt-1 text-xs text-ink-muted">
+                      {e.programme.duration} · {formatPaiseINR(e.programme.fee)}
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                      isPaid
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        : "bg-amber-50 text-amber-800 border border-amber-200"
+                    }`}
+                  >
+                    {e.status.replace("_", " ")}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {selected && (
+        <div className="rounded-lg border border-border bg-white p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+            <div>
+              <h3 className="font-display text-2xl text-ink">
+                {selected.programme.title}
+              </h3>
+              <p className="mt-1 max-w-2xl text-sm text-ink-muted">
+                {selected.programme.description}
+              </p>
+            </div>
+            {!selected.unlocked ? (
+              <button
+                type="button"
+                disabled={busyId === selected.programme.id}
+                onClick={() => handleJoin(selected.programme.id)}
+                className="btn btn-gold"
+              >
+                <CreditCard className="h-4 w-4" />
+                Pay {formatPaiseINR(selected.programme.fee)}
+              </button>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
+                <CheckCircle2 className="h-4 w-4" />
+                Programme unlocked
+              </span>
             )}
           </div>
-          <p className="mt-2 text-lg font-bold text-ink tabular-nums">
-            {latestResult
-              ? `${latestResult.score}/${latestResult.totalMarks}`
-              : "Pending"}
-          </p>
-          {latestResult && (
-            <p className="mt-0.5 text-xs text-ink-muted">
-              {Math.round(((latestResult.score || 0) / latestResult.totalMarks) * 100)}% published
-            </p>
-          )}
-        </Link>
 
-        <Link href="/student/notifications" className="p-5 hover:bg-cream/60 transition-colors">
-          <p className="text-xs font-medium text-ink-muted">Notifications</p>
-          <p className="mt-2 text-lg font-bold text-ink tabular-nums">
-            {unreadNotifs.length} unread
-          </p>
-          <p className="mt-0.5 text-xs text-ink-muted">
-            {notifications.length} total notices
-          </p>
-        </Link>
-      </div>
-
-      {/* Main Split Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
-          {nextClass && (
-            <div className="rounded-lg border border-border bg-white p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  Upcoming Live Session
-                </p>
-                <Badge variant={canJoinNow ? "success" : "brand"}>
-                  {canJoinNow ? "Join unlocked" : "Opens 10m early"}
-                </Badge>
-              </div>
-              <h3 className="mt-3 font-display text-xl font-semibold text-ink">
-                {nextClass.title}
-              </h3>
-              <p className="mt-1 text-sm text-ink-muted">{nextClass.topic}</p>
-              <p className="mt-3 text-xs text-ink-muted tabular-nums">
-                {formatISTDateTime(nextClass.startsAt)} · {nextClass.durationMin} min · Zoom ID {nextClass.zoomMeetingId}
+          {!selected.unlocked ? (
+            <div className="mt-6 flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-cream px-6 py-12 text-center">
+              <Lock className="h-8 w-8 text-ink-muted" />
+              <p className="mt-3 font-medium text-ink">
+                Lessons and files unlock after payment confirmation
               </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  href="/student/schedule"
-                  className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover"
-                >
-                  {canJoinNow ? "Join Zoom Class" : "Open Schedule"}
-                </Link>
-                <Link
-                  href="/student/recordings"
-                  className="rounded-md border border-border px-4 py-2 text-sm font-medium text-ink hover:bg-cream"
-                >
-                  View Recordings
-                </Link>
-              </div>
+              <p className="mt-1 max-w-md text-sm text-ink-muted">
+                Access is granted automatically once our payment gateway webhook confirms your payment.
+              </p>
             </div>
-          )}
-
-          <div className="rounded-lg border border-border bg-white p-6">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="text-sm font-semibold text-ink">Enrolled Courses</h3>
-              <Link
-                href="/student/courses"
-                className="text-xs font-medium text-ink hover:underline"
-              >
-                View all
-              </Link>
-            </div>
-            <div className="divide-y divide-border">
-              {myEnrolments.length === 0 ? (
-                <p className="py-4 text-sm text-ink-muted">
-                  No approved courses yet.{" "}
-                  <Link href="/courses" className="font-semibold text-ink underline">
-                    Browse courses
-                  </Link>
+          ) : (
+            <div className="mt-6 space-y-4">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-ink-muted">
+                Lessons & Materials
+              </h4>
+              {(selected.lessons || []).length === 0 ? (
+                <p className="text-sm text-ink-muted">
+                  No lessons have been published yet.
                 </p>
               ) : (
-                myEnrolments.map((enr) => {
-                  const course = courses.find((c) => c.id === enr.courseId);
-                  if (!course) return null;
-                  return (
-                    <Link
-                      key={enr.id}
-                      href="/student/courses"
-                      className="flex items-center justify-between gap-3 py-3.5 hover:bg-cream/50 transition-colors"
+                <ol className="space-y-3">
+                  {(selected.lessons || []).map((lesson) => (
+                    <li
+                      key={lesson.id}
+                      className="rounded-md border border-border bg-cream p-4"
                     >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">
-                          {course.title}
-                        </p>
-                        <p className="text-xs text-ink-muted">
-                          {course.mode} · {course.duration}
-                        </p>
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <p className="text-xs font-semibold text-ink-muted">
+                            Lesson {lesson.order}
+                          </p>
+                          <p className="font-medium text-ink">{lesson.title}</p>
+                          {lesson.text && (
+                            <p className="mt-2 text-sm text-ink-muted">{lesson.text}</p>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {lesson.videoLink && (
+                            <a
+                              href={lesson.videoLink}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded border border-border bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                            >
+                              Watch video
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                          {lesson.fileUrl && (
+                            <a
+                              href={lesson.fileUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded border border-border bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                            >
+                              Download file
+                              <FileDown className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted" />
-                    </Link>
-                  );
-                })
+                    </li>
+                  ))}
+                </ol>
               )}
             </div>
-          </div>
+          )}
         </div>
+      )}
 
-        <div className="lg:col-span-5">
-          <div className="rounded-lg border border-border bg-white p-6">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="text-sm font-semibold text-ink">Recent Notices</h3>
-              <Link
-                href="/student/notifications"
-                className="text-xs font-medium text-ink hover:underline"
-              >
-                View all
-              </Link>
-            </div>
-            <div className="divide-y divide-border">
-              {notifications.slice(0, 4).map((n) => (
-                <div key={n.id} className="py-3.5 last:pb-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-medium text-ink">{n.title}</p>
-                    {!n.read && (
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+      {programmes.length > 0 && (
+        <div className="rounded-lg border border-border bg-white p-6">
+          <h3 className="font-display text-2xl text-ink">Available Programmes</h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {programmes.map((p) => {
+              const already = enrolments.find((e) => e.programme.id === p.id);
+              return (
+                <div
+                  key={p.id}
+                  className="flex flex-col justify-between rounded-md border border-border bg-cream p-5"
+                >
+                  <div>
+                    <p className="font-display text-xl text-ink">{p.title}</p>
+                    <p className="mt-1 text-xs text-ink-muted">
+                      {p.duration} · {formatPaiseINR(p.fee)}
+                    </p>
+                    <p className="mt-3 text-sm text-ink-muted line-clamp-3">
+                      {p.description}
+                    </p>
+                  </div>
+                  <div className="mt-5">
+                    {already ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelect(already.id)}
+                        className="btn btn-line w-full"
+                      >
+                        View my enrolment
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busyId === p.id}
+                        onClick={() => handleJoin(p.id)}
+                        className="btn btn-green w-full"
+                      >
+                        {busyId === p.id
+                          ? "Starting..."
+                          : `Join & pay ${formatPaiseINR(p.fee)}`}
+                      </button>
                     )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    {n.body}
-                  </p>
-                  <p className="mt-1.5 text-[11px] text-ink-muted tabular-nums">
-                    {formatISTDateTime(n.sendAt)} · {n.senderName}
-                  </p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

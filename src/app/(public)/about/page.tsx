@@ -22,9 +22,14 @@ export default function AboutPage() {
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-24">
           <h2 className="h-section text-ink">
-            The professional world behind every artwork
+            Where Art, Law and Business Come Together.
           </h2>
           <div className="space-y-6 text-lg leading-[1.75] text-ink-muted">
+            <p>
+              TAKSH – School of Applied Studies is an interdisciplinary school
+              that connects art, law and business, turning academic knowledge
+              into professional practice.
+            </p>
             <p>
               Artists create the work, law defines its ownership and rights, and
               markets realise its value. These fields have created many new
@@ -37,8 +42,14 @@ export default function AboutPage() {
 
       <section className="section bg-cream">
         <div className="wrap">
-          <h2 className="h-section text-ink">How we teach</h2>
-          <dl className="mt-16 grid gap-x-24 gap-y-14 md:grid-cols-2">
+          <h2 className="h-section text-ink">Our Approach</h2>
+          <p className="mt-6 max-w-3xl text-lg leading-[1.75] text-ink-muted">
+            Art schools usually focus on creating art, while business and law
+            schools rarely teach how the art world works. TAKSH brings these
+            together. Our learners do not have to choose between art and
+            business; they learn to understand and work with both.
+          </p>
+          <dl className="mt-14 grid gap-x-24 gap-y-14 md:grid-cols-2">
             {APPROACH.map((item) => (
               <div key={item.title} className="border-t border-brand/25 pt-8">
                 <dt className="h-item text-ink">
@@ -56,7 +67,16 @@ export default function AboutPage() {
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-24">
           <div>
-            <h2 className="h-section text-ink">What you leave with</h2>
+            <h2 className="h-section text-ink">Our Purpose</h2>
+            <p className="mt-6 text-lg leading-[1.75] text-ink-muted">
+              By connecting art, law and business, we seek to equip learners
+              with the knowledge and perspective to explore new professional
+              pathways in the art world, and respond to emerging opportunities.
+            </p>
+            <p className="mt-4 text-lg leading-[1.75] text-ink-muted">
+              At TAKSH, we connect disciplines, bridge knowledge gaps and open
+              pathways to specialised professional practice.
+            </p>
             <Link href="/courses" className="btn btn-green mt-10">
               View programmes
               <ArrowRight className="h-4 w-4" />

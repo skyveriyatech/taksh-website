@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  student
+  admin
+}
+
+enum ProgrammeStatus {
+  draft
+  published
+  archived
+}
+
+enum EnrolmentStatus {
+  pending_payment
+  active
+  completed
+}
+
+enum PaymentStatus {
+  created
+  paid
+  failed
+  refunded
+}
+
+enum SubmissionStatus {
+  submitted
+  returned
+  approved
+}
+
+enum EnquiryStatus {
+  new
+  answered
+}
+
+model User {
+  id              String     @id @default(cuid())
+  name            String
+  email           String     @unique
+  phone           String?
+  passwordHash    String     @map("password_hash")
+  role            UserRole   @default(student)
+  emailVerifiedAt DateTime?  @map("email_verified_at")
+  enrolments      Enrolment[]
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Programme {
+  id                String          @id @default(cuid())
+  title             String
+  slug              String          @unique
+  description       String
+  duration          String
+  startDate         DateTime?       @map("start_date")
+  /// Stored in paise as a whole integer (e.g. ₹24,999 = 2499900)
+  fee               Int
+  status            ProgrammeStatus @default(draft)
+  assignmentBrief   String?         @map("assignment_brief")
+  assignmentDueDate DateTime?       @map("assignment_due_date")
+  lessons           Lesson[]
+  enrolments        Enrolment[]
+  enquiries         Enquiry[]
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  @@map("programmes")
+}
+
+model Lesson {
+  id          String    @id @default(cuid())
+  programmeId String    @map("programme_id")
+  programme   Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  title       String
+  order       Int
+  text        String?
+  videoLink   String?   @map("video_link")
+  fileKey     String?   @map("file_key")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([programmeId, order])
+  @@map("lessons")
+}
+
+model Enrolment {
+  id          String          @id @default(cuid())
+  userId      String          @map("user_id")
+  user        User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  programmeId String          @map("programme_id")
+  programme   Programme       @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  status      EnrolmentStatus @default(pending_payment)
+  payments    Payment[]
+  submissions Submission[]
+  certificate Certificate?
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  /// A student can have only one enrolment per programme
+  @@unique([userId, programmeId])
+  @@map("enrolments")
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  enrolmentId      String        @map("enrolment_id")
+  enrolment        Enrolment     @relation(fields: [enrolmentId], references: [id], onDelete: Restrict)
+  /// Stored in paise as a whole integer
+  amount           Int
+  gatewayOrderId   String        @map("gateway_order_id")
+  gatewayPaymentId String?       @unique @map("gateway_payment_id")
+  status           PaymentStatus @default(created)
+  paidAt           DateTime?     @map("paid_at")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+
+  @@index([gatewayOrderId])
+  @@map("payments")
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  enrolmentId  String           @map("enrolment_id")
+  enrolment    Enrolment        @relation(fields: [enrolmentId], references: [id], onDelete: Restrict)
+  fileKey      String           @map("file_key")
+  note         String?
+  status       SubmissionStatus @default(submitted)
+  adminComment String?          @map("admin_comment")
+  reviewedAt   DateTime?        @map("reviewed_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  @@index([enrolmentId, createdAt])
+  @@map("submissions")
+}
+
+model Certificate {
+  id                String    @id @default(cuid())
+  enrolmentId       String    @unique @map("enrolment_id")
+  enrolment         Enrolment @relation(fields: [enrolmentId], references: [id], onDelete: Restrict)
+  certificateNumber String    @unique @map("certificate_number")
+  issuedAt          DateTime  @default(now()) @map("issued_at")
+  fileKey           String    @map("file_key")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("certificates")
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  programmeId String?       @map("programme_id")
+  programme   Programme?    @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  message     String
+  status      EnquiryStatus @default(new)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  @@map("enquiries")
+}

@@ -4,19 +4,19 @@
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-display), Georgia, serif;
 
-  /* Measured from the TAKSH logo artwork: gold #e5ae2e, green #023a25.
-     Gold is the only yellow on the site. Use it on green, never as text on white. */
-  --color-cream: #f4f6f3;
+  /* Exact TAKSH brand palette: #333333 charcoal, #FFFFE5 warm ivory,
+     #D4AF37 metallic gold, #0B2E1F deep forest green. */
+  --color-cream: #f7f6dc;
   --color-surface: #ffffe5;
-  --color-ink: #000000;
-  --color-ink-muted: #4a4a4a;
-  --color-border: #d5ddd8;
-  --color-brand: #023a25;
-  --color-brand-hover: #0b5238;
-  --color-brand-soft: #e6efea;
-  --color-accent: #023a25;
-  --color-accent-soft: #e6efea;
-  --color-gold: #e5ae2e;
+  --color-ink: #333333;
+  --color-ink-muted: #555555;
+  --color-border: #d8d7c0;
+  --color-brand: #0b2e1f;
+  --color-brand-hover: #144430;
+  --color-brand-soft: #e8ece6;
+  --color-accent: #0b2e1f;
+  --color-accent-soft: #e8ece6;
+  --color-gold: #d4af37;
 }
 
 @layer base {

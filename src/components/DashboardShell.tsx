@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, LogOut, ExternalLink, Bell } from "lucide-react";
+import { Menu, X, LogOut, ExternalLink } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { useTaksh } from "@/lib/store";
 import { cn } from "@/lib/format";
@@ -28,10 +28,8 @@ export function DashboardShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { currentUser, setDemoRole, notifications } = useTaksh();
+  const { currentUser, setDemoRole } = useTaksh();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const unreadCount = notifications.filter((n) => !n.read).length;
 
   const displayName =
     currentUser?.name || (portal === "admin" ? "Supriya Gaikwad" : "Rohan Sharma");
@@ -169,20 +167,6 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-3">
-            {portal === "student" && (
-              <Link
-                href="/student/notifications"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-ink-muted hover:bg-slate-50 hover:text-ink"
-                aria-label="Notifications"
-              >
-                <Bell className="h-4 w-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded bg-brand px-1 text-[10px] font-bold text-white">
-                    {unreadCount}
-                  </span>
-                )}
-              </Link>
-            )}
             <div className="flex items-center gap-2.5">
               <div className="hidden text-right sm:block">
                 <p className="text-xs font-semibold text-ink leading-tight">

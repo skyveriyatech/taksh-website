@@ -16,47 +16,57 @@ export const SOCIAL_LINKS = [
 
 export const AUDIENCES = [
   {
-    name: "Law students",
-    body: "You know how to read a contract. Now read one where the asset is a painting, the seller is an estate, and the ownership record has a hole in it.",
+    name: "Students & Graduates",
+    body: "Students and graduates from Art, Law, MBA, Management, Design, Humanities, Commerce and related disciplines seeking specialised knowledge and industry exposure.",
     programme: "art-law-authentication-provenance",
   },
   {
-    name: "MBA students",
-    body: "Few markets are as strange as this one. Learn how a work with no earnings and no equal gets a price, and how a gallery makes a business of it.",
+    name: "Aspiring Professionals",
+    body: "Individuals looking to enter specialised industries such as art, luxury and creative businesses.",
     programme: "art-business-entrepreneurship",
   },
   {
-    name: "BFA and MFA students",
-    body: "You make the work. Learn what happens after it leaves the studio: how it is priced, placed and sold, and which rights stay with you.",
+    name: "Working Professionals",
+    body: "Those seeking to upgrade their knowledge, diversify their expertise or explore new career opportunities.",
     programme: "art-business-entrepreneurship",
   },
   {
-    name: "Collectors",
-    body: "Buy with your eyes open. Learn to question authenticity, trace ownership and understand what you are signing before you fall in love.",
+    name: "Artists & Creative Practitioners",
+    body: "Individuals interested in understanding the legal, business and management aspects of their creative practice.",
+    programme: "art-business-entrepreneurship",
+  },
+  {
+    name: "Lawyers & Legal Professionals",
+    body: "Those interested in niche areas such as art law, intellectual property, copyright and provenance.",
     programme: "art-law-authentication-provenance",
   },
   {
-    name: "Curators and gallerists",
-    body: "Every exhibition rests on loans, titles and trust. Bring legal and commercial judgment to the work you already do with artists.",
+    name: "Career Changers",
+    body: "Individuals exploring new professional directions or transitioning into emerging industries.",
     programme: "art-business-entrepreneurship",
+  },
+  {
+    name: "Independent Learners",
+    body: "Curious individuals seeking industry-specific knowledge and continuous professional development.",
+    programme: "art-law-authentication-provenance",
   },
 ];
 
 export const APPROACH = [
   {
-    title: "One school, three disciplines",
-    body: "Art, law, and business, studied not as separate subjects but as one connected practice.",
+    title: "One School, Three Disciplines",
+    body: "Most institutions teach art, law or business. TAKSH teaches them together. Learners understand not only how art is created, but how it is owned, protected, valued and traded.",
   },
   {
-    title: "Practice-led",
-    body: "Every principle tested against real contracts, real provenance disputes, and the realities of the art world it was meant to serve.",
+    title: "Learning Through Practice",
+    body: "Every principle is tested against real material: contracts, certificates of authenticity, provenance records and market data. Learners develop the judgment to assess, question and act with confidence when ownership, authenticity or value is at stake.",
   },
   {
-    title: "Industry-informed",
+    title: "Industry-Informed",
     body: "Built in conversation with galleries, auction houses, collectors, and legal practitioners shaping India’s art ecosystem today.",
   },
   {
-    title: "Rooted in India’s art world",
+    title: "Rooted in India’s Art World",
     body: "TAKSH is built for the Indian art market. Our programmes show how it works, with lessons from around the world.",
   },
 ];

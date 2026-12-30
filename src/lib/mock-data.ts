@@ -154,80 +154,104 @@ export const INITIAL_COURSES: Course[] = [
     slug: "art-law-authentication-provenance",
     title: "Art Law, Authentication & Provenance",
     subtitle:
-      "Authenticity disputes, export regulation, gallery consignment contracts, and due diligence for high-value works.",
+      "Understand who owns an artwork, how its authenticity is established and what protects its value.",
     category: "Art Law",
     level: "Intermediate",
     mode: "Live",
     description:
-      "An intimate 8-week live seminar crafted for law students, art lawyers, collectors, and gallery principals. Examine real Indian and international disputes across title verification, antiquity export rules, consignment agreements, forgery liability, and moral rights.",
+      "This six-week intensive certificate programme offers an interdisciplinary understanding of Art Law, bringing together intellectual property, copyright, contract law, authentication, provenance, art transactions and artist estate management. The programme combines legal concepts with real-world applications to help participants understand the legal challenges and responsibilities associated with the art industry.",
     teacher: "Supriya Gaikwad",
     teacherRole: "Founder",
-    duration: "8 weeks",
-    fee: 18500,
+    duration: "6 weeks",
+    fee: 24999,
     featured: true,
     status: "published",
-    accentColor: "#023A25",
+    accentColor: "#0B2E1F",
     image: "/images/art-law.jpg",
     studentsCount: 28,
     highlights: [
-      "Capped at 25 fellows for direct seminar discussion",
-      "Real gallery & auction consignment contract templates",
-      "Indian Antiquities & Art Treasures Act deep dive",
-      "Written legal-memo critique graded by faculty",
+      "12 live online sessions · 24 learning hours (Saturdays & Sundays)",
+      "Real-world art law case studies and legal agreement analysis",
+      "Practical exercises in authentication and provenance documentation",
+      "Certificate of Completion from TAKSH – School of Applied Studies",
     ],
     syllabus: [
       {
         id: "syl-1",
-        title: "Title, Provenance & Due Diligence",
-        weeks: "Weeks 1–2",
+        title: "Week 1 – Foundations of Art Law",
+        weeks: "Week 1",
         topics: [
-          "Reading provenance chains & exhibition histories",
-          "Red flags in private treaty sales",
-          "Stolen art registries & good-faith purchaser doctrine",
-          "Case study: disputed modern Indian masterworks",
+          "Introduction to Art Law and the Global art market",
+          "Understanding copyright and intellectual property",
+          "Moral rights and ownership of artworks",
         ],
       },
       {
         id: "syl-2",
-        title: "Contracts for Galleries, Artists & Collectors",
-        weeks: "Weeks 3–4",
+        title: "Week 2 – Artist Representation & Legal Agreements",
+        weeks: "Week 2",
         topics: [
-          "Drafting consignment & exclusivity agreements",
-          "Commission splits, reserves & resale terms",
-          "Insurance, condition reports & transit liability",
+          "Artist-gallery relationships",
+          "Licensing and commission agreements",
+          "Ownership, contractual rights and obligations",
         ],
       },
       {
         id: "syl-3",
-        title: "Heritage, Export & Cross-Border Trade",
-        weeks: "Weeks 5–6",
+        title: "Week 3 – Authentication & Provenance",
+        weeks: "Week 3",
         topics: [
-          "Antiquities and Art Treasures Act, 1972",
-          "UNESCO 1970 Convention & restitution debates",
-          "Customs, valuation & temporary loan permits",
+          "Understanding artwork authentication",
+          "Provenance research and documentation",
+          "Authentication certificates and due diligence",
         ],
       },
       {
         id: "syl-4",
-        title: "Disputes, Forgery & Advisory Practice",
-        weeks: "Weeks 7–8",
+        title: "Week 4 – Art Transactions, Fraud & Legal Liability",
+        weeks: "Week 4",
         topics: [
-          "Authenticity claims & expert liability",
-          "Confidential arbitration vs. public litigation",
-          "Final assessed advisory memorandum",
+          "Legal aspects of buying and selling artworks",
+          "Forgery, counterfeit art and misrepresentation",
+          "Legal risks and liabilities in art transactions",
+        ],
+      },
+      {
+        id: "syl-5",
+        title: "Week 5 – Artist Estates & Legacy Management",
+        weeks: "Week 5",
+        topics: [
+          "Copyright inheritance and succession",
+          "Artist estates and family governance",
+          "Art-related disputes and landmark legal cases",
+        ],
+      },
+      {
+        id: "syl-6",
+        title: "Week 6 – Indian Art Law & Practical Applications",
+        weeks: "Week 6",
+        topics: [
+          "Indian legal framework governing art",
+          "Comparative perspectives on international Art Law",
+          "Practical legal documentation and case studies",
         ],
       },
     ],
     faqs: [
       {
-        question: "Do I need a law degree to enrol?",
+        question: "Who should attend this programme?",
         answer:
-          "No. While law students and practitioners make up a core part of the cohort, collectors, curators, and gallerists are equally welcome — legal terms are taught through practical art-world cases.",
+          "This programme is designed for artists and emerging creative professionals, art students and graduates, art curators and exhibition professionals, and lawyers and law students interested in Art Law.",
       },
       {
-        question: "Are live seminars recorded?",
+        question: "What is the schedule and format?",
         answer:
-          "Yes. Every Zoom seminar is archived in your student dashboard within a few hours so you can revisit discussions across time zones.",
+          "6 weeks, 12 live online sessions (24 learning hours) held on Saturdays and Sundays. Programme investment is ₹24,999.",
+      },
+      {
+        question: "Will I receive a certificate?",
+        answer:
+          "Yes. Participants who fulfil the programme's attendance and assessment requirements receive a Certificate of Completion from TAKSH – School of Applied Studies.",
       },
     ],
     createdAt: "2026-10-05T09:00:00Z",
@@ -237,7 +261,7 @@ export const INITIAL_COURSES: Course[] = [
     slug: "art-business-entrepreneurship",
     title: "Art Business & Entrepreneurship",
     subtitle:
-      "Primary vs. secondary pricing, auction dynamics, collector psychology, and running a sustainable art business.",
+      "Learn how art is priced, sold and built into a lasting business.",
     category: "Art Business",
     level: "Intermediate",
     mode: "Live",
@@ -249,7 +273,7 @@ export const INITIAL_COURSES: Course[] = [
     fee: 16500,
     featured: false,
     status: "published",
-    accentColor: "#023A25",
+    accentColor: "#0B2E1F",
     image: "/images/art-market.jpg",
     studentsCount: 34,
     highlights: [
@@ -1034,13 +1058,13 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   heroEyebrow:
     "School of Applied Studies",
   heroTitle:
-    "Where applied knowledge becomes mastery",
+    "The Art of Applied Learning",
   heroSubtitle:
-    "TAKSH is a school for the professional art world. Our certificate programmes connect art, law and business, turning academic knowledge into practice.",
+    "Art law, art management and art business courses, taught through real practice.",
   aboutHeading:
-    "One school for art, law and business",
+    "Where Art, Law and Business Come Together.",
   aboutBody:
-    "At TAKSH, learners first study the core principles and then apply them to real artworks, legal cases and market practice. For artists, lawyers, management graduates and aspiring curators or gallerists, TAKSH opens the door to the professional world behind every artwork.",
+    "TAKSH – School of Applied Studies is an interdisciplinary school that connects art, law and business, turning academic knowledge into professional practice. At TAKSH, learners first study the core principles and then apply them to real artworks, legal cases and market practice.",
   contactEmail: "info@takshstudies.com",
   supportEmail: "director@takshstudies.com",
   contactPhone:

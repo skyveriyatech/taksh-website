@@ -3,6 +3,7 @@
 import React, { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTaksh } from "@/lib/store";
+import { takshApi } from "@/lib/api";
 import { PageHero } from "@/components/PageHero";
 
 const EMPTY = { name: "", email: "", phone: "", message: "" };
@@ -16,6 +17,7 @@ function ContactForm() {
     programmes.find((c) => c.slug === slug)?.title || "General Enquiry"
   );
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const bind = (key: keyof typeof EMPTY) => ({
     id: `enquiry-${key}`,
@@ -27,18 +29,32 @@ function ContactForm() {
     className: "field",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    addEnquiry({
+    setSending(true);
+    const payload = {
       name: form.name.trim(),
       email: form.email.trim(),
-      phone: form.phone.trim() || "Not provided",
-      courseInterest,
+      phone: form.phone.trim() || undefined,
       message: form.message.trim(),
-    });
-    setSubmitted(true);
-    setForm(EMPTY);
+    };
+    try {
+      await takshApi.submitEnquiry(payload);
+    } catch {
+      // Keep working smoothly in offline/demo mode when backend isn't running
+      addEnquiry({
+        name: payload.name,
+        email: payload.email,
+        phone: payload.phone || "Not provided",
+        courseInterest,
+        message: payload.message,
+      });
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+      setForm(EMPTY);
+    }
   };
 
   if (submitted) {
@@ -95,8 +111,12 @@ function ContactForm() {
         <textarea required rows={6} {...bind("message")} />
       </div>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-green w-full sm:w-auto">
-          Send enquiry
+        <button
+          type="submit"
+          disabled={sending}
+          className="btn btn-green w-full sm:w-auto"
+        >
+          {sending ? "Sending..." : "Send enquiry"}
         </button>
       </div>
     </form>

@@ -11,6 +11,7 @@ import { cn } from "@/lib/format";
 const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/courses", label: "Programmes" },
+  { href: "/workshop", label: "Workshop" },
   { href: "/team", label: "Our team" },
   { href: "/contact", label: "Contact" },
 ];

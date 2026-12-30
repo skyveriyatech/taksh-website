@@ -1,139 +1,220 @@
 "use client";
 
-import React, { useState } from "react";
-import { CheckCircle2, Save } from "lucide-react";
-import { useTaksh } from "@/lib/store";
+import React, { useEffect, useState } from "react";
+import { Award, CheckCircle2, FileDown, AlertCircle, Loader2 } from "lucide-react";
+import {
+  takshApi,
+  ApiUser,
+  ApiEnrolment,
+  formatPaiseINR,
+  formatIST,
+} from "@/lib/api";
 
-export default function StudentProfilePage() {
-  const { currentUser, updateProfile } = useTaksh();
-  const [name, setName] = useState(currentUser?.name || "Rohan Sharma");
-  const [phone, setPhone] = useState(currentUser?.phone || "+91 98765 21043");
-  const [city, setCity] = useState(currentUser?.city || "Pune");
-  const [prefs, setPrefs] = useState(
-    currentUser?.notificationPrefs || {
-      classReminders: true,
-      testReminders: true,
-      resultAlerts: true,
-      generalNotices: true,
-      emailEnabled: true,
-    }
-  );
+export default function StudentCertificateProfilePage() {
+  const [user, setUser] = useState<ApiUser | null>(null);
+  const [enrolments, setEnrolments] = useState<ApiEnrolment[]>([]);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSave = (e: React.FormEvent) => {
+  useEffect(() => {
+    Promise.all([takshApi.me(), takshApi.myEnrolments()])
+      .then(([meRes, enrRes]) => {
+        setUser(meRes.user);
+        setName(meRes.user.name);
+        setPhone(meRes.user.phone || "");
+        setEnrolments(enrRes.enrolments);
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : "Could not load profile.");
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({ name, phone, city, notificationPrefs: prefs });
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 3000);
+    setSaving(true);
+    setSaved(false);
+    setError("");
+    try {
+      const res = await takshApi.updateMe({ name: name.trim(), phone: phone.trim() || null });
+      setUser(res.user);
+      setSaved(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update profile.");
+    } finally {
+      setSaving(false);
+    }
   };
 
+  const downloadCert = async (enrolmentId: string) => {
+    setError("");
+    try {
+      const res = await takshApi.getCertificate(enrolmentId);
+      if (res.certificate.downloadUrl) {
+        window.open(res.certificate.downloadUrl, "_blank", "noopener,noreferrer");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Certificate unavailable.");
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-20 text-ink-muted">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+        Loading profile...
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-ink">
-          Profile & Preferences
-        </h2>
-        <p className="text-sm text-ink-muted">
-          Manage your contact details and notification preferences.
+        <h2 className="font-display text-3xl text-ink">Certificate & Profile</h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Download your issued certificates, view payment receipts, and update your name and phone number.
         </p>
+      </div>
+
+      {error && (
+        <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      <div className="rounded-lg border border-border bg-white p-6">
+        <h3 className="font-display text-xl text-ink">My Certificates</h3>
+        {enrolments.filter((e) => e.certificate).length === 0 ? (
+          <p className="mt-3 text-sm text-ink-muted">
+            Certificates appear here once your final assignment is approved.
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {enrolments
+              .filter((e) => e.certificate)
+              .map((e) => (
+                <li
+                  key={e.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-cream p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <Award className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
+                    <div>
+                      <p className="font-medium text-ink">{e.programme.title}</p>
+                      <p className="text-xs text-ink-muted">
+                        Certificate No: {e.certificate!.certificateNumber} · Issued{" "}
+                        {formatIST(e.certificate!.issuedAt)}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => downloadCert(e.id)}
+                    className="btn btn-green"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    Download certificate
+                  </button>
+                </li>
+              ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="rounded-lg border border-border bg-white p-6">
+        <h3 className="font-display text-xl text-ink">Payment Receipts</h3>
+        {enrolments.every((e) => e.payments.length === 0) ? (
+          <p className="mt-3 text-sm text-ink-muted">No payments recorded yet.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-border text-xs uppercase tracking-wider text-ink-muted">
+                <tr>
+                  <th className="py-2 pr-4">Programme</th>
+                  <th className="py-2 pr-4">Order ID</th>
+                  <th className="py-2 pr-4">Amount</th>
+                  <th className="py-2 pr-4">Status</th>
+                  <th className="py-2">Paid At (IST)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {enrolments.flatMap((e) =>
+                  e.payments.map((p) => (
+                    <tr key={p.id}>
+                      <td className="py-3 pr-4 text-ink">{e.programme.title}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-ink-muted">
+                        {p.gatewayOrderId}
+                      </td>
+                      <td className="py-3 pr-4 tabular-nums text-ink">
+                        {formatPaiseINR(p.amount)}
+                      </td>
+                      <td className="py-3 pr-4 capitalize text-ink">{p.status}</td>
+                      <td className="py-3 text-ink-muted">
+                        {p.paidAt ? formatIST(p.paidAt) : "—"}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       <form
         onSubmit={handleSave}
-        className="space-y-6 rounded-lg border border-border bg-white p-6"
+        className="space-y-5 rounded-lg border border-border bg-white p-6"
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <h3 className="font-display text-xl text-ink">Profile Details</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold text-ink">
-              Full Name
+            <label htmlFor="prof-name" className="block text-sm font-medium text-ink">
+              Full name
             </label>
             <input
+              id="prof-name"
               type="text"
+              required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              className="field"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-ink">
-              Phone Number
+            <label htmlFor="prof-phone" className="block text-sm font-medium text-ink">
+              Phone number
             </label>
             <input
+              id="prof-phone"
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              className="field"
             />
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-xs font-semibold text-ink">
-              Email (Verified)
-            </label>
+          <div className="sm:col-span-2">
+            <label className="block text-sm font-medium text-ink">Email</label>
             <input
               type="email"
               disabled
-              value={currentUser?.email || "rohan.sharma@example.in"}
-              className="mt-1.5 w-full rounded-md border border-border bg-slate-100 px-3.5 py-2.5 text-sm text-ink-muted"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-ink">City</label>
-            <input
-              type="text"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none"
+              value={user?.email || ""}
+              className="field bg-cream text-ink-muted"
             />
           </div>
         </div>
-
-        <div className="border-t border-border pt-5">
-          <h3 className="text-sm font-semibold text-ink">
-            Notification Choices
-          </h3>
-          <div className="mt-3 space-y-2.5">
-            {(
-              [
-                ["classReminders", "Class scheduled, changed & 24h/15m reminders"],
-                ["testReminders", "Test published & 24h/1h reminders"],
-                ["resultAlerts", "Result published alerts"],
-                ["generalNotices", "General notices from admin"],
-                ["emailEnabled", "Receive email copies of notices"],
-              ] as const
-            ).map(([key, label]) => (
-              <label
-                key={key}
-                className="flex items-center justify-between rounded-md border border-border bg-cream px-4 py-3 text-sm text-ink"
-              >
-                <span>{label}</span>
-                <input
-                  type="checkbox"
-                  checked={prefs[key]}
-                  onChange={(e) =>
-                    setPrefs((p) => ({ ...p, [key]: e.target.checked }))
-                  }
-                  className="h-4 w-4 rounded border-slate-300 text-brand"
-                />
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
-          >
-            <Save className="h-4 w-4" />
-            Save Changes
+        <div className="flex items-center gap-4">
+          <button type="submit" disabled={saving} className="btn btn-green">
+            {saving ? "Saving..." : "Save changes"}
           </button>
           {saved && (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
               <CheckCircle2 className="h-4 w-4" />
-              Profile updated
+              Saved
             </span>
           )}
         </div>

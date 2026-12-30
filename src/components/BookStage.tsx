@@ -4,10 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/format";
 
-// Balanced TAKSH buckram tones under ACES Filmic tone mapping
-const BRAND = "#023a25";
-const GOLD = "#e5ae2e";
-const CREAM_CLOTH = "#eae7de";
+// Exact TAKSH palette tones matching globals.css
+const BRAND = "#0b2e1f";
+const GOLD = "#d4af37";
+const CREAM_CLOTH = "#f4f3dc";
 
 interface BookSpec {
   title: string;
@@ -45,7 +45,7 @@ const BOOKS: BookSpec[] = [
     href: "/courses/art-law-authentication-provenance",
     cloth: CREAM_CLOTH,
     sheenColor: "#f7f5ee",
-    foil: "#023a25",
+    foil: "#0b2e1f",
     metal: false,
     length: 3.2,
     depth: 2.25,

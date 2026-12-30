@@ -1,179 +1,334 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { RotateCcw } from "lucide-react";
-import { useTaksh } from "@/lib/store";
-import { Badge } from "@/components/ui/Badge";
-import { formatISTDateTime } from "@/lib/format";
+import React, { useCallback, useEffect, useState } from "react";
+import { Plus, Archive, Globe, Trash2, AlertCircle, Loader2 } from "lucide-react";
+import { takshApi, ApiProgramme, formatPaiseINR } from "@/lib/api";
 
-export default function AdminOverviewPage() {
-  const {
-    users,
-    courses,
-    classes,
-    tests,
-    enquiries,
-    enrolments,
-    auditLogs,
-    updateEnquiryStatus,
-    resetDemoData,
-  } = useTaksh();
+export default function AdminProgrammesPage() {
+  const [programmes, setProgrammes] = useState<ApiProgramme[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [showNew, setShowNew] = useState(false);
 
-  const studentCount = users.filter((u) => u.role === "student").length;
-  const activeCourses = courses.filter((c) => c.status === "published").length;
-  const upcomingClasses = classes.filter(
-    (c) => c.status === "scheduled" || c.status === "live"
-  ).length;
-  const liveTests = tests.filter((t) => t.status === "live").length;
-  const newEnquiries = enquiries.filter((e) => e.status === "new").length;
-  const pendingEnrolments = enrolments.filter((e) => e.status === "pending").length;
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [description, setDescription] = useState("");
+  const [duration, setDuration] = useState("6 Weeks");
+  const [feeRupees, setFeeRupees] = useState("24999");
+  const [brief, setBrief] = useState("");
+
+  const [lessonProgId, setLessonProgId] = useState<string | null>(null);
+  const [lessonTitle, setLessonTitle] = useState("");
+  const [lessonText, setLessonText] = useState("");
+  const [lessonVideo, setLessonVideo] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await takshApi.adminListProgrammes();
+      setProgrammes(res.programmes);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not load programmes. Ensure you are logged in as admin."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    try {
+      const feePaise = Math.round(Number(feeRupees) * 100);
+      await takshApi.adminCreateProgramme({
+        title: title.trim(),
+        slug: slug.trim().toLowerCase(),
+        description: description.trim(),
+        duration: duration.trim(),
+        fee: feePaise,
+        status: "draft",
+        assignmentBrief: brief.trim() || null,
+      });
+      setShowNew(false);
+      setTitle("");
+      setSlug("");
+      setDescription("");
+      setBrief("");
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not create programme.");
+    }
+  };
+
+  const setStatus = async (id: string, status: "draft" | "published" | "archived") => {
+    setError("");
+    try {
+      await takshApi.adminUpdateProgramme(id, { status });
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update status.");
+    }
+  };
+
+  const handleAddLesson = async (prog: ApiProgramme, e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    try {
+      const nextOrder = (prog.lessons?.length || 0) + 1;
+      await takshApi.adminAddLesson(prog.id, {
+        title: lessonTitle.trim(),
+        order: nextOrder,
+        text: lessonText.trim() || null,
+        videoLink: lessonVideo.trim() || null,
+      });
+      setLessonTitle("");
+      setLessonText("");
+      setLessonVideo("");
+      setLessonProgId(null);
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not add lesson.");
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-20 text-ink-muted">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+        Loading programmes...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-3 border-b border-border pb-5 sm:flex-row sm:items-end">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-ink">
-            Overview
-          </h2>
+          <h2 className="font-display text-3xl text-ink">Programmes</h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Schedules, courses, assessments, enrolments, and site content.
+            Add, edit, publish, or archive programmes and manage their lessons and final assignment.
           </p>
         </div>
         <button
           type="button"
-          onClick={resetDemoData}
-          className="inline-flex items-center gap-1.5 self-start rounded-md border border-border bg-white px-3 py-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          onClick={() => setShowNew((v) => !v)}
+          className="btn btn-green"
         >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Reset sample data
+          <Plus className="h-4 w-4" />
+          New programme
         </button>
       </div>
 
-      {/* Crisp flat KPI bar */}
-      <div className="grid grid-cols-2 divide-y divide-border overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
-        {[
-          { label: "Students", value: studentCount, href: "/admin/students" },
-          { label: "Active Courses", value: activeCourses, href: "/admin/courses" },
-          { label: "Upcoming Classes", value: upcomingClasses, href: "/admin/classes" },
-          { label: "Live Tests", value: liveTests, href: "/admin/tests" },
-          { label: "New Enquiries", value: newEnquiries, href: "#enquiries" },
-        ].map((stat) => (
-          <Link
-            key={stat.label}
-            href={stat.href}
-            className="p-5 hover:bg-cream/60 transition-colors"
-          >
-            <p className="text-xs font-medium text-ink-muted">{stat.label}</p>
-            <p className="mt-2 font-display text-2xl font-semibold text-ink tabular-nums">
-              {stat.value}
-            </p>
-          </Link>
-        ))}
-      </div>
-
-      {pendingEnrolments > 0 && (
-        <div className="flex flex-col justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-3 sm:flex-row sm:items-center">
-          <p className="text-sm text-amber-900">
-            <strong>{pendingEnrolments}</strong> pending batch enrolment request
-            {pendingEnrolments === 1 ? "" : "s"} awaiting approval.
-          </p>
-          <Link
-            href="/admin/batches"
-            className="text-xs font-semibold text-amber-900 underline"
-          >
-            Review requests →
-          </Link>
+      {error && (
+        <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{error}</span>
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section id="enquiries" className="rounded-lg border border-border bg-white p-5 sm:p-6 lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <h3 className="text-sm font-semibold text-ink">Enquiries</h3>
-            <span className="text-xs text-ink-muted tabular-nums">
-              {enquiries.length} total
-            </span>
+      {showNew && (
+        <form
+          onSubmit={handleCreate}
+          className="space-y-4 rounded-lg border border-border bg-white p-6"
+        >
+          <h3 className="font-display text-xl text-ink">Create programme</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-sm font-medium text-ink">Title</label>
+              <input
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="field"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink">Slug</label>
+              <input
+                required
+                placeholder="art-law-authentication"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                className="field"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink">Duration</label>
+              <input
+                required
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+                className="field"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink">Fee (INR)</label>
+              <input
+                required
+                type="number"
+                min={0}
+                value={feeRupees}
+                onChange={(e) => setFeeRupees(e.target.value)}
+                className="field"
+              />
+            </div>
           </div>
-          <div className="divide-y divide-border">
-            {enquiries.map((enq) => (
-              <div key={enq.id} className="py-4 last:pb-0">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-semibold text-ink">{enq.name}</p>
-                    <p className="text-xs text-ink-muted">
-                      {enq.email} · {enq.phone}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge
-                      variant={
-                        enq.status === "new"
-                          ? "warning"
-                          : enq.status === "contacted"
-                          ? "brand"
-                          : "neutral"
-                      }
-                    >
-                      {enq.status}
-                    </Badge>
-                    {enq.status === "new" && (
-                      <button
-                        type="button"
-                        onClick={() => updateEnquiryStatus(enq.id, "contacted")}
-                        className="rounded border border-border px-2 py-1 text-[11px] font-medium text-ink hover:bg-cream"
-                      >
-                        Contacted
-                      </button>
-                    )}
-                    {enq.status !== "closed" && (
-                      <button
-                        type="button"
-                        onClick={() => updateEnquiryStatus(enq.id, "closed")}
-                        className="rounded border border-border px-2 py-1 text-[11px] text-ink-muted hover:bg-cream"
-                      >
-                        Close
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <p className="mt-1.5 text-xs font-medium text-ink">
-                  {enq.courseInterest}
-                </p>
-                <p className="mt-1 text-sm text-ink-muted">{enq.message}</p>
-                <p className="mt-1 text-[11px] text-ink-muted tabular-nums">
-                  {formatISTDateTime(enq.createdAt)}
-                </p>
-              </div>
-            ))}
+          <div>
+            <label className="block text-sm font-medium text-ink">Description</label>
+            <textarea
+              required
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="field"
+            />
           </div>
-        </section>
+          <div>
+            <label className="block text-sm font-medium text-ink">
+              Final assignment brief (optional)
+            </label>
+            <textarea
+              rows={2}
+              value={brief}
+              onChange={(e) => setBrief(e.target.value)}
+              className="field"
+            />
+          </div>
+          <div className="flex gap-3">
+            <button type="submit" className="btn btn-green">
+              Save draft
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowNew(false)}
+              className="btn btn-line"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
 
-        <section className="rounded-lg border border-border bg-white p-5 sm:p-6 lg:col-span-5">
-          <div className="border-b border-border pb-3">
-            <h3 className="text-sm font-semibold text-ink">Audit Log</h3>
-          </div>
-          <div className="divide-y divide-border max-h-[380px] overflow-y-auto pr-1">
-            {auditLogs.slice(0, 12).map((log) => (
-              <div key={log.id} className="py-3 last:pb-0">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-ink">
-                    {log.action}
-                  </span>
-                  <span className="text-[11px] text-ink-muted">
-                    {log.recordType}
+      <div className="space-y-4">
+        {programmes.map((p) => (
+          <div key={p.id} className="rounded-lg border border-border bg-white p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h3 className="font-display text-2xl text-ink">{p.title}</h3>
+                  <span className="rounded border border-border bg-cream px-2 py-0.5 text-[11px] font-semibold uppercase text-ink">
+                    {p.status}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-ink-muted">
-                  {log.oldValue} → <span className="text-ink">{log.newValue}</span>
+                <p className="mt-1 text-xs text-ink-muted">
+                  /{p.slug} · {p.duration} · {formatPaiseINR(p.fee)} ·{" "}
+                  {p._count?.enrolments || 0} enrolments
                 </p>
-                <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums">
-                  {log.adminName} · {formatISTDateTime(log.createdAt)}
-                </p>
+                <p className="mt-3 max-w-3xl text-sm text-ink-muted">{p.description}</p>
               </div>
-            ))}
+              <div className="flex flex-wrap gap-2">
+                {p.status !== "published" && (
+                  <button
+                    type="button"
+                    onClick={() => setStatus(p.id, "published")}
+                    className="inline-flex items-center gap-1.5 rounded border border-border bg-cream px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                    Publish
+                  </button>
+                )}
+                {p.status !== "archived" && (
+                  <button
+                    type="button"
+                    onClick={() => setStatus(p.id, "archived")}
+                    className="inline-flex items-center gap-1.5 rounded border border-border bg-cream px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                  >
+                    <Archive className="h-3.5 w-3.5" />
+                    Archive
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLessonProgId(lessonProgId === p.id ? null : p.id)
+                  }
+                  className="inline-flex items-center gap-1.5 rounded border border-border bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add lesson
+                </button>
+              </div>
+            </div>
+
+            {lessonProgId === p.id && (
+              <form
+                onSubmit={(e) => handleAddLesson(p, e)}
+                className="mt-4 space-y-3 rounded-md border border-border bg-cream p-4"
+              >
+                <input
+                  required
+                  placeholder="Lesson title"
+                  value={lessonTitle}
+                  onChange={(e) => setLessonTitle(e.target.value)}
+                  className="field"
+                />
+                <input
+                  placeholder="Video link (optional)"
+                  value={lessonVideo}
+                  onChange={(e) => setLessonVideo(e.target.value)}
+                  className="field"
+                />
+                <textarea
+                  rows={2}
+                  placeholder="Lesson summary / notes (optional)"
+                  value={lessonText}
+                  onChange={(e) => setLessonText(e.target.value)}
+                  className="field"
+                />
+                <button type="submit" className="btn btn-green">
+                  Save lesson
+                </button>
+              </form>
+            )}
+
+            {(p.lessons || []).length > 0 && (
+              <ul className="mt-4 divide-y divide-border border-t border-border pt-2">
+                {(p.lessons || []).map((l) => (
+                  <li
+                    key={l.id}
+                    className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                  >
+                    <span className="text-ink">
+                      <span className="mr-2 font-mono text-xs text-ink-muted">
+                        #{l.order}
+                      </span>
+                      {l.title}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await takshApi.adminDeleteLesson(l.id);
+                        await load();
+                      }}
+                      className="rounded p-1 text-ink-muted hover:text-rose-700"
+                      aria-label="Delete lesson"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        </section>
+        ))}
       </div>
     </div>
   );
