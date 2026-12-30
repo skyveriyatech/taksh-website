@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, GraduationCap, ArrowRight, KeyRound } from "lucide-react";
+import { ArrowRight, KeyRound } from "lucide-react";
 import { useTaksh } from "@/lib/store";
 
 export default function LoginPage() {
@@ -118,36 +118,6 @@ export default function LoginPage() {
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
-
-        <div className="mt-6 border-t border-border pt-5">
-          <p className="text-center text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
-            Portal Access
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                setDemoRole("student");
-                router.push("/student");
-              }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
-            >
-              <GraduationCap className="h-3.5 w-3.5 text-ink" />
-              Student Portal
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setDemoRole("admin");
-                router.push("/admin");
-              }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-ink hover:border-brand/50 transition-colors"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-ink" />
-              Admin Console
-            </button>
-          </div>
-        </div>
 
         <p className="mt-6 text-center text-xs text-ink-muted">
           New to TAKSH?{" "}

@@ -16,10 +16,15 @@ ensureStorageDir("certificates");
 
 const app = express();
 
+const allowedOrigins = (env.CORS_ORIGIN || env.FRONTEND_URL)
+  .split(",")
+  .map((s) => s.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.FRONTEND_URL,
+    origin: allowedOrigins,
     credentials: true,
   })
 );
