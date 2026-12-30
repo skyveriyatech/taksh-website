@@ -88,7 +88,7 @@ interface TakshStoreContextValue extends TakshStoreState {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = "taksh_platform_state_v6";
+const STORAGE_KEY = "taksh_platform_state_v7";
 
 const DEFAULT_STATE: TakshStoreState = {
   role: "visitor",

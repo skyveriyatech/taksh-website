@@ -162,7 +162,7 @@ export const INITIAL_COURSES: Course[] = [
       "This six-week intensive certificate programme offers an interdisciplinary understanding of Art Law, bringing together intellectual property, copyright, contract law, authentication, provenance, art transactions and artist estate management. The programme combines legal concepts with real-world applications to help participants understand the legal challenges and responsibilities associated with the art industry.",
     teacher: "Supriya Gaikwad",
     teacherRole: "Founder",
-    duration: "6 weeks",
+    duration: "6 weeks, 12 sessions",
     fee: 24999,
     featured: true,
     status: "published",
@@ -235,6 +235,43 @@ export const INITIAL_COURSES: Course[] = [
           "Comparative perspectives on international Art Law",
           "Practical legal documentation and case studies",
         ],
+      },
+    ],
+    careerOpportunities: [
+      {
+        title: "Art Law & IP Practice",
+        description:
+          "Advise artists, galleries, and collectors on copyright, moral rights, licensing, and art-related disputes.",
+      },
+      {
+        title: "Auction Houses & Galleries",
+        description:
+          "Support consignment agreements, sale terms, compliance, and transaction due diligence.",
+      },
+      {
+        title: "Provenance & Authentication Research",
+        description:
+          "Conduct ownership-history research, documentation audits, and authenticity verification.",
+      },
+      {
+        title: "Museums & Cultural Institutions",
+        description:
+          "Work on acquisitions, loan agreements, cultural heritage compliance, and collections governance.",
+      },
+      {
+        title: "Artist Estates & Legacy Management",
+        description:
+          "Manage copyright succession, family governance, estate documentation, and foundation stewardship.",
+      },
+      {
+        title: "Art Advisory & Valuation",
+        description:
+          "Guide acquisitions, risk assessments, and title checks for private buyers and institutional patrons.",
+      },
+      {
+        title: "Private & Corporate Art Collections",
+        description:
+          "Oversee collection policies, insurance, contracts, and long-term stewardship frameworks.",
       },
     ],
     faqs: [
@@ -506,9 +543,9 @@ export const INITIAL_BATCHES: Batch[] = [
     id: "bat-1",
     courseId: "crs-1",
     name: "Winter Seminar · Cohort IV",
-    startDate: "2027-01-08",
-    endDate: "2027-03-05",
-    scheduleText: "Fri & Sat · 6:30 PM – 8:00 PM IST",
+    startDate: "2027-01-09",
+    endDate: "2027-02-21",
+    scheduleText: "Saturday & Sunday · 6:30 PM – 8:00 PM IST",
     capacity: 25,
     enrolledCount: 19,
     status: "active",

@@ -160,6 +160,30 @@ export default function CourseDetailPage() {
               )}
             </section>
 
+            {/* Career Opportunities */}
+            {course.careerOpportunities && course.careerOpportunities.length > 0 && (
+              <section className="bg-white p-7 sm:p-12">
+                <h2 className="font-display text-3xl text-ink">
+                  Career Opportunities
+                </h2>
+                <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {course.careerOpportunities.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="border border-border bg-cream p-5"
+                    >
+                      <p className="text-base font-semibold text-ink">
+                        {item.title}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Faculty */}
             <section className="bg-white p-7 sm:p-12">
               <h2 className="font-display text-3xl text-ink">

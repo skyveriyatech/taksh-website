@@ -56,7 +56,7 @@ export function PublicFooter() {
 
       <div className="border-t border-white/15">
         <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-7 text-sm text-white/70">
-          <p>© {new Date().getFullYear()} TAKSH School of Applied Studies</p>
+          <p>© {new Date().getFullYear()} TAKSH School of Applied Studies · An initiative by Skyveriya LLP</p>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/policies?tab=privacy" className="hover:text-white">Privacy policy</Link>
             <Link href="/policies?tab=terms" className="hover:text-white">Terms of use</Link>

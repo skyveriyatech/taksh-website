@@ -71,6 +71,7 @@ export interface Course {
   studentsCount: number;
   highlights: string[];
   syllabus: SyllabusModule[];
+  careerOpportunities?: { title: string; description: string }[];
   faqs: CourseFaq[];
   createdAt: string;
 }
