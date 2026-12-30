@@ -44,7 +44,7 @@ export function setSessionCookie(res: Response, token: string): void {
   res.cookie(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: "lax",
+    sameSite: env.isProd ? "none" : "lax",
     domain: env.COOKIE_DOMAIN,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: "/",
@@ -55,7 +55,7 @@ export function clearSessionCookie(res: Response): void {
   res.clearCookie(SESSION_COOKIE_NAME, {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: "lax",
+    sameSite: env.isProd ? "none" : "lax",
     domain: env.COOKIE_DOMAIN,
     path: "/",
   });
