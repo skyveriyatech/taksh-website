@@ -57,7 +57,7 @@ authRouter.post("/auth/register", authLimiter, async (req, res, next) => {
 
     const verifyToken = signActionToken({ sub: user.id, purpose: "verify_email" }, "24h");
     const verifyUrl = `${env.FRONTEND_URL}/verify-email?token=${encodeURIComponent(verifyToken)}`;
-    await sendMail({
+    void sendMail({
       to: user.email,
       subject: "Verify your TAKSH account",
       text: `Welcome to TAKSH, ${user.name}.\n\nPlease verify your email address:\n${verifyUrl}\n\nThis link expires in 24 hours.`,
@@ -155,7 +155,7 @@ authRouter.post("/auth/forgot-password", authLimiter, async (req, res, next) => 
     if (user) {
       const resetToken = signActionToken({ sub: user.id, purpose: "reset_password" }, "1h");
       const resetUrl = `${env.FRONTEND_URL}/reset-password?token=${encodeURIComponent(resetToken)}`;
-      await sendMail({
+      void sendMail({
         to: user.email,
         subject: "Reset your TAKSH password",
         text: `Reset your password using this link (valid for 1 hour):\n${resetUrl}`,
