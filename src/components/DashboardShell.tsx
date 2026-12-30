@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, LogOut, ExternalLink } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { takshApi, ApiUser } from "@/lib/api";
 import { useTaksh } from "@/lib/store";
 import { cn } from "@/lib/format";
 
@@ -13,6 +14,15 @@ export interface NavItem {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
   badge?: number;
+}
+
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
 }
 
 export function DashboardShell({
@@ -28,18 +38,41 @@ export function DashboardShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { currentUser, setDemoRole } = useTaksh();
+  const { setDemoRole } = useTaksh();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [user, setUser] = useState<ApiUser | null>(null);
 
-  const displayName =
-    currentUser?.name || (portal === "admin" ? "Supriya Gaikwad" : "Rohan Sharma");
-  const displayInitials =
-    currentUser?.avatarInitials || (portal === "admin" ? "SG" : "RS");
+  useEffect(() => {
+    let cancelled = false;
+    takshApi
+      .me()
+      .then((res) => {
+        if (!cancelled) {
+          setUser(res.user);
+          setDemoRole(res.user.role);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [setDemoRole]);
 
-  const switchPortal = (target: "student" | "admin") => {
-    setDemoRole(target);
-    router.push(target === "admin" ? "/admin" : "/student");
+  const handleLogout = async () => {
+    try {
+      await takshApi.logout();
+    } catch {
+      // Clear client state even if session is already expired
+    }
+    setUser(null);
+    setDemoRole("visitor");
+    router.push("/login");
   };
+
+  const displayName = user?.name || (portal === "admin" ? "Admin" : "Student");
+  const displayInitials = getInitials(displayName) || (portal === "admin" ? "A" : "S");
 
   const renderSidebar = () => (
     <div className="flex h-full flex-col bg-white border-r border-border">
@@ -97,15 +130,6 @@ export function DashboardShell({
       </nav>
 
       <div className="border-t border-border p-3 space-y-1">
-        <button
-          type="button"
-          onClick={() => switchPortal(portal === "admin" ? "student" : "admin")}
-          className="flex w-full items-center justify-between rounded-md border border-border bg-cream px-3 py-2 text-xs font-medium text-ink hover:border-brand/40 transition-colors"
-        >
-          <span>{portal === "admin" ? "Student Portal" : "Admin Console"}</span>
-          <span className="text-[11px] text-ink-muted">Switch</span>
-        </button>
-
         <Link
           href="/"
           className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-ink-muted hover:bg-slate-50 hover:text-ink"
@@ -116,10 +140,7 @@ export function DashboardShell({
 
         <button
           type="button"
-          onClick={() => {
-            setDemoRole("visitor");
-            router.push("/");
-          }}
+          onClick={handleLogout}
           className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50"
         >
           <LogOut className="h-3.5 w-3.5" />
@@ -173,7 +194,7 @@ export function DashboardShell({
                   {displayName}
                 </p>
                 <p className="text-[11px] text-ink-muted capitalize">
-                  {portal}
+                  {user?.role || portal}
                 </p>
               </div>
               <div className="flex h-8 w-8 items-center justify-center rounded bg-brand text-xs font-semibold text-white">

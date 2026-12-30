@@ -2,16 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, MailCheck, ShieldAlert } from "lucide-react";
-import { useTaksh } from "@/lib/store";
+import {
+  ArrowRight,
+  AlertCircle,
+  Loader2,
+  MailCheck,
+  ShieldAlert,
+} from "lucide-react";
+import { takshApi } from "@/lib/api";
 import { calculateAge } from "@/lib/format";
 
 export default function RegisterPage() {
-  const router = useRouter();
-  const { registerStudent } = useTaksh();
-
-  const [step, setStep] = useState<"form" | "verify">("form");
+  const [step, setStep] = useState<"form" | "sent">("form");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -21,32 +23,38 @@ export default function RegisterPage() {
   const [guardianContact, setGuardianContact] = useState("");
   const [guardianConsent, setGuardianConsent] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const [otp, setOtp] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const age = calculateAge(dateOfBirth);
   const isMinor = age !== null && age < 18;
 
-  const handleDetailsSubmit = (e: React.FormEvent) => {
+  const handleDetailsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     if (!privacyAccepted) return;
     if (isMinor && (!guardianName.trim() || !guardianContact.trim() || !guardianConsent)) {
       return;
     }
-    setStep("verify");
-  };
 
-  const handleVerifySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    registerStudent({
-      name,
-      email,
-      phone,
-      dateOfBirth: dateOfBirth || undefined,
-      guardianName: isMinor ? guardianName : undefined,
-      guardianContact: isMinor ? guardianContact : undefined,
-      guardianConsentGiven: isMinor ? guardianConsent : undefined,
-    });
-    router.push("/student");
+    setLoading(true);
+    try {
+      await takshApi.register({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim() || undefined,
+        password,
+      });
+      setStep("sent");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not create your account. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -62,10 +70,17 @@ export default function RegisterPage() {
                 Create your TAKSH account
               </h1>
               <p className="mt-1.5 text-sm text-ink-muted">
-                Verify your email to browse batches, attend live classes, and
-                attempt tests.
+                Register to enrol in programmes, access lessons, and submit
+                assignments.
               </p>
             </div>
+
+            {error && (
+              <div className="mt-5 flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
 
             <form onSubmit={handleDetailsSubmit} className="mt-6 space-y-4">
               <div>
@@ -75,6 +90,7 @@ export default function RegisterPage() {
                 <input
                   type="text"
                   required
+                  minLength={2}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rohan Sharma"
@@ -131,10 +147,10 @@ export default function RegisterPage() {
                   <input
                     type="password"
                     required
-                    minLength={6}
+                    minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Min 6 characters"
+                    placeholder="Min 8 characters"
                     className="mt-1.5 w-full rounded-md border border-border bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
@@ -210,10 +226,20 @@ export default function RegisterPage() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+                disabled={loading}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover disabled:opacity-60 transition-colors"
               >
-                Continue to Email Verification
-                <ArrowRight className="h-4 w-4" />
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Creating account...
+                  </>
+                ) : (
+                  <>
+                    Create Account
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
               </button>
             </form>
 
@@ -225,47 +251,27 @@ export default function RegisterPage() {
             </p>
           </>
         ) : (
-          <form onSubmit={handleVerifySubmit} className="text-center">
+          <div className="text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-brand-soft text-ink">
               <MailCheck className="h-7 w-7" />
             </div>
             <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
-              Verify your email
+              Check your email
             </h1>
             <p className="mt-2 text-sm text-ink-muted">
-              We sent a 6-digit verification code to{" "}
-              <strong className="text-ink">{email}</strong>.
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              (Demo preview: enter any 6 digits to activate your account.)
+              We created your account and sent a verification link to{" "}
+              <strong className="text-ink">{email}</strong>. Click the link to
+              verify your email address, then log in below.
             </p>
 
-            <input
-              type="text"
-              required
-              maxLength={6}
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              placeholder="000000"
-              className="mt-6 w-full rounded-md border border-border bg-cream py-3 text-center text-xl font-bold tracking-[0.4em] text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
-            />
-
-            <button
-              type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
+            <Link
+              href="/login"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
             >
-              <CheckCircle2 className="h-4 w-4" />
-              Verify & Open Dashboard
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStep("form")}
-              className="mt-4 text-xs font-medium text-ink-muted hover:text-ink"
-            >
-              ← Edit registration details
-            </button>
-          </form>
+              Go to Log in
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         )}
       </div>
     </div>
