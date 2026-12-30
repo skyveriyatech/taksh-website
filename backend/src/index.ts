@@ -15,6 +15,7 @@ ensureStorageDir("submissions");
 ensureStorageDir("certificates");
 
 const app = express();
+app.set("trust proxy", 1);
 
 const allowedOrigins = (env.CORS_ORIGIN || env.FRONTEND_URL)
   .split(",")
