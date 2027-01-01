@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   INITIAL_ATTEMPTS,
   INITIAL_AUDIT_LOGS,
@@ -166,17 +166,25 @@ export function TakshProvider({ children }: { children: React.ReactNode }) {
     ...prev.auditLogs,
   ];
 
-  const setDemoRole = (role: UserRole) => {
+  const setDemoRole = useCallback((role: UserRole) => {
     setState((prev) => {
-      if (role === "visitor") return { ...prev, role, currentUser: null };
+      if (role === "visitor") {
+        if (prev.role === "visitor" && prev.currentUser === null) return prev;
+        return { ...prev, role, currentUser: null };
+      }
       if (role === "admin") {
         const admin = prev.users.find((u) => u.role === "admin") || INITIAL_USERS[0];
+        if (prev.role === "admin" && prev.currentUser?.id === admin.id) return prev;
         return { ...prev, role, currentUser: admin };
       }
-      const student = prev.users.find((u) => u.id === "usr-student-1") || prev.users.find((u) => u.role === "student") || INITIAL_USERS[1];
+      const student =
+        prev.users.find((u) => u.id === "usr-student-1") ||
+        prev.users.find((u) => u.role === "student") ||
+        INITIAL_USERS[1];
+      if (prev.role === "student" && prev.currentUser?.id === student.id) return prev;
       return { ...prev, role, currentUser: student };
     });
-  };
+  }, []);
 
   const registerStudent: TakshStoreContextValue["registerStudent"] = (data) => {
     const initials = data.name

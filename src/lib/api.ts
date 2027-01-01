@@ -264,6 +264,11 @@ export const takshApi = {
       `/admin/programmes/${encodeURIComponent(id)}`,
       { method: "PATCH", body: JSON.stringify(payload) }
     ),
+  adminUploadLessonFile: (formData: FormData) =>
+    request<{ fileKey: string; fileName: string; fileUrl: string }>(
+      "/admin/lessons/upload",
+      { method: "POST", body: formData }
+    ),
   adminAddLesson: (
     programmeId: string,
     payload: { title: string; order: number; text?: string | null; videoLink?: string | null; fileKey?: string | null }
@@ -271,6 +276,14 @@ export const takshApi = {
     request<{ lesson: ApiLesson }>(
       `/admin/programmes/${encodeURIComponent(programmeId)}/lessons`,
       { method: "POST", body: JSON.stringify(payload) }
+    ),
+  adminUpdateLesson: (
+    lessonId: string,
+    payload: Partial<{ title: string; order: number; text: string | null; videoLink: string | null; fileKey: string | null }>
+  ) =>
+    request<{ lesson: ApiLesson }>(
+      `/admin/lessons/${encodeURIComponent(lessonId)}`,
+      { method: "PATCH", body: JSON.stringify(payload) }
     ),
   adminDeleteLesson: (lessonId: string) =>
     request<{ deleted: boolean }>(

@@ -1,23 +1,37 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTaksh } from "@/lib/store";
-import { takshApi } from "@/lib/api";
+import { ApiProgramme, takshApi } from "@/lib/api";
 import { PageHero } from "@/components/PageHero";
 
 const EMPTY = { name: "", email: "", phone: "", message: "" };
 
 function ContactForm() {
-  const { siteContent, courses, addEnquiry } = useTaksh();
+  const { siteContent } = useTaksh();
   const slug = useSearchParams().get("programme");
-  const programmes = courses.filter((c) => c.status === "published");
+  const [programmes, setProgrammes] = useState<ApiProgramme[]>([]);
   const [form, setForm] = useState(EMPTY);
-  const [courseInterest, setCourseInterest] = useState(
-    programmes.find((c) => c.slug === slug)?.title || "General Enquiry"
-  );
+  const [programmeId, setProgrammeId] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    takshApi
+      .listProgrammes()
+      .then((res) => {
+        setProgrammes(res.programmes);
+        if (slug) {
+          const match = res.programmes.find((p) => p.slug === slug);
+          if (match) setProgrammeId(match.id);
+        }
+      })
+      .catch(() => {
+        setProgrammes([]);
+      });
+  }, [slug]);
 
   const bind = (key: keyof typeof EMPTY) => ({
     id: `enquiry-${key}`,
@@ -33,27 +47,26 @@ function ContactForm() {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
     setSending(true);
-    const payload = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim() || undefined,
-      message: form.message.trim(),
-    };
+    setError("");
     try {
-      await takshApi.submitEnquiry(payload);
-    } catch {
-      // Keep working smoothly in offline/demo mode when backend isn't running
-      addEnquiry({
-        name: payload.name,
-        email: payload.email,
-        phone: payload.phone || "Not provided",
-        courseInterest,
-        message: payload.message,
+      await takshApi.submitEnquiry({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim() || undefined,
+        programmeId: programmeId || undefined,
+        message: form.message.trim(),
       });
-    } finally {
-      setSending(false);
       setSubmitted(true);
       setForm(EMPTY);
+      setProgrammeId("");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not submit your enquiry. Please try again."
+      );
+    } finally {
+      setSending(false);
     }
   };
 
@@ -78,6 +91,11 @@ function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      {error && (
+        <div className="sm:col-span-2 rounded border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {error}
+        </div>
+      )}
       <div>
         <label htmlFor="enquiry-name" className="font-medium">Name</label>
         <input type="text" required autoComplete="name" {...bind("name")} />
@@ -96,13 +114,13 @@ function ContactForm() {
         <label htmlFor="enquiry-subject" className="font-medium">Subject</label>
         <select
           id="enquiry-subject"
-          value={courseInterest}
-          onChange={(e) => setCourseInterest(e.target.value)}
+          value={programmeId}
+          onChange={(e) => setProgrammeId(e.target.value)}
           className="field"
         >
-          <option value="General Enquiry">General enquiry</option>
+          <option value="">General enquiry</option>
           {programmes.map((c) => (
-            <option key={c.id} value={c.title}>{c.title}</option>
+            <option key={c.id} value={c.id}>{c.title}</option>
           ))}
         </select>
       </div>

@@ -13,6 +13,7 @@ import { adminRouter } from "./routes/admin";
 
 ensureStorageDir("submissions");
 ensureStorageDir("certificates");
+ensureStorageDir("lessons");
 
 const app = express();
 app.set("trust proxy", 1);

@@ -1,41 +1,61 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Calendar,
   CheckCircle2,
-  ChevronDown,
+  Loader2,
 } from "lucide-react";
 import { useTaksh } from "@/lib/store";
+import { takshApi, ApiProgramme, formatPaiseINR } from "@/lib/api";
 import { PageHero } from "@/components/PageHero";
 import { TEAM } from "@/lib/site";
 import { Badge } from "@/components/ui/Badge";
-import { formatINR, formatISTDate } from "@/lib/format";
+import { formatISTDate } from "@/lib/format";
 
 export default function CourseDetailPage() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
-  const { courses, batches, role, requestEnrolment, setDemoRole } = useTaksh();
-  const course = courses.find((c) => c.slug === params.slug);
-  const courseBatches = batches.filter((b) => b.courseId === course?.id);
+  const { courses } = useTaksh();
+  const staticCourse = courses.find((c) => c.slug === params.slug);
 
-  const teacher = TEAM.find((m) => m.name.endsWith(course?.teacher || "\0"));
+  const [programme, setProgramme] = useState<ApiProgramme | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [enrolling, setEnrolling] = useState(false);
+  const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
-  const [selectedBatchId, setSelectedBatchId] = useState<string>(
-    courseBatches[0]?.id || ""
-  );
-  const [openModule, setOpenModule] = useState<string | null>(
-    course?.syllabus[0]?.id || null
-  );
-  const [feedback, setFeedback] = useState<{
-    ok: boolean;
-    message: string;
-  } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    takshApi
+      .getProgramme(params.slug)
+      .then((res) => {
+        if (!cancelled) setProgramme(res.programme);
+      })
+      .catch(() => {
+        if (!cancelled) setProgramme(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [params.slug]);
 
-  if (!course) {
+  if (loading) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center bg-cream text-ink-muted">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+        Loading programme...
+      </div>
+    );
+  }
+
+  if (!programme) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-semibold text-ink">
@@ -55,29 +75,49 @@ export default function CourseDetailPage() {
     );
   }
 
-  const handleEnrol = () => {
-    const batchId = selectedBatchId || courseBatches[0]?.id;
-    if (!batchId) {
-      router.push("/contact");
-      return;
+  const teacherName = staticCourse?.teacher || "Supriya Gaikwad";
+  const teacherRole = staticCourse?.teacherRole || "Founder";
+  const teacher = TEAM.find((m) => m.name.endsWith(teacherName));
+  const lessons = programme.lessons || [];
+  const highlights = staticCourse?.highlights || [];
+  const careerOpportunities = staticCourse?.careerOpportunities || [];
+  const faqs = staticCourse?.faqs || [];
+
+  const handleEnrol = async () => {
+    setFeedback(null);
+    setEnrolling(true);
+    try {
+      await takshApi.createEnrolment(programme.id);
+      router.push("/student");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not start enrolment.";
+      if (msg.toLowerCase().includes("authentication")) {
+        router.push("/login");
+        return;
+      }
+      if (msg.toLowerCase().includes("already enrolled")) {
+        router.push("/student");
+        return;
+      }
+      setFeedback({ ok: false, message: msg });
+    } finally {
+      setEnrolling(false);
     }
-    if (role === "visitor") {
-      // Let visitor preview seamless enrolment with demo student or register
-      setDemoRole("student");
-    }
-    const res = requestEnrolment(course.id, batchId);
-    setFeedback(res);
   };
 
   return (
     <div className="bg-cream pb-24 lg:pb-36">
-      <PageHero title={course.title} intro={course.subtitle} image={course.image}>
+      <PageHero
+        title={programme.title}
+        intro={staticCourse?.subtitle || programme.description.slice(0, 140)}
+        image={staticCourse?.image}
+      >
         <p className="mt-8 font-medium text-gold">
-          {course.featured ? "Flagship certificate programme" : "Certificate programme"}
+          {staticCourse?.featured ? "Flagship certificate programme" : "Certificate programme"}
           {" · "}
-          {course.duration}
+          {programme.duration}
           {" · "}
-          {course.mode}
+          {staticCourse?.mode || "Live"}
         </p>
       </PageHero>
 
@@ -86,88 +126,65 @@ export default function CourseDetailPage() {
           {/* Main content */}
           <div className="space-y-10 lg:col-span-8">
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-ink">
-                Overview
-              </h2>
+              <h2 className="font-display text-3xl text-ink">Overview</h2>
               <p className="mt-6 text-base leading-[1.75] text-ink-muted sm:text-lg">
-                {course.description}
+                {programme.description}
               </p>
 
-              <h3 className="mt-10 font-display text-2xl text-ink">
-                What’s included
-              </h3>
-              <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-                {course.highlights.map((h, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2.5 text-base text-ink-muted"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
+              {highlights.length > 0 && (
+                <>
+                  <h3 className="mt-10 font-display text-2xl text-ink">
+                    What’s included
+                  </h3>
+                  <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+                    {highlights.map((h, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2.5 text-base text-ink-muted"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </section>
 
-            {/* Syllabus */}
+            {/* Curriculum / Lessons (live from backend) */}
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-ink">
-                Syllabus
-              </h2>
-              {course.syllabus.length === 0 ? (
+              <h2 className="font-display text-3xl text-ink">Curriculum</h2>
+              {lessons.length === 0 ? (
                 <p className="mt-3 text-base text-ink-muted">
-                  Detailed syllabus modules will be published shortly.
+                  Detailed lessons will be published shortly.
                 </p>
               ) : (
-                <div className="mt-8 divide-y divide-border overflow-hidden border border-border">
-                  {course.syllabus.map((mod) => {
-                    const isOpen = openModule === mod.id;
-                    return (
-                      <div key={mod.id}>
-                        <button
-                          type="button"
-                          onClick={() => setOpenModule(isOpen ? null : mod.id)}
-                          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left hover:bg-cream transition-colors"
-                        >
-                          <div>
-                            <p className="text-sm font-medium text-ink-muted">
-                              {mod.weeks}
-                            </p>
-                            <p className="mt-0.5 text-base font-semibold text-ink sm:text-base">
-                              {mod.title}
-                            </p>
-                          </div>
-                          <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
-                              isOpen ? "rotate-180 text-ink" : ""
-                            }`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <ul className="space-y-3 bg-cream/60 px-6 pb-6 pt-4 text-base text-ink-muted">
-                            {mod.topics.map((t, idx) => (
-                              <li key={idx} className="flex items-center gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                <ol className="mt-8 divide-y divide-border overflow-hidden border border-border">
+                  {lessons.map((lesson) => (
+                    <li
+                      key={lesson.id}
+                      className="flex items-start gap-4 px-6 py-5"
+                    >
+                      <span className="mt-0.5 font-mono text-xs font-semibold text-ink-muted">
+                        {String(lesson.order).padStart(2, "0")}
+                      </span>
+                      <p className="text-base font-semibold text-ink">
+                        {lesson.title}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               )}
             </section>
 
             {/* Career Opportunities */}
-            {course.careerOpportunities && course.careerOpportunities.length > 0 && (
+            {careerOpportunities.length > 0 && (
               <section className="bg-white p-7 sm:p-12">
                 <h2 className="font-display text-3xl text-ink">
                   Career Opportunities
                 </h2>
                 <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {course.careerOpportunities.map((item, idx) => (
+                  {careerOpportunities.map((item, idx) => (
                     <div
                       key={idx}
                       className="border border-border bg-cream p-5"
@@ -186,9 +203,7 @@ export default function CourseDetailPage() {
 
             {/* Faculty */}
             <section className="bg-white p-7 sm:p-12">
-              <h2 className="font-display text-3xl text-ink">
-                Taught by
-              </h2>
+              <h2 className="font-display text-3xl text-ink">Taught by</h2>
               <div className="mt-8 flex items-center gap-6">
                 {teacher && (
                   <img
@@ -199,21 +214,19 @@ export default function CourseDetailPage() {
                 )}
                 <div>
                   <p className="text-base font-semibold text-ink">
-                    {course.teacher}
+                    {teacherName}
                   </p>
-                  <p className="text-base text-ink-muted">{course.teacherRole}</p>
+                  <p className="text-base text-ink-muted">{teacherRole}</p>
                 </div>
               </div>
             </section>
 
             {/* Course FAQs */}
-            {course.faqs.length > 0 && (
+            {faqs.length > 0 && (
               <section className="bg-white p-7 sm:p-12">
-                <h2 className="font-display text-3xl text-ink">
-                  Questions
-                </h2>
+                <h2 className="font-display text-3xl text-ink">Questions</h2>
                 <div className="mt-8 space-y-5">
-                  {course.faqs.map((faq, idx) => (
+                  {faqs.map((faq, idx) => (
                     <div
                       key={idx}
                       className="border border-border bg-cream p-6"
@@ -240,74 +253,33 @@ export default function CourseDetailPage() {
                     Programme fee
                   </p>
                   <p className="mt-1 font-display text-3xl font-semibold text-ink tabular-nums">
-                    {formatINR(course.fee)}
+                    {formatPaiseINR(programme.fee)}
                   </p>
                 </div>
-                <Badge variant={course.fee === 0 ? "success" : "brand"}>
-                  {course.mode}
+                <Badge variant={programme.fee === 0 ? "success" : "brand"}>
+                  {staticCourse?.mode || "Live"}
                 </Badge>
               </div>
 
-              {courseBatches.length > 0 ? (
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-ink">
-                    Choose a batch (IST)
-                  </p>
-                  <div className="mt-2.5 space-y-2.5">
-                    {courseBatches.map((batch) => {
-                      const active =
-                        (selectedBatchId || courseBatches[0]?.id) === batch.id;
-                      const seatsLeft = Math.max(
-                        0,
-                        batch.capacity - batch.enrolledCount
-                      );
-                      return (
-                        <button
-                          key={batch.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedBatchId(batch.id);
-                            setFeedback(null);
-                          }}
-                          className={`w-full border p-3.5 text-left transition-colors ${
-                            active
-                              ? "border-brand bg-brand-soft/60"
-                              : "border-border bg-white hover:bg-cream"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-base font-semibold text-ink">
-                              {batch.name}
-                            </span>
-                            <span className="text-sm font-medium text-ink-muted">
-                              {seatsLeft} left
-                            </span>
-                          </div>
-                          <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-ink-muted">
-                            <Calendar className="h-3 w-3" />
-                            Starts {formatISTDate(batch.startDate)}
-                          </p>
-                          <p className="mt-0.5 text-sm text-ink-muted">
-                            {batch.scheduleText}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                <p className="mt-4 text-base text-ink-muted">
-                  Next live batch dates will be announced soon. Send an enquiry to
-                  get notified first.
+              <div className="mt-5 space-y-2 text-sm text-ink-muted">
+                <p>
+                  <strong className="text-ink">Duration:</strong> {programme.duration}
                 </p>
-              )}
+                {programme.startDate && (
+                  <p className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5" />
+                    Starts {formatISTDate(programme.startDate)}
+                  </p>
+                )}
+              </div>
 
               <button
                 type="button"
+                disabled={enrolling}
                 onClick={handleEnrol}
-                className="mt-5 w-full bg-brand px-5 py-3.5 text-base font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
+                className="mt-5 w-full bg-brand px-5 py-3.5 text-base font-semibold text-white shadow-xs hover:bg-brand-hover disabled:opacity-60 transition-colors"
               >
-                {courseBatches.length > 0 ? "Request enrolment" : "Send an enquiry"}
+                {enrolling ? "Starting enrolment..." : "Enrol in this programme"}
               </button>
 
               {feedback && (
@@ -315,26 +287,20 @@ export default function CourseDetailPage() {
                   className={`mt-4 border p-3 text-sm leading-relaxed ${
                     feedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                      : "border-border bg-brand-soft text-ink"
+                      : "border-rose-200 bg-rose-50 text-rose-800"
                   }`}
                 >
                   <p>{feedback.message}</p>
-                  <Link
-                    href="/student/courses"
-                    className="mt-1.5 inline-block font-semibold underline"
-                  >
-                    Open Student Dashboard →
-                  </Link>
                 </div>
               )}
 
               <p className="mt-4 text-center text-sm text-ink-muted">
-                The TAKSH team confirms every enrolment request.
+                Fees are verified securely from the TAKSH database at checkout.
               </p>
 
               <div className="mt-5 border-t border-border pt-4 text-center">
                 <Link
-                  href={`/contact?programme=${course.slug}`}
+                  href={`/contact?programme=${programme.slug}`}
                   className="text-base font-semibold text-ink hover:underline"
                 >
                   Have a question? Contact us

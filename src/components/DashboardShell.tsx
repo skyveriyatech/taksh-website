@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, LogOut, ExternalLink } from "lucide-react";
+import { Menu, X, LogOut, ExternalLink, Loader2 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { takshApi, ApiUser } from "@/lib/api";
 import { useTaksh } from "@/lib/store";
@@ -41,24 +41,33 @@ export function DashboardShell({
   const { setDemoRole } = useTaksh();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState<ApiUser | null>(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     takshApi
       .me()
       .then((res) => {
-        if (!cancelled) {
-          setUser(res.user);
-          setDemoRole(res.user.role);
+        if (cancelled) return;
+        if (portal === "admin" && res.user.role !== "admin") {
+          router.replace("/student");
+          return;
         }
+        setUser(res.user);
+        setDemoRole(res.user.role);
+        setCheckingAuth(false);
       })
       .catch(() => {
-        if (!cancelled) setUser(null);
+        if (cancelled) return;
+        setUser(null);
+        router.replace("/login");
       });
     return () => {
       cancelled = true;
     };
-  }, [setDemoRole]);
+    // Run once on mount to verify active session and role without refetch loops
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portal]);
 
   const handleLogout = async () => {
     try {
@@ -149,6 +158,15 @@ export function DashboardShell({
       </div>
     </div>
   );
+
+  if (checkingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-cream text-ink-muted">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+        Checking access...
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-cream">

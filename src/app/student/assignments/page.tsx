@@ -22,7 +22,7 @@ export default function StudentAssignmentsPage() {
       const res = await takshApi.myEnrolments();
       setEnrolments(res.enrolments);
       if (res.enrolments.length > 0) {
-        const firstId = selectedId || res.enrolments[0].id;
+        const firstId = res.enrolments[0].id;
         setSelectedId(firstId);
         const det = await takshApi.myEnrolment(firstId);
         setDetail(det.enrolment);
@@ -32,7 +32,7 @@ export default function StudentAssignmentsPage() {
     } finally {
       setLoading(false);
     }
-  }, [selectedId]);
+  }, []);
 
   useEffect(() => {
     loadList();

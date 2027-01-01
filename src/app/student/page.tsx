@@ -10,6 +10,7 @@ import {
   FileDown,
   AlertCircle,
   Loader2,
+  ArrowRight,
 } from "lucide-react";
 import {
   takshApi,
@@ -47,7 +48,7 @@ export default function StudentMyProgrammePage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Could not load your programme. Ensure the backend API is running and you are logged in."
+          : "Could not load your programme. Please log in again."
       );
     } finally {
       setLoading(false);
@@ -79,8 +80,8 @@ export default function StudentMyProgrammePage() {
       const res = await takshApi.createEnrolment(programmeId);
       setNotice(
         res.order.mode === "test_stub"
-          ? `Payment order created (${res.order.orderId}) for ${formatPaiseINR(res.order.amount)}. Configure Razorpay keys in backend/.env to complete live checkout.`
-          : `Razorpay order ${res.order.orderId} ready for ${formatPaiseINR(res.order.amount)}.`
+          ? `Your enrolment request for ${formatPaiseINR(res.order.amount)} is reserved (Ref: ${res.order.orderId}). Our team will share payment instructions shortly.`
+          : `Payment order ${res.order.orderId} is ready for ${formatPaiseINR(res.order.amount)}.`
       );
       await loadData();
     } catch (err) {
@@ -99,12 +100,16 @@ export default function StudentMyProgrammePage() {
     );
   }
 
+  const otherProgrammes = programmes.filter(
+    (p) => !enrolments.some((e) => e.programme.id === p.id)
+  );
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-3xl text-ink">My Programme</h2>
         <p className="mt-1 text-sm text-ink-muted">
-          View your enrolled programme, complete payment, and access unlocked lessons and files.
+          Review your programme details, complete payment, and access unlocked lessons and materials.
         </p>
       </div>
 
@@ -126,7 +131,8 @@ export default function StudentMyProgrammePage() {
         </div>
       )}
 
-      {enrolments.length > 0 && (
+      {/* Only show enrolment switcher when student has more than 1 enrolment */}
+      {enrolments.length > 1 && (
         <div className="grid gap-4 sm:grid-cols-2">
           {enrolments.map((e) => {
             const isPaid = e.status === "active" || e.status === "completed";
@@ -169,29 +175,53 @@ export default function StudentMyProgrammePage() {
         <div className="rounded-lg border border-border bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
             <div>
-              <h3 className="font-display text-2xl text-ink">
-                {selected.programme.title}
-              </h3>
-              <p className="mt-1 max-w-2xl text-sm text-ink-muted">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="font-display text-2xl text-ink">
+                  {selected.programme.title}
+                </h3>
+                <span
+                  className={`rounded px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                    selected.unlocked
+                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      : "bg-amber-50 text-amber-800 border border-amber-200"
+                  }`}
+                >
+                  {selected.status.replace("_", " ")}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-ink-muted">
+                {selected.programme.duration} · {formatPaiseINR(selected.programme.fee)}
+              </p>
+              <p className="mt-2 max-w-2xl text-sm text-ink-muted">
                 {selected.programme.description}
               </p>
             </div>
-            {!selected.unlocked ? (
-              <button
-                type="button"
-                disabled={busyId === selected.programme.id}
-                onClick={() => handleJoin(selected.programme.id)}
-                className="btn btn-gold"
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href={`/courses/${selected.programme.slug}`}
+                className="btn btn-line"
               >
-                <CreditCard className="h-4 w-4" />
-                Pay {formatPaiseINR(selected.programme.fee)}
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
-                <CheckCircle2 className="h-4 w-4" />
-                Programme unlocked
-              </span>
-            )}
+                View Details
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              {!selected.unlocked ? (
+                <button
+                  type="button"
+                  disabled={busyId === selected.programme.id}
+                  onClick={() => handleJoin(selected.programme.id)}
+                  className="btn btn-gold"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  Pay {formatPaiseINR(selected.programme.fee)}
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
+                  <CheckCircle2 className="h-4 w-4" />
+                  Programme unlocked
+                </span>
+              )}
+            </div>
           </div>
 
           {!selected.unlocked ? (
@@ -201,7 +231,7 @@ export default function StudentMyProgrammePage() {
                 Lessons and files unlock after payment confirmation
               </p>
               <p className="mt-1 max-w-md text-sm text-ink-muted">
-                Access is granted automatically once our payment gateway webhook confirms your payment.
+                Review the full curriculum and details above before completing payment. Access is granted automatically once your payment is confirmed.
               </p>
             </div>
           ) : (
@@ -264,51 +294,46 @@ export default function StudentMyProgrammePage() {
         </div>
       )}
 
-      {programmes.length > 0 && (
+      {otherProgrammes.length > 0 && (
         <div className="rounded-lg border border-border bg-white p-6">
-          <h3 className="font-display text-2xl text-ink">Available Programmes</h3>
+          <h3 className="font-display text-2xl text-ink">
+            {enrolments.length > 0 ? "Explore Other Programmes" : "Available Programmes"}
+          </h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {programmes.map((p) => {
-              const already = enrolments.find((e) => e.programme.id === p.id);
-              return (
-                <div
-                  key={p.id}
-                  className="flex flex-col justify-between rounded-md border border-border bg-cream p-5"
-                >
-                  <div>
-                    <p className="font-display text-xl text-ink">{p.title}</p>
-                    <p className="mt-1 text-xs text-ink-muted">
-                      {p.duration} · {formatPaiseINR(p.fee)}
-                    </p>
-                    <p className="mt-3 text-sm text-ink-muted line-clamp-3">
-                      {p.description}
-                    </p>
-                  </div>
-                  <div className="mt-5">
-                    {already ? (
-                      <button
-                        type="button"
-                        onClick={() => handleSelect(already.id)}
-                        className="btn btn-line w-full"
-                      >
-                        View my enrolment
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled={busyId === p.id}
-                        onClick={() => handleJoin(p.id)}
-                        className="btn btn-green w-full"
-                      >
-                        {busyId === p.id
-                          ? "Starting..."
-                          : `Join & pay ${formatPaiseINR(p.fee)}`}
-                      </button>
-                    )}
-                  </div>
+            {otherProgrammes.map((p) => (
+              <div
+                key={p.id}
+                className="flex flex-col justify-between rounded-md border border-border bg-cream p-5"
+              >
+                <div>
+                  <p className="font-display text-xl text-ink">{p.title}</p>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    {p.duration} · {formatPaiseINR(p.fee)}
+                  </p>
+                  <p className="mt-3 text-sm text-ink-muted line-clamp-3">
+                    {p.description}
+                  </p>
                 </div>
-              );
-            })}
+                <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+                  <Link
+                    href={`/courses/${p.slug}`}
+                    className="btn btn-line flex-1"
+                  >
+                    View Details
+                  </Link>
+                  <button
+                    type="button"
+                    disabled={busyId === p.id}
+                    onClick={() => handleJoin(p.id)}
+                    className="btn btn-green flex-1"
+                  >
+                    {busyId === p.id
+                      ? "Starting..."
+                      : `Join & pay ${formatPaiseINR(p.fee)}`}
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

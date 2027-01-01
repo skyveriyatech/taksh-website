@@ -1,12 +1,47 @@
 import crypto from "crypto";
+import path from "path";
+import multer from "multer";
 import { Router } from "express";
 import { EnrolmentStatus, EnquiryStatus, ProgrammeStatus, SubmissionStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "../lib/prisma";
-import { createSignedFileUrl, generateCertificateFile } from "../lib/files";
+import { createSignedFileUrl, ensureStorageDir, generateCertificateFile } from "../lib/files";
 import { requireAdmin } from "../middleware/auth";
 
 export const adminRouter = Router();
+
+const LESSON_ALLOWED_EXTENSIONS = new Set([
+  ".pdf",
+  ".doc",
+  ".docx",
+  ".ppt",
+  ".pptx",
+  ".txt",
+  ".png",
+  ".jpg",
+  ".jpeg",
+]);
+
+const lessonUpload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => {
+      cb(null, ensureStorageDir("lessons"));
+    },
+    filename: (_req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    },
+  }),
+  limits: { fileSize: 25 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (!LESSON_ALLOWED_EXTENSIONS.has(ext)) {
+      cb(new Error("Unsupported file type. Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT, PNG, JPG."));
+      return;
+    }
+    cb(null, true);
+  },
+});
 
 // Enforce admin role on the server for every /admin endpoint
 adminRouter.use("/admin", requireAdmin);
@@ -22,7 +57,15 @@ adminRouter.get("/admin/programmes", async (_req, res, next) => {
         _count: { select: { enrolments: true } },
       },
     });
-    res.json({ programmes });
+    res.json({
+      programmes: programmes.map((p) => ({
+        ...p,
+        lessons: p.lessons.map((l) => ({
+          ...l,
+          fileUrl: l.fileKey ? createSignedFileUrl(l.fileKey) : null,
+        })),
+      })),
+    });
   } catch (err) {
     next(err);
   }
@@ -112,6 +155,23 @@ const lessonSchema = z.object({
   videoLink: z.string().url().optional().nullable(),
   fileKey: z.string().trim().optional().nullable(),
 });
+
+adminRouter.post(
+  "/admin/lessons/upload",
+  lessonUpload.single("file"),
+  (req, res) => {
+    if (!req.file) {
+      res.status(400).json({ error: "Lesson file is required" });
+      return;
+    }
+    const fileKey = `lessons/${req.file.filename}`;
+    res.status(201).json({
+      fileKey,
+      fileName: req.file.originalname,
+      fileUrl: createSignedFileUrl(fileKey),
+    });
+  }
+);
 
 adminRouter.post("/admin/programmes/:id/lessons", async (req, res, next) => {
   try {
